@@ -643,3 +643,14 @@
     `PUT tickets/{id}` with `{"status": 2, "fk_statut": 2}`, which answered 200 and read back as status 2. Reuse
     that core route in `sync-pm.sh` for `assigned` and `waiting`, add a `pm_ticket_update` status field in PmTools
     for the MCP side, and test both
+61. (proposal) **single sign-on for every SdWa5 application** (priority medium, ca. 40 Minuten for the plan).
+    Requested on 2026-11-30. The Caddy sites and containers are Shopware (`sdwa5.org`, shop and admin),
+    Vaultwarden (`vault.sdwa5.org`), Dolibarr (`erp.sdwa5.org`), two Paperless-ngx instances (`paper.sdwa5.org`,
+    `paper.ripper.sdwa5.org`), Jami Web and `chimodiazz.sdwa5.org`, each with its own accounts today. The Google
+    Workspace of `sdwa5.org` already holds every member's identity, so it is the first candidate for the identity
+    provider, before a self-hosted Keycloak or Authentik. Check per application what it supports natively:
+    Paperless-ngx OIDC through django-allauth, Vaultwarden's SSO (the master password still unlocks the vault),
+    Dolibarr's OpenID Connect module, Shopware admin SSO, Jami Web. For any without OIDC, an `oauth2-proxy`
+    forward-auth in front of its Caddy site. Include offboarding (a removed Workspace user loses every login),
+    the break-glass admin per application, and how item 47's member accounts fit in. Plan first, then build per
+    application.

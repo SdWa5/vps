@@ -236,3 +236,23 @@ chimodiazz.sdwa5.org {
         file_server
     }
 }
+
+docs.sdwa5.org {
+    import hide_server_headers
+    import access_log docs.sdwa5.org
+    header X-Robots-Tag "noindex, nofollow"
+
+    redir /dsp /dsp/ 308
+    # SdWa5/dsp has no index page; its first tab is Home rig.
+    redir /dsp/ /dsp/home-rig.html 302
+
+    handle_path /dsp/* {
+        root * /opt/docker/docs-src/dsp/docs
+        file_server
+    }
+
+    handle {
+        root * /opt/docker/docs-site
+        file_server
+    }
+}

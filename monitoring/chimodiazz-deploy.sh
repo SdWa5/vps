@@ -97,10 +97,6 @@ local_commit() {
     git_src rev-parse HEAD 2>/dev/null
 }
 
-remote_commit() {
-    git_src rev-parse "origin/$BRANCH" 2>/dev/null
-}
-
 # True when the two commits differ somewhere under REBUILD_PATHS. Anything that
 # cannot be answered counts as "rebuild", because compiling for nothing costs
 # twenty seconds while skipping a real theme change leaves the site stale with
@@ -115,53 +111,6 @@ needs_rebuild() {
     # shellcheck disable=SC2086
     changed="$(git_src diff --name-only "$before" "$after" -- $REBUILD_PATHS 2>/dev/null)" || return 0
     [[ -n "$changed" ]]
-}
-
-# A remote that cannot be fetched. The first mail goes out once the condition
-# has lasted <grace> seconds, the reminders back off like vps-health.sh's (1, 2,
-# 4, 8, 16, then every 30 days), and a different kind of fault starts over.
-# Every run in between logs, so the journal shows each failure and git's own
-# words.
-remote_fault() {
-    local kind="$1" grace="$2" subject="$3" body="$4"
-    local ts prev="" first=0 last=0 count=0
-    ts="$(now)"
-    [[ -r "$REMOTE_STATE" ]] && IFS=$'\t' read -r prev first last count < "$REMOTE_STATE"
-    if [[ "$prev" != "$kind" ]]; then
-        first="$ts" last=0 count=0
-    fi
-
-    if (( ts - first < grace )); then
-        log "$subject, no mail before it has lasted ${grace}s: $body"
-    elif (( count == 0 || ts - last >= $(backoff_seconds "$count") )); then
-        (( count > 0 )) && body+="
-
-Unchanged since $(date -d "@$first" '+%Y-%m-%d %H:%M'), reminder $(( count + 1 )). Reminders back off: 1, 2, 4, 8, 16, then every 30 days."
-        send_mail "$subject" "$body" || log "$subject: $body"
-        last="$ts"
-        count=$(( count + 1 ))
-    else
-        log "$subject, unchanged since $(date -d "@$first" '+%Y-%m-%d %H:%M')"
-    fi
-
-    mkdir -p "$(dirname "$REMOTE_STATE")" 2>/dev/null
-    printf '%s\t%s\t%s\t%s\n' "$kind" "$first" "$last" "$count" > "$REMOTE_STATE"
-}
-
-# The branch was fetched. A condition that was mailed gets its recovery mail,
-# one that never got that far only a log line.
-remote_ok() {
-    [[ -r "$REMOTE_STATE" ]] || return 0
-    local kind first last count
-    IFS=$'\t' read -r kind first last count < "$REMOTE_STATE"
-    rm -f "$REMOTE_STATE"
-    if (( count > 0 )); then
-        send_mail "[sdwa5] Chimo Diazz deploy: remote reachable again" \
-"git fetch origin $BRANCH works again in $SRC_DIR on $(hostname). The fault ($kind) lasted from $(date -d "@$first" '+%Y-%m-%d %H:%M') until now." \
-            || log "remote reachable again after $kind"
-    else
-        log "remote reachable again, the $kind since $(date -d "@$first" '+%Y-%m-%d %H:%M') never lasted long enough to mail"
-    fi
 }
 
 # Every console call goes through here so a failure carries the command and the
@@ -301,43 +250,15 @@ main() {
     exec 9>"$LOCK_FILE"
     flock -n 9 || exit 0
 
-    # git names a branch that is gone from the remote only in a failed fetch of
-    # that branch, so the failure has to be read rather than discarded. LC_ALL=C
-    # because the host's git answered in German over SSH, and the match below is
-    # on git's English text.
-    local fetch_out
-    if ! fetch_out="$(LC_ALL=C git_src fetch --quiet --prune origin "$BRANCH" 2>&1)"; then
-        if [[ "$fetch_out" == *"couldn't find remote ref"* ]]; then
-            remote_fault "branch gone" 0 "[sdwa5] Chimo Diazz deploy: branch gone" \
-"$BRANCH no longer exists on the remote of $SRC_DIR on $(hostname). The branch was probably renamed, merged or deleted in chimodiazz/website. The site is untouched and still serving $before. Switch the checkout to the branch that should be deployed.
+    pull_deploy_fetch "$SRC_DIR" "$BRANCH" "$REMOTE_STATE" "$FETCH_GRACE" \
+        "[sdwa5] Chimo Diazz deploy" chimodiazz/website "$before" after \
+        "One cause is the read-only deploy key: it is registered on chimodiazz/website, which this host does not own, so it can be revoked without anything here noticing. Check with: ssh -T github-chimodiazz" \
+        || exit 1
 
-git said:
-$fetch_out"
-        else
-            remote_fault "fetch failure" "$FETCH_GRACE" "[sdwa5] Chimo Diazz deploy: fetch failed" \
-"git fetch origin $BRANCH has failed in $SRC_DIR on $(hostname) for every run in at least ${FETCH_GRACE}s. The site is untouched and still serving $before.
-
-git said:
-${fetch_out:-(nothing)}
-
-One cause is the read-only deploy key: it is registered on chimodiazz/website, which this host does not own, so it can be revoked without anything here noticing. Check with: ssh -T github-chimodiazz"
-        fi
-        exit 1
-    fi
-
-    after="$(remote_commit)"
-    if [[ -z "$after" ]]; then
-        remote_fault "branch gone" 0 "[sdwa5] Chimo Diazz deploy: branch gone" \
-"origin/$BRANCH does not exist in $SRC_DIR on $(hostname) after a successful fetch. The branch was probably renamed or deleted in chimodiazz/website. The site is untouched and still serving $before."
-        exit 1
-    fi
-    remote_ok
-
-    if [[ "$before" == "$after" ]] && (( ! FORCE )); then
-        exit 0
-    fi
-
-    if ! git_src reset --hard "$after" >/dev/null 2>&1; then
+    pull_deploy_reset "$SRC_DIR" "$before" "$after" "$FORCE"
+    local reset_status=$?
+    (( reset_status == 2 )) && exit 0
+    if (( reset_status != 0 )); then
         send_mail "[sdwa5] Chimo Diazz deploy: reset failed" \
 "git reset --hard $after failed in $SRC_DIR on $(hostname). The site is untouched and still serving $before." \
             || log "reset failed"

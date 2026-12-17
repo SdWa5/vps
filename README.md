@@ -39,6 +39,7 @@ docker compose up -d
 | OpenDHT node (public Jami DHT node) | udp 4222, IPv4, public | docker-compose.yml |
 | Restic backup      | —                             | docker-compose.yml             |
 | Chimo Diazz (switched off) | https://chimodiazz.sdwa5.org (placeholder) | projects/chimodiazz/docker-compose.yml (profile: chimodiazz, own [sandbox](docs/sandbox.md)) |
+| SdWa5 docs         | https://docs.sdwa5.org        | — (Caddy static, [docs/docs-site.md](docs/docs-site.md)) |
 | Minecraft (inactive) | :25565                      | docker-compose.yml (profile: minecraft) |
 
 ## Credentials
@@ -75,6 +76,7 @@ See `docs/` for per-service documentation:
 - [Jami (always-on peer and OpenDHT node)](docs/jami.md)
 - [Backup (Restic + rclone)](docs/backup.md)
 - [Caddy](docs/caddy.md)
+- [SdWa5 docs site](docs/docs-site.md)
 - [Ollama](docs/ollama.md)
 - [Minecraft](docs/minecraft.md)
 - [Chimo Diazz](docs/chimodiazz.md)

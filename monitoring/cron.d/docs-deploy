@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=""
+# The script takes /run/lock/docs-deploy.lock for both cron and manual runs.
+*/5 * * * * root /opt/docker/monitoring/docs-deploy.sh 2>&1 | logger -t docs-deploy

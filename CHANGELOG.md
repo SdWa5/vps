@@ -46,6 +46,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   named in their `rclone.conf` deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.112.0] - 2026-12-17
+
+### Added
+
+- `docs.sdwa5.org`: static index and SdWa5/dsp pages under `/dsp/`, `/dsp/` opening Home rig, with a noindex header
+- `monitoring/docs-deploy.sh` and its cron definition pull the public docs over HTTPS every five minutes
+
+### Changed
+
+- `monitoring/chimodiazz-deploy.sh` uses the shared pull-deploy functions
+
 ## [1.111.0] - 2026-11-20
 
 ### Removed

@@ -681,17 +681,9 @@
     for further repositories later, such as sdwa5-3d.
     1. the owner adds the DNS record `docs` (CNAME to `sdwa5.org`) at Squarespace, which has no API, before the
        Caddy block goes live, because Caddy retries ACME forever on a name without DNS
-    2. generalize `monitoring/chimodiazz-deploy.sh` into a pull deploy that both sites use: fetch, reset, back-off
-       and one mail per failure stay as they are; a public repository needs no deploy key, and a static site needs
-       no rebuild. The pull decision of that script holds here too: a push deployment would need the SSH key that
-       item 1 is still blocked on
-    3. cron entry every five minutes like `chimodiazz-deploy`, a sparse checkout of `docs/` only
-    4. Caddy site `docs.sdwa5.org` with `file_server`, the shared imports, and `X-Robots-Tag: noindex` until the
-       owner decides whether search engines may index the pages, since they name the hall and the gear
-    5. bats tests beside `tests/chimodiazz-deploy.bats` and `tests/caddyfile.bats`, `docs/` page, README services
-       table; then the link in the README of `SdWa5/dsp`
-    6. deploy by `git pull` in `/opt/docker` as usual, then check the site, the certificate and a broken-link scan
-    not a wiki: the pages are generated from the repositories and stay there, so `wiki.sdwa5.org` would copy them.
+    2. follow the [docs site runbook](docs/docs-site.md) in `/opt/docker`, then check the site, the certificate
+       and run a broken-link scan.
+    Then link to the docs site from the `SdWa5/dsp` README.
 
 64. (proposal) **Jami Web's npm lockfile carries six open Dependabot alerts** (ca. 25 Minuten, estimate `aea2d7ae`).
     Measured on 2026-12-17 in `jami-web/package-lock.json`, all scope runtime: `ws` below 8.23.0

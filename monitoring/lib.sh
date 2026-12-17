@@ -205,3 +205,98 @@ open_private_paths() (
         fi
     done
 )
+
+# A remote that cannot be fetched. The first mail goes out once the condition
+# has lasted <grace> seconds, the reminders back off like vps-health.sh's (1, 2,
+# 4, 8, 16, then every 30 days), and a different kind of fault starts over.
+# Every run in between logs, so the journal shows each failure and git's own
+# words.
+remote_fault() {
+    local state="$1" kind="$2" grace="$3" subject="$4" body="$5"
+    local remind="${6:-1}" ts prev="" first=0 last=0 count=0
+    ts="$(now)"
+    [[ -r "$state" ]] && IFS=$'\t' read -r prev first last count < "$state"
+    if [[ "$prev" != "$kind" ]]; then
+        first="$ts" last=0 count=0
+    fi
+
+    if (( ts - first < grace )); then
+        log "$subject, no mail before it has lasted ${grace}s: $body"
+    elif (( count == 0 || (remind && ts - last >= $(backoff_seconds "$count")) )); then
+        (( count > 0 )) && body+="
+
+Unchanged since $(date -d "@$first" '+%Y-%m-%d %H:%M'), reminder $(( count + 1 )). Reminders back off: 1, 2, 4, 8, 16, then every 30 days."
+        send_mail "$subject" "$body" || log "$subject: $body"
+        last="$ts"
+        count=$(( count + 1 ))
+    else
+        log "$subject, unchanged since $(date -d "@$first" '+%Y-%m-%d %H:%M')"
+    fi
+
+    mkdir -p "$(dirname "$state")" 2>/dev/null
+    printf '%s\t%s\t%s\t%s\n' "$kind" "$first" "$last" "$count" > "$state"
+}
+
+# The branch was fetched or cloned. A condition that was mailed gets its recovery mail,
+# one that never got that far only a log line.
+remote_ok() {
+    local state="$1" branch="$2" checkout="$3" prefix="$4"
+    [[ -r "$state" ]] || return 0
+    local operation="${5:-git fetch origin $branch}" kind first last count
+    IFS=$'\t' read -r kind first last count < "$state"
+    rm -f "$state"
+    if (( count > 0 )); then
+        send_mail "$prefix: remote reachable again" \
+"$operation works again in $checkout on $(hostname). The fault ($kind) lasted from $(date -d "@$first" '+%Y-%m-%d %H:%M') until now." \
+            || log "remote reachable again after $kind"
+    else
+        log "remote reachable again, the $kind since $(date -d "@$first" '+%Y-%m-%d %H:%M') never lasted long enough to mail"
+    fi
+}
+
+# Fetch the configured branch and write its revision to the caller's result
+# variable. Keep the existing checkout in place on every remote fault.
+pull_deploy_fetch() {
+    local checkout="$1" branch="$2" state="$3" grace="$4" prefix="$5"
+    local repository="$6" before="$7" result="$8" fetch_hint="${9:-}"
+    # git names a branch that is gone from the remote only in a failed fetch of
+    # that branch, so the failure has to be read rather than discarded. LC_ALL=C
+    # because the host's git answered in German over SSH, and the match below is
+    # on git's English text.
+    local fetch_out revision
+    if ! fetch_out="$(LC_ALL=C git -C "$checkout" fetch --quiet --prune origin "$branch" 2>&1)"; then
+        if [[ "$fetch_out" == *"couldn't find remote ref"* ]]; then
+            remote_fault "$state" "branch gone" 0 "$prefix: branch gone" \
+"$branch no longer exists on the remote of $checkout on $(hostname). The branch was probably renamed, merged or deleted in $repository. The site is untouched and still serving $before. Switch the checkout to the branch that should be deployed.
+
+git said:
+$fetch_out"
+        else
+            remote_fault "$state" "fetch failure" "$grace" "$prefix: fetch failed" \
+"git fetch origin $branch has failed in $checkout on $(hostname) for every run in at least ${grace}s. The site is untouched and still serving $before.
+
+git said:
+${fetch_out:-(nothing)}${fetch_hint:+$'\n\n'$fetch_hint}"
+        fi
+        return 1
+    fi
+
+    revision="$(git -C "$checkout" rev-parse "origin/$branch" 2>/dev/null)"
+    if [[ -z "$revision" ]]; then
+        remote_fault "$state" "branch gone" 0 "$prefix: branch gone" \
+"origin/$branch does not exist in $checkout on $(hostname) after a successful fetch. The branch was probably renamed or deleted in $repository. The site is untouched and still serving $before."
+        return 1
+    fi
+    remote_ok "$state" "$branch" "$checkout" "$prefix"
+    printf -v "$result" '%s' "$revision"
+}
+
+# Return 2 if the checkout is already current and 1 if the reset fails.
+pull_deploy_reset() {
+    local checkout="$1" before="$2" after="$3" force="${4:-0}"
+    if [[ "$before" == "$after" ]] && (( ! force )); then
+        return 2
+    fi
+
+    git -C "$checkout" reset --hard "$after" >/dev/null 2>&1 || return 1
+}

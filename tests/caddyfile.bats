@@ -47,7 +47,7 @@ site_block() {
     local pair block
     for pair in https://sdwa5.org:sdwa5.org vault.sdwa5.org:vault.sdwa5.org erp.sdwa5.org:erp.sdwa5.org \
         paper.sdwa5.org:paper.sdwa5.org paper.ripper.sdwa5.org:paper.ripper.sdwa5.org \
-        chimodiazz.sdwa5.org:chimodiazz.sdwa5.org; do
+        chimodiazz.sdwa5.org:chimodiazz.sdwa5.org docs.sdwa5.org:docs.sdwa5.org; do
         block="$(site_block "${pair%:*}")"
         grep -q "import access_log ${pair##*:}\$" <<<"$block" || { echo "no access log in ${pair%:*}"; return 1; }
     done
@@ -70,4 +70,16 @@ site_block() {
     grep -qE '^\s+reverse_proxy 127\.0\.0\.1:8001 \{$' <<<"$block"
     grep -qE '^\s+lb_try_duration 15s$' <<<"$block"
     ! grep -qE '8443|tls_insecure_skip_verify' <<<"$block" || false
+}
+
+@test "docs.sdwa5.org tells crawlers not to index or follow its pages" {
+    local block
+    block="$(site_block docs.sdwa5.org)"
+    grep -qF 'header X-Robots-Tag "noindex, nofollow"' <<<"$block"
+}
+
+@test "docs.sdwa5.org sends /dsp/ to the first page of SdWa5/dsp, which has no index page" {
+    local block
+    block="$(site_block docs.sdwa5.org)"
+    grep -qF 'redir /dsp/ /dsp/home-rig.html 302' <<<"$block"
 }

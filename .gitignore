@@ -118,3 +118,5 @@ tools/dolibarr/address-records.json
 tests/storefront/node_modules/
 tests/storefront/test-results/
 tests/storefront/playwright-report/
+
+/docs-src/

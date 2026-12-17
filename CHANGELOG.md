@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `TODO.md`: item 64 tracks the six open Dependabot alerts of Jami Web's npm lockfile
 - `TODO.md`: item 63 proposes the SdWa5 HTML docs at `docs.sdwa5.org`
 - `TODO.md`: item 62 proposes a Peekaping evaluation for local service monitoring
 - `TODO.md`: item 61 proposes single sign-on for every SdWa5 application

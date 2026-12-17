@@ -692,3 +692,12 @@
        table; then the link in the README of `SdWa5/dsp`
     6. deploy by `git pull` in `/opt/docker` as usual, then check the site, the certificate and a broken-link scan
     not a wiki: the pages are generated from the repositories and stay there, so `wiki.sdwa5.org` would copy them.
+
+64. (proposal) **Jami Web's npm lockfile carries six open Dependabot alerts** (ca. 25 Minuten, estimate `aea2d7ae`).
+    Measured on 2026-12-17 in `jami-web/package-lock.json`, all scope runtime: `ws` below 8.23.0
+    (GHSA-37g9-w4hg-h9qr, high), `cross-spawn` below 7.1.1 and 7.1.0 (GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh,
+    high), `css-what` below 8.1.0 (three advisories, medium). Jami Web is reached only through an SSH tunnel to
+    `127.0.0.1:8008` ([docs/jami.md](docs/jami.md)), which limits who can send it input.
+    1. update the lockfile, or `overrides` in `jami-web/package.json` where the parent pins an old major
+    2. rebuild the local image with its next build number, as `docker-compose.yml` describes
+    3. check that the linked account still connects and a message goes both ways, then close the alerts

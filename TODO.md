@@ -654,3 +654,41 @@
     forward-auth in front of its Caddy site. Include offboarding (a removed Workspace user loses every login),
     the break-glass admin per application, and how item 47's member accounts fit in. Plan first, then build per
     application.
+
+62. (proposal) **Evaluate Peekaping for local service monitoring on the Contabo VPS** (ca. 1 Stunde for a test).
+    Keep at least one monitoring system outside Contabo with independent alert delivery.
+    Retain the existing [external vps-health heartbeat](docs/monitoring.md#dead-mans-switch).
+    Configure an independent HTTPS check for Peekaping itself if the pilot proceeds, because
+    Peekaping can fail while the VPS still sends its heartbeat. Additional Contabo VPSs or
+    [remote probes](https://docs.peekaping.com/self-hosting/remote-probes/) can add check locations.
+    Remote probes still rely on the Peekaping server to receive results and send alerts.
+    1. In a test environment, start Peekaping after its runtime, storage and required network
+       dependencies are ready. Wait for its health check before starting the monitored application
+       stacks. Stop those stacks before Peekaping on orderly shutdown.
+    2. Try a [Peekaping maintenance window](https://peekaping.com/) that begins before planned
+       shutdown and covers startup until the monitored endpoints are healthy. Check how that fits
+       the [automatic reboot policy](docs/maintenance.md#automatic-reboots). Startup and shutdown
+       ordering alone can generate alerts while application endpoints are intentionally down.
+    3. Verify that a single service failure alerts and recovers, a planned reboot avoids false
+       service alerts, and the independent system alerts both when only Peekaping stops
+       and when the test host stops sending its heartbeat.
+       Keep the existing monitoring active during the trial.
+
+63. (proposal) **The SdWa5 HTML docs at `docs.sdwa5.org` (owner, 2026-12-17)** (ca. 1 Stunde, estimate `1eb9775e`).
+    The generated pages of the public repository `SdWa5/dsp` (`docs/*.html` with `docs/routing/`: Home rig, Hall
+    rig, Routing, Wiring, Home sessions, Hall sessions, Measurements) are read only on GitHub or locally today.
+    Serve them from this host's Caddy as a static site, the sdwa5-dsp pages under `/dsp/` and a small index at `/`
+    for further repositories later, such as sdwa5-3d.
+    1. the owner adds the DNS record `docs` (CNAME to `sdwa5.org`) at Squarespace, which has no API, before the
+       Caddy block goes live, because Caddy retries ACME forever on a name without DNS
+    2. generalize `monitoring/chimodiazz-deploy.sh` into a pull deploy that both sites use: fetch, reset, back-off
+       and one mail per failure stay as they are; a public repository needs no deploy key, and a static site needs
+       no rebuild. The pull decision of that script holds here too: a push deployment would need the SSH key that
+       item 1 is still blocked on
+    3. cron entry every five minutes like `chimodiazz-deploy`, a sparse checkout of `docs/` only
+    4. Caddy site `docs.sdwa5.org` with `file_server`, the shared imports, and `X-Robots-Tag: noindex` until the
+       owner decides whether search engines may index the pages, since they name the hall and the gear
+    5. bats tests beside `tests/chimodiazz-deploy.bats` and `tests/caddyfile.bats`, `docs/` page, README services
+       table; then the link in the README of `SdWa5/dsp`
+    6. deploy by `git pull` in `/opt/docker` as usual, then check the site, the certificate and a broken-link scan
+    not a wiki: the pages are generated from the repositories and stay there, so `wiki.sdwa5.org` would copy them.

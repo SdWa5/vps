@@ -285,19 +285,23 @@ Items marked `(internal)` are tracked outside this repository.
     (`user-1001.slice` `MemoryCurrent`), the running dockware shop ca. 575 MiB anonymous plus 63 MiB shmem;
     the slice's 1536M cap filled with reclaimable page cache without an OOM kill.
     Headroom measured 2026-11-17 18:43: 2.4 GiB RAM available of 5.8 GiB, 45 GB disk free of 99 GB, load 0.5 on
-    4 cores. GitLab needs more RAM than that, Forgejo or Gitea fits. Contabo upgrades offered the same day (current
-    VPS 1 NVMe 4 cores, 6 GB, 100 GB NVMe, €9.64 a month with Auto Backup): Cloud VPS 6 NVMe 6 cores, 12 GB,
-    100 GB NVMe for €13.81; Cloud VPS 6 SSD 12 GB, 200 GB SSD for €12.92; Storage VPS 30 6 cores, 18 GB, 1 TB SSD,
-    no snapshots for €16.66; Cloud VPS Plus 4 8 GB, 150 GB NVMe for €19.05. Live migration keeps the data and
-    takes up to 48 hours. Downgrades are impossible.
+    4 cores. GitLab needs more RAM than that, Forgejo or Gitea fits. GitLab's docs ask for 16 GB, for at least 8 GB, and
+    for 2.5 GB only in the small-memory setup. The current VPS 1 NVMe has 4 cores, 6 GB and 100 GB NVMe. Contabo's
+    larger plans, read on 2026-12-22: Cloud VPS 6 with 6 cores, 12 GB and either 200 GB SSD or 100 GB NVMe; Cloud VPS
+    Plus 4 with 4 cores, 8 GB and 150 GB NVMe; Storage VPS 30 with 6 cores, 18 GB and 1 TB SSD, without snapshots and
+    Auto Backup. An upgrade in place keeps the IP address and takes up to 48 hours. Live migration keeps the data only
+    while the disk type stays NVMe, so an upgrade to an SSD plan wipes the server
+    ([Contabo](https://help.contabo.com/en/support/solutions/articles/103000269700-how-to-make-changes-to-your-vps-or-vds-plan)).
+    Downgrades are impossible.
     - **GitLab CE**, decided on 2026-11-21 over Forgejo. Measured the same day: 2178 MiB available,
       so GitLab's memory-constrained minimum (2.5 GB) does not fit without more RAM. Consequences for the plan: pull mirroring is a Premium feature, so GitLab becomes the
       primary and push-mirrors to GitHub; 10 private repos have 18 GitHub workflows to port or keep on the GitHub
       mirror; upgrades must pass the required stops x.2, x.5, x.8 and x.11
-    - (decision) **Host**, open since 2026-11-21. Options: an own Hetzner Cloud CX33 (4 vCPU, 8 GB, 80 GB, ca.
-      €8.49 net plus €0.50 IPv4 a month by third-party listings after Hetzner's 15.06.2026 price change, billed
-      hourly, separate from Vaultwarden), or this VPS upgraded to Cloud VPS 6 NVMe (+€4.17 a month, irreversible,
-      GitLab in a rootless sandbox next to Vaultwarden, omnibus rootless untested). The plan follows the choice
+    - (decision) **Host**, open since 2026-11-21. Options: an own Hetzner Cloud CX33 (4 vCPU, 8 GB, 80 GB, billed
+      hourly, separate from Vaultwarden); this VPS upgraded in place to Cloud VPS 6 NVMe (data kept, irreversible); or a
+      new Cloud VPS 6 SSD that replaces this VPS (200 GB, new IP address, so the A records change; this server stays as
+      fallback until the new one is checked). On the last two GitLab runs in a rootless sandbox next to Vaultwarden,
+      omnibus rootless untested. Amounts (internal). The plan follows the choice
 13. **host the sdwa5.org dns ourselves** (priority low). today the domain and its dns sit
     at squarespace, and squarespace has no dns api. checked on 2026-10-16: it offers commerce apis only,
     its reseller apis are for approved partners, and its dns page drives an undocumented internal

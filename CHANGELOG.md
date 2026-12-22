@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- `TODO.md`, `docs/shopware/TODO.md` and this file: inline effort estimates (public repo)
 - `TODO.md` item 51, server secrets in the owner's My Drive, done
 
 ### Security
@@ -2952,7 +2953,7 @@ From the 2026-09-13 audit of all three repositories. The root repository's
   task is dead so `log_entry`, `cart`, `payment_token`, `sales_channel_context`, `version` and
   `import_export_file` grow unpruned, and 9 messages sit unconsumed in the `async` transport with 0
   failed. Written up in `docs/shopware/infrastructure.md` and filed as item 1 of
-  `docs/shopware/TODO.md` at ca. 1 Stunde 30 Minuten, because the fix needs a decision about where
+  `docs/shopware/TODO.md`, because the fix needs a decision about where
   that process lives and it touches a live internet-facing shop.
 - The likely mechanism is recorded as a **hypothesis rather than a measurement**: all tasks stop at
   the same moment and `shopware.invalidate_cache` shows a last run four minutes before its next due

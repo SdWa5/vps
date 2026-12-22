@@ -1,4 +1,4 @@
-1. automatic provisioning and deployment (ca. 8 Stunden)
+1. automatic provisioning and deployment
 
     today only the vaultwarden **image** updates itself, daily, via
     [monitoring/vaultwarden-autoupdate.sh](monitoring/vaultwarden-autoupdate.sh). everything in this
@@ -7,7 +7,7 @@
     manually, which is the same silent-drift class the monitoring work removed for image versions.
 
     decided on 2026-09-03: push-based github action. a pull-based self-update cron job on the vps was
-    the cheaper alternative at ca. 2 Stunden 30 Minuten and was considered and rejected, because the action gives
+    the cheaper alternative and was considered and rejected, because the action gives
     a deployment record per merge and gated deploys. do not re-open that comparison without a reason.
 
     1. move credentials from vps to [docs/vaultwarden.md](docs/vaultwarden.md)
@@ -36,7 +36,7 @@
        [docs/dolibarr.md](docs/dolibarr.md#api-access). shopware's read side is already documented in
        [docs/shopware/admin-api.md](docs/shopware/admin-api.md). what is missing is the drive side and
        a decision on what should actually flow between the three, because "if possible" was never
-       turned into a list of records (`decision`, ca. 1 Stunde)
+       turned into a list of records (`decision`)
     2. **the write path exists now for person records**, see
        [tools/dolibarr/set-address.sh](tools/dolibarr/set-address.sh). setup values stay a ui job,
        because `/setup/company` is `GET` only, measured against the live instance on 2026-09-14
@@ -57,7 +57,7 @@
        downloaded artifacts in 27 languages rather than configuration. every file under
        `minecraft-data/` arrived in one commit and none has been edited since, so nothing
        there is hand-maintained. untracking the translations is cleanup with no security value, and it
-       makes the next `git pull` on the host delete them, so it is not free (ca. 10 Minuten)
+       makes the next `git pull` on the host delete them, so it is not free
     3. `ops.json` and `whitelist.json` are tracked and hold **five** distinct Minecraft usernames with
        their UUIDs, not four. counted on 2026-09-13: `bestcodename`, `Boehmb0Ss`, `DCXI`, `Emirgfk`
        and `NABI`, several of them appearing twice with an offline and an online uuid. the same names
@@ -71,11 +71,10 @@
        change it, so this is a message to those people rather than an action here. **which accounts
        they are and what they hold is deliberately not written down**, here or in
        `sdwa5/docs/services.md`, because read beside a reachable `vault.sdwa5.org` it names the soft
-       target and prices it. the admin panel has it for anybody who should (ca. 10 Minuten)
+       target and prices it. the admin panel has it for anybody who should
     2. finish the emergency access enrolment with the new member, in progress since 2026-09-08, so the
        org has a recovery path that does not depend on one master password. the grantee count is the
        thing to check in the admin panel and is not written down here, for the same reason as 6.1
-       (ca. 15 Minuten)
     3. ipv6 drops out for minutes at a time and recovers on its own. the first time was 2026-09-08 and
        the second was 2026-10-15, from at least 01:43 to 01:52 Berlin time. measured during the second:
        the host kept its address and its static default route via `fe80::1`, echo requests and tcp syns
@@ -92,7 +91,7 @@
        a further both-target failure at 14:03 with ipv4 working and neighbour REACHABLE. the raw evidence
        and a German Contabo draft are retained privately; the temporary cron is retired. the remaining
        action is for the operator to submit the request, then track Contabo's answer. see the
-       [measurement result](docs/monitoring.md#ipv6-reachability-log) (ca. 10 Minuten)
+       [measurement result](docs/monitoring.md#ipv6-reachability-log)
     4. **DONE on 2026-09-13.** `/opt/docker` had been unable to pull since the 2026-09-12 move: its
        `origin` still named the deleted personal repository and its `HEAD` was a pre-rewrite commit
        that existed nowhere. Nothing noticed, because deploys are manual. It now tracks
@@ -129,7 +128,7 @@
        its only private half was removed from this host on 2026-09-13. The registration lapses on its
        own when the retention window closes, around **2026-12-11**. The test that confirms the
        diagnosis is to try adding fingerprint `SHA256:9cc+0NXJEYRo7xyJ2WeTAFQbE94nDbCap3kgNdX39IU` as a
-       deploy key in mid-December; if it is accepted then, this was the cause (`decision`, ca. 5 Minuten)
+       deploy key in mid-December; if it is accepted then, this was the cause (`decision`)
 
     5. **Six deleted repositories are still restorable, so the pre-rewrite history is unreachable rather
        than destroyed.** This is the one place the go-public work overstated itself, corrected
@@ -150,7 +149,7 @@
        is a different sentence from "it is gone". Decided on 2026-10-17: the window closes on its own,
        and after 2026-12-12 a check confirms that the six are gone from
        <https://github.com/settings/repositories> and the organization's equivalent, together with the
-       deploy key test in 6.4 (ca. 5 Minuten)
+       deploy key test in 6.4
 
        **A history rewrite breaks this again**, because the host's `HEAD` stops existing. The repair is
        `fetch` plus `reset --hard` and never a re-clone, since `/opt/docker` carries the untracked
@@ -173,14 +172,13 @@
        is the obvious move and the dangerous one, because it reaches the network from a production
        shop, it can fail halfway, and the rollback would have to undo it as well. A safer shape runs
        it only when `composer.lock` moved, behind the same rollback, with the vendor directory
-       snapshotted first (ca. 3 Stunden)
+       snapshotted first
     2. store-bought plugins. These come from `packages.shopware.com` through composer, which
        `sdwa5.org` does since 2026-10-01 with its own shop token in an untracked `auth.json`, see
        [docs/shopware/plugins.md](docs/shopware/plugins.md). Chimo Diazz would need the composer
        token of its own shop, and installing it on deploy is then the same question as half 1. What
        is still wanted is a check that alerts when a plugin lands in `custom/plugins/` through the
        admin's plugin manager instead, because that one is locked as a path and not reproducible
-       (ca. 2 Stunden)
    Settled by #35, whose image build runs `composer install` once per release instead of on the
    live shop.
 8. **Chimo cannot see what his own deploy did.** Deployment is a pull from this side, so a push into
@@ -231,7 +229,7 @@
        because losing that key should cost the shop and nothing else. Revocation is one line out of
        `authorized_keys`. **Worth doing in the same pass is an `AllowGroups`**, since today any
        account on this host that has a key can log in, and that was acceptable while there was only
-       one such account (ca. 3 Stunden)
+       one such account
     2. **a status file that the deploy script writes and Caddy serves.** Each run would record the
        branch, the commit, the timestamp, the outcome and, on a failure, the tail of the command that
        failed, as JSON somewhere under `/opt/docker`, and a `handle` in the `chimodiazz.sdwa5.org`
@@ -239,20 +237,20 @@
        it opens no port and no account, and an agent can poll it. What it needs deciding first is
        whether commit hashes and build error output are fit to sit behind a single static token on a
        public name, and whether a failing `theme:compile` may quote plugin source. The state file is
-       worth building either way, because proposal 1 wants the same data to print (ca. 1 Stunde 30 Minuten)
+       worth building either way, because proposal 1 wants the same data to print
     3. **the same result written back to `chimodiazz/website` as a commit status**, which is where he
        is looking anyway and where an agent reads it without any new endpoint. It costs a token with
        write access to a repository this host does not own, which inverts the read-only direction that
        the pull deployment was chosen for in the first place. That is the reason to expect this one to
-       be rejected rather than a detail to solve (ca. 2 Stunden)
+       be rejected rather than a detail to solve
     4. **a second recipient for this script alone**, by setting `MONITOR_MAIL_TO` in
        `/etc/cron.d/chimodiazz-deploy` rather than in `.env`, so the deploy mails reach him and the
        rest of the host's monitoring does not. It is the cheapest of the four and it closes the human
-       half only, because a mailbox is not something his session reads (ca. 15 Minuten)
+       half only, because a mailbox is not something his session reads
 9. **Paperless-ngx follow-ups** ([docs/paperless.md](docs/paperless.md)). Two instances, one for the
-    Verein and one for the household, live on prod since 2026-10-16 (ca. 1 Stunde 10 Minuten for what is left)
-    0. the second household account logs in to paper.ripper.sdwa5.org once and enrolls TOTP (priority low,
-       ca. 5 Minuten). It is a confirmed member of the household Vaultwarden organization since 2026-11-04, which
+    Verein and one for the household, live on prod since 2026-10-16
+    0. the second household account logs in to paper.ripper.sdwa5.org once and enrolls TOTP (priority low).
+       It is a confirmed member of the household Vaultwarden organization since 2026-11-04, which
        holds the household logins. All other logins have TOTP since 2026-10-16
     1. maybe fork paperless-ngx into the SdWa5 organization rather than running the upstream image
        unchanged. Nothing asks for a code change yet, so a fork is worth it only once one does,
@@ -262,7 +260,7 @@
     3. photograph all paper documents and upload them, Verein papers to paper.sdwa5.org and household papers
        to paper.ripper.sdwa5.org. A Paperless mobile app uploads straight from the phone, and the uploader
        becomes the owner. Household papers may go in, because the Contabo panel login, which reaches both
-       instances, has 2FA enabled. The effort depends on the size of the pile, which is not counted yet.
+       instances, has 2FA enabled. The pile is not counted yet.
        Files already on disk go in with `tools/paperless/upload-tree.sh`
 10. **BankSync follow-ups** ([docs/dolibarr.md](docs/dolibarr.md#custom-modules)). Live since 2026-10-05,
     at v1.4.0 since 2026-10-26 and still in dry run, account 4 mapped, daily job at 06:00 UTC, queue mail
@@ -281,7 +279,7 @@
     links into the main content the same way or by dropping them. its aside builds the URL from
     `sw-storefront-url` and `resolved-uri`, which on sdwa5.org gave the technical `/navigation/<id>` path,
     so the aside probably shares the same wrong URL wherever Chimo Diazz has SEO URLs. SdWa5Theme 1.0.4 uses `sw-sales-channel-absolute-base-url` and
-    `sw-original-request-uri` instead (ca. 15 Minuten)
+    `sw-original-request-uri` instead
 12. also host gitlab myself (priority high since 2026-11-08, in a sandbox, [docs/sandbox.md](docs/sandbox.md)) and email (priority medium to low)
     Sizing basis measured 2026-11-17 with 2343 MB available before: an idle rootless daemon costs ca. 111 MiB
     (`user-1001.slice` `MemoryCurrent`), the running dockware shop ca. 575 MiB anonymous plus 63 MiB shmem;
@@ -296,14 +294,14 @@
       carries over. Measured the same day: 2178 MiB available, so GitLab's memory-constrained minimum (2.5 GB) does
       not fit without more RAM. Consequences for the plan: pull mirroring is a Premium feature, so GitLab becomes the
       primary and push-mirrors to GitHub; 10 private repos have 18 GitHub workflows to port or keep on the GitHub
-      mirror (ca. 3 Stunden); the employer's CI/CD components are licensed `proprietary`, so only the know-how
+      mirror; the employer's CI/CD components are licensed `proprietary`, so only the know-how
       carries over; upgrades must pass the required stops x.2, x.5, x.8 and x.11
     - (decision) **Host**, open since 2026-11-21. Options: an own Hetzner Cloud CX33 (4 vCPU, 8 GB, 80 GB, ca.
       €8.49 net plus €0.50 IPv4 a month by third-party listings after Hetzner's 15.06.2026 price change, billed
       hourly, separate from Vaultwarden), or this VPS upgraded to Cloud VPS 6 NVMe (+€4.17 a month, irreversible,
       GitLab in a rootless sandbox next to Vaultwarden, omnibus rootless untested). Employer infrastructure (an old
-      Hetzner VPS or a Proxmox VM) is possible but not preferred. The plan follows the choice (ca. 30 Minuten)
-13. **host the sdwa5.org dns ourselves** (priority low, ca. 4 Stunden). today the domain and its dns sit
+      Hetzner VPS or a Proxmox VM) is possible but not preferred. The plan follows the choice
+13. **host the sdwa5.org dns ourselves** (priority low). today the domain and its dns sit
     at squarespace, and squarespace has no dns api. checked on 2026-10-16: it offers commerce apis only,
     its reseller apis are for approved partners, and its dns page drives an undocumented internal
     endpoint. every record is therefore a hand step in the squarespace ui
@@ -338,23 +336,23 @@
     the message and closes the merged ticket, and REST endpoints so `sync-pm.sh` can write both.
     Publish it as an open-source module, deployed like BankSync via
     [tools/dolibarr/deploy-module.sh](tools/dolibarr/deploy-module.sh)
-    1. check Dolistore and GitHub for an existing module first (ca. 15 Minuten)
-    2. build, test against the 23.0 image and publish (ca. 12 Stunden)
+    1. check Dolistore and GitHub for an existing module first
+    2. build, test against the 23.0 image and publish
 16. **migrate the remaining Dolibarr workarounds into module endpoints**
     ([docs/dolibarr.md](docs/dolibarr.md#custom-modules)). The rule is to extend Dolibarr through its
     own module mechanism, never around it, and to migrate each workaround when its area is touched.
     Three remain
     1. the company address. `/setup/company` is `GET` only, so the address of the Verein itself is a
        ui job beside [tools/dolibarr/set-address.sh](tools/dolibarr/set-address.sh), which covers
-       person records only. a PmTools route or a small module of its own would write it (ca. 1 Stunde 30 Minuten)
+       person records only. a PmTools route or a small module of its own would write it
     2. the `sdwa5-inventur` tools that pipe PHP through `docker exec`, namely the auslagen import, the
        kassenbuch and subscription dumps and the PayPal history. each becomes a module endpoint or a
-       BankSync feature (ca. 8 Stunden)
+       BankSync feature
     3. editing a membership subscription, which today is a recipe around `Subscription::update()`
        because the ui refuses reconciled lines and rewrites bank line dates. a module endpoint would
-       wrap that call with its checks (ca. 2 Stunden)
-17. **bring the Chimo Diazz shop back on the production image's core version and PHP 8.5** ([docs/chimodiazz.md](docs/chimodiazz.md))
-    (ca. 1 Stunde 30 Minuten). It is switched off since 2026-10-24 and still runs 6.7.11.1 on PHP 8.2.31. The way
+       wrap that call with its checks
+17. **bring the Chimo Diazz shop back on the production image's core version and PHP 8.5** ([docs/chimodiazz.md](docs/chimodiazz.md)).
+    It is switched off since 2026-10-24 and still runs 6.7.11.1 on PHP 8.2.31. The way
     back (`PHP_VERSION=8.5`, the mitigation ini mount, the cron files, the monitoring defaults and the
     Caddy proxy) is listed at the top of docs/chimodiazz.md. `composer audit --locked` with the vendored
     Composer reported 24 advisories in 9 packages on 2026-10-16. The procedure is the main shop's in
@@ -363,22 +361,22 @@
     the private `chimodiazz/website`, so the new lock presumably has to land there and needs Chimo's side
     Superseded by #35 if that lands first; the dockware route stays the fallback. Either way the return
     starts with the proposal "Chimo Diazz's return through its sandbox" at the end of this file.
-18. **Paperless AI features with a local model** ([docs/paperless.md](docs/paperless.md)) (ca. 2 Stunden).
+18. **Paperless AI features with a local model** ([docs/paperless.md](docs/paperless.md)).
     Paperless-ngx 3.x offers AI suggestions and a document chat behind `PAPERLESS_AI_ENABLED`, with Ollama
     as one of its backends, and both instances run with it off. `docker-compose.yml` already holds an
     `ollama` service as the inactive profile `ollama`, loopback-only on a network of its own. Paperless
     would need a network path to it, and document text would then never leave the VPS. RAM is the open
     question, because a model next to two shops and two Paperless instances on 5.9 GB needs measuring
     before it is switched on
-19. **the Chimo Diazz shop never delivers a mail** ([docs/chimodiazz.md](docs/chimodiazz.md#dockwares-bundled-tools-were-public-and-are-not-any-more))
-    (ca. 45 Minuten). Measured 2026-10-16: its `core.mailerSettings.emailAgent` is empty, so
+19. **the Chimo Diazz shop never delivers a mail** ([docs/chimodiazz.md](docs/chimodiazz.md#dockwares-bundled-tools-were-public-and-are-not-any-more)).
+    Measured 2026-10-16: its `core.mailerSettings.emailAgent` is empty, so
     Shopware falls back to `.env`'s `MAILER_DSN=smtp://127.0.0.1`, which is dockware's MailCatcher. Order
     confirmations and password resets land there. Give it the main shop's relay settings, check that the
     Workspace relay accepts its sender address, send a test mail, then set `SDWA5_STOP_MAILCATCHER=1` for
     it in `projects/chimodiazz/docker-compose.yml` and adjust `CLOSED_LISTENERS` in `monitoring/security-recheck.sh`
     With #35 the relay settings become a step of Chimo's return, and the MailCatcher fallback disappears.
 20. **a shared org IT mailbox it@sdwa5.org as the only monitoring recipient** ([docs/monitoring.md](docs/monitoring.md))
-    (priority medium, ca. 25 Minuten). Since 2026-11-03 `MONITOR_MAIL_TO` in the vps `.env` lists the private
+    (priority medium). Since 2026-11-03 `MONITOR_MAIL_TO` in the vps `.env` lists the private
     Gmail address alone. Change the default in `monitoring/lib.sh` and `.env.example` to it@sdwa5.org and drop
     the `.env` line. Whether the mailbox exists is unchecked; if not, it gets created first, as a Workspace group
     or shared inbox. Measured 2026-11-03: no file under `/etc/cron.d` sets `MONITOR_MAIL_TO`. Shopmon's
@@ -392,9 +390,9 @@
     2. a share button per slide that calls `navigator.share` with that url, and the WhatsApp, Telegram
        and e-mail links as the fallback. the image build runs `shopware-cli project ci`, which
        builds a theme's storefront javascript, so the js build presumably exists since SEC-31; the theme's first
-       `main.js` verifies it (ca. 3 Stunden)
+       `main.js` verifies it
 22. **redirect `d.sdwa5.org` and `donate.sdwa5.org` to the PayPal donation page** ([docs/caddy.md](docs/caddy.md))
-    (priority high, ca. 30 Minuten). The donation links on sdwa5.org point to `https://paypal.me/SdWa5`
+    (priority high). The donation links on sdwa5.org point to `https://paypal.me/SdWa5`
     (measured 2026-10-16). Neither name has a DNS record yet
     1. two A records `d` and `donate` to 158.220.127.232 at Squarespace, entered by hand, since Squarespace
        has no DNS API (TODO #13)
@@ -402,17 +400,16 @@
        resolve, because Caddy retries ACME forever on a name without DNS
     3. the two names in `security-recheck.sh` (HSTS and TLS) and `docs/caddy.md`. `RECHECK_SITES` expects a
        200, so the check has to accept the redirect to PayPal there
-23. **change Dolibarr passwords through the API and the MCP server** ([docs/dolibarr.md](docs/dolibarr.md#mcp-server))
-    (ca. 2 Stunden). Dolibarr 24 already accepts `pass` in `PUT /users/{id}`, given the `user > password`
+23. **change Dolibarr passwords through the API and the MCP server** ([docs/dolibarr.md](docs/dolibarr.md#mcp-server)).
+    Dolibarr 24 already accepts `pass` in `PUT /users/{id}`, given the `user > password`
     right or admin (`user/class/api_users.class.php`, read on 2026-10-16). `GET /users/{id}/setPassword`
     only generates a random password and needs `API_ENABLE_LOGIN_API` and `API_ALLOW_PASSWORD_RESET`, so
     it does not fit
     1. a `set-password` command beside [tools/dolibarr/doli.sh](tools/dolibarr/doli.sh) that reads the new
-       password from a file or a pipe such as `<(bw get password ID)` and never prints it (ca. 45 Minuten)
+       password from a file or a pipe such as `<(bw get password ID)` and never prints it
     2. an MCP tool for the same call through the `addMcpTools` hook of PmTools. Decide first whether an MCP
        client may change passwords at all, because the `mcp` user would need the password right for it
-       (ca. 1 Stunde 15 Minuten)
-24. **a new UI for Dolibarr that talks to it only over REST** (ca. 40 Stunden for a first version).
+24. **a new UI for Dolibarr that talks to it only over REST**.
     Dolibarr's own UI hides common actions. The password change is the case found on 2026-10-16. Dolibarr 24
     has no button for it, the new password goes into the Password field of the Modify form
     (`user/card.php?id=<id>&action=edit`), and the **Reinit password** button generates a random one instead
@@ -426,7 +423,7 @@
        API key per user or through the login API, which is off today
 25. **rename the PmTools module, since it becomes the general REST and MCP extension of Dolibarr**
     ([SdWa5/dolibarr-pmtools](https://github.com/SdWa5/dolibarr-pmtools),
-    [docs/dolibarr.md](docs/dolibarr.md#custom-modules)) (ca. 3 Stunden). It started with the ticket
+    [docs/dolibarr.md](docs/dolibarr.md#custom-modules)). It started with the ticket
     routes and the ten `pm_*` MCP tools, and #16 and #23 add
     endpoints outside project management. The new name is open. A rename touches
     1. the module class `modPmTools`, its `rights_class` `pmtools`, the `MAIN_MODULE_PMTOOLS` constant and the
@@ -445,11 +442,10 @@
     own migration. it overlaps with #17 and #35, whose image would move along, and waits while the shop is
     not an active project. Since 2026-11-17 the shop's sandbox ([docs/sandbox.md](docs/sandbox.md)) already
     lands an escape as an unprivileged uid instead of root; a separate vps would also separate the kernel
-    (ca. 3 Stunden)
-27. **delete the evidence of the 2026-10-24 compromise check after 2026-11-23** (ca. 5 Minuten).
+27. **delete the evidence of the 2026-10-24 compromise check after 2026-11-23**.
     `/root/forensics-20261024`, the `forensic/*:20261024` images and the Dolibarr 24.0.2 upgrade leftover
     `/var/tmp/archive-verify.calVSV` (94 MB, a copy of Dolibarr documents) on the host
-28. (proposal) **state the server-log retention on the Datenschutz page** (ca. 10 Minuten). Its section
+28. (proposal) **state the server-log retention on the Datenschutz page**. Its section
     "Speicherdauer" names no period for the IP address, browser and access times it lists under server logs.
     The Caddy access logs `/var/log/caddy/access-*.log` keep 14 days since 1.97.0, so the page would say
     "14 Tage".
@@ -460,78 +456,77 @@
     or an edit to `sshd_config` could still add a key source such as `AuthorizedKeysCommand`, `TrustedUserCAKeys`
     or `AuthorizedPrincipalsFile`. The hourly part would read `sshd -T` and be CRIT on any of those, on password
     or keyboard-interactive login, on a file in `sshd_config.d` other than `10-hardening.conf`, and on a relay key
-    line without `restrict` (ca. 1 Stunde)
+    line without `restrict`
 30. (proposal) **count primary groups in the account check** ([monitoring/account-check.sh](monitoring/account-check.sh)).
     The check reads only the member lists in `/etc/group`, while an account whose `/etc/passwd` group is
     `sudo` or `docker` is just as much a member. The check would compare the group ids too. `admin` (uid
     1000) has a private group of the same name, which is on the list of root-equivalent groups, so `admin`
     would leave that list. Debian's sudoers grants nothing to `%admin`, and a rule for it is already CRIT
-    (ca. 25 Minuten)
 31. (proposal) **a package integrity check** ([docs/monitoring.md](docs/monitoring.md)). `dpkg --verify` finds no
     changed file outside the config files today (measured 2026-10-24). A run in `vps-health.sh` that is CRIT on
     a changed package file would catch a replaced `sshd`, `sudo` or library, which no check covers now. Root can
     rewrite dpkg's checksums too, so it catches careless or partial tampering, not a full root compromise. Its
-    run time decides between a daily and an hourly run (ca. 45 Minuten)
+    run time decides between a daily and an hourly run
 32. (proposal) **review the access-log redaction from 2026-10-31** ([docs/caddy.md](docs/caddy.md#access-logs)).
     In the first hour only scanner parameters appeared, so the redacted names come from the applications' known
     links, not from traffic. The pattern matches exact names, so a name such as `_sw_payment_token` or
     `securekey` would pass unredacted, and so would a token percent-encoded inside a `next=` target. After a
     week, list the query parameter names per site, names and counts only, then add the secret ones to the
     `access_log` snippet and to the `logs:` probe. The log also records request headers such as Shopmon's
-    `Shopmon-Shop-Token`, which the snippet should redact too (ca. 40 Minuten)
+    `Shopmon-Shop-Token`, which the snippet should redact too
 33. (proposal) **one site list for the access-log probe** ([tests/caddyfile.bats](tests/caddyfile.bats)). The
     sites live in the Caddyfile's `import access_log` lines and again in `ACCESS_LOG_SITES` of
     `security-recheck.sh`, so a new site without the second edit gets no `logs:` probe, and nothing says so. A
-    bats test that compares the two lists would fail CI instead (ca. 10 Minuten)
+    bats test that compares the two lists would fail CI instead
 34. (proposal) **test the console login with root's password once**
     ([docs/ssh-hardening.md](docs/ssh-hardening.md#login-accounts-and-roots-keys)). Root has a password
     (`passwd -S` shows `P`), but whether it logs in on the Contabo VNC console is untested, and that console is
-    the way back after a lost key. It needs the password from the vault and the Contabo panel (ca. 10 Minuten)
+    the way back after a lost key. It needs the password from the vault and the Contabo panel
 
 35. (proposal) **Chimo Diazz onto the production image when it returns** ([docs/shopware/image.md](docs/shopware/image.md)).
     SEC-31 moved sdwa5.org off dockware, and Chimo Diazz stays on it while switched off. The same build with
     the shop's own Composer project and theme from `chimodiazz/website` would settle #7, #17 and #19, end the
     root/root login and setuid `sudo` there, and give it a clean database stop. A move off this host (#26) would
-    take the image along (ca. 8 Stunden). The image is built in or loaded into the `chimodiazz` sandbox, and the
+    take the image along. The image is built in or loaded into the `chimodiazz` sandbox, and the
     return starts with the proposal "Chimo Diazz's return through its sandbox" at the end of this file. Dependabot PR #4 (dockware 6.7.11.1 to 6.7.15.1) belongs here and #17,
     and closes once neither needs dockware
-36. (proposal) **retire the dockware data of sdwa5.org after the rollback window** (ca. 30 Minuten). Tag a restic
+36. (proposal) **retire the dockware data of sdwa5.org after the rollback window**. Tag a restic
     snapshot `sdwa5-archive` holding `shopware-html-data/`'s untracked docroot and `shopware-mysql-data/`, then
     delete both together with `shopware-legacy-data-20260327/`, the unused MySQL datadir of 2026-03-27 that sat in
     `shopware-data/`, and move the tracked shop sources from `shopware-html-data/` into `shopware/`
-37. (proposal) **a vps-health WARN for a pending `docker-ce` or `containerd.io` update** (ca. 25 Minuten), including
+37. (proposal) **a vps-health WARN for a pending `docker-ce` or `containerd.io` update**, including
     `docker-ce-rootless-extras`, which is upgraded to the same version as `docker-ce`. Both
     come from download.docker.com and restart every container, so they are held for a window rather than
     applied unattended, and nothing reports that one is waiting
-38. (proposal) **SEC-33: check the running shop image and its writes** (ca. 1 Stunde). Compare the image ID of
+38. (proposal) **SEC-33: check the running shop image and its writes**. Compare the image ID of
     `shopware` with the one `docker-compose.yml` names, and report `docker diff shopware` outside `var/cache`
     and `/tmp`, since a write to the code is what a compromise of the shop would leave
-39. (proposal) **a vps-health WARN when the running shop image is older than 45 days** (ca. 25 Minuten). The image
+39. (proposal) **a vps-health WARN when the running shop image is older than 45 days**. The image
     is only as patched as its last build, so its build date is the patch cadence of the shop
-40. (proposal) **`read_only: true` for the shop container** (ca. 1 Stunde 30 Minuten). Measure `docker diff` first, then give
+40. (proposal) **`read_only: true` for the shop container**. Measure `docker diff` first, then give
     tmpfs to what it shows, such as `/config`, `/data` and `/tmp`, with the code owned by root and only `var/`
     writable by 82. Shopware's reference Dockerfile copies the shop with `--chown=82`, so the measurement
     comes first
-41. (proposal) **a retention for the shop's error log** (ca. 25 Minuten). Monolog's `nested` handler keeps every
+41. (proposal) **a retention for the shop's error log**. Monolog's `nested` handler keeps every
     daily file. `max_files: 14` in a `config/packages/prod/monolog.yaml` would cap it, after measuring that the
     override merges with Shopware's handler
-42. (proposal) **keep the database passwords out of `mysqld`'s environment in `shopware_db`** (ca. 45 Minuten). The `mysql:8.4` entrypoint exports `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` from their
+42. (proposal) **keep the database passwords out of `mysqld`'s environment in `shopware_db`**. The `mysql:8.4` entrypoint exports `MYSQL_PASSWORD` and `MYSQL_ROOT_PASSWORD` from their
     `*_FILE`, so the server process carries both, as the security recheck lists. Measure whether a wrapper that
     unsets them before `exec mysqld` keeps the first-start initialisation working, since that needs them
-43. (proposal) **remove FroshShopmon** ([docs/shopware/plugins.md](docs/shopware/plugins.md)) (ca. 45 Minuten). It is deprecated, and FroshTools 3.17.2 or later serves Shopmon through the same integration. Its
+43. (proposal) **remove FroshShopmon** ([docs/shopware/plugins.md](docs/shopware/plugins.md)). It is deprecated, and FroshTools 3.17.2 or later serves Shopmon through the same integration. Its
     uninstall deletes that integration, so run `plugin:uninstall FroshShopmon --keep-user-data` in the running
     container first, then `composer remove frosh/shopmon`, drop its `staging.yaml` entry and the
     `dev-instance.sh` assertion, and rehearse it on the mirror. A separate release keeps the rollback simple
-44. (proposal) **Paperless-ngx 3.3.2 to 3.4.1** ([docs/paperless.md](docs/paperless.md)), Dependabot PR #5
-    (ca. 25 Minuten). Read the release notes, merge, deploy and run the restore drill's checks
-45. (proposal) **two error lines in the deploy log of 2026-11-04** ([tools/shopware/deploy.sh](tools/shopware/deploy.sh))
-    (ca. 25 Minuten). FroshTools logged "Could not persist FroshTools security activity" with
+44. (proposal) **Paperless-ngx 3.3.2 to 3.4.1** ([docs/paperless.md](docs/paperless.md)), Dependabot PR #5.
+    Read the release notes, merge, deploy and run the restore drill's checks
+45. (proposal) **two error lines in the deploy log of 2026-11-04** ([tools/shopware/deploy.sh](tools/shopware/deploy.sh)).
+    FroshTools logged "Could not persist FroshTools security activity" with
     `TableNotFoundException` five times while the helper updated it, and a line "Access denied for user
     'root'@'127.0.0.1' (using password: NO)" appeared, presumably from the `mysqladmin ping`. Neither failed the
     deploy and neither cause is measured. Reproduce both on the mirror with a restore of the 6.7.15.1 image followed
     by the 6.7.16.0 helper, then silence the ping or report the FroshTools order upstream
 46. (proposal) **close the Dolibarr tasks that tickets replaced on 2026-10-15**
-    ([docs/dolibarr.md](docs/dolibarr.md#projects-tasks-and-tickets)) (ca. 25 Minuten). 14 of the 23 open tasks
+    ([docs/dolibarr.md](docs/dolibarr.md#projects-tasks-and-tickets)). 14 of the 23 open tasks
     from 2026-09 still stand next to a ticket with the same subject, such as TK2609-0003 next to TS2610-0036, so
     `todo-sync` lists each of them twice. Set those 14 to 100 % with a note that names the replacing ticket. The
     other nine have no ticket. As of 2026-11-05 TK2609-0007 is done, and TK2609-0002 probably arrived with the last
@@ -539,7 +534,7 @@
     overload in summer 2026, so measuring each Achenbach driver on its own goes into TS2509-0015. The other six
     become tickets or close
 47. (proposal) **public `jami.sdwa5.org` once someone besides the owner keeps an account on the Jami peer**
-    ([docs/jami.md](docs/jami.md#access)) (ca. 1 Stunde 30 Minuten). Until then the UI stays on an SSH tunnel. The steps:
+    ([docs/jami.md](docs/jami.md#access)). Until then the UI stays on an SSH tunnel. The steps:
     - an A record `jami` → 158.220.127.232 at Squarespace, entered by hand
     - a Caddy site with `import hide_server_headers`, `import access_log jami.sdwa5.org` and HSTS that answers 404
       for `/api/admin`, `/api/admin/*`, `/api/auth/new-account`, `/api/auth/link-token` and `/api/auth/link/*`,
@@ -555,9 +550,8 @@
       login (measured 2026-11-21), so the Caddy 404 on `/api/auth/new-account`, `/api/auth/link-token` and
       `/api/auth/link/*` is the only lock, because the link flow gives a login to any account a stranger links, and
       `tests/caddyfile.bats` asserts all three. Ask upstream for a signup switch in the same issue as `trust proxy`
-      (ca. 5 Minuten)
-48. (proposal) **The Jami peer as the call host of a group** ([docs/jami.md](docs/jami.md#known-limits))
-    (ca. 45 Minuten). A Jami group can name one device as its call host, so group calls run on the
+48. (proposal) **The Jami peer as the call host of a group** ([docs/jami.md](docs/jami.md#known-limits)).
+    A Jami group can name one device as its call host, so group calls run on the
     always-on peer instead of on whichever member starts them. The daemon in `jami_web` supports it, since its
     `jamid.node` carries the swarm keys `rdvAccount` and `rdvDevice` (measured 2026-11-08). Jami Web 0.2.3 has
     no control for it, so the host is chosen in a group's details on the notebook or the phone. The steps:
@@ -569,7 +563,7 @@
     and stays off on the owner's account, because it turns the account into a meeting room that answers every
     incoming call into one conference. A permanent meeting room, if one is wanted, is a separate account on the
     peer with that switch on.
-49. (proposal) **IPv6 for the OpenDHT node** ([docs/jami.md](docs/jami.md#opendht-node)) (ca. 1 Stunde 30 Minuten). The node
+49. (proposal) **IPv6 for the OpenDHT node** ([docs/jami.md](docs/jami.md#opendht-node)). The node
     publishes `udp 4222` on `0.0.0.0` only, because with Docker's userland-proxy an IPv6 publish runs through
     docker-proxy and hides every peer's address. The steps:
     - IPv6 on the `jami` network (a ULA subnet), so Docker DNATs IPv6 natively with the real source addresses
@@ -583,14 +577,14 @@
     own FCM and APNs credentials. Jami's clients list only `dhtproxy1` to `dhtproxy5.jami.net` in
     `config.jami.net/proxyList` (measured 2026-11-12). The UnifiedPush AND_3 fix is OpenDHT PR #804 (merged
     30.11.2025); PR #916 (push platform kept up to date, merged 26.10.2026) is not in v4.4.2.1. The steps:
-    - ask SFL in the Jami forum whether community proxies are wanted in the proxy list (ca. 15 Minuten)
-    - the proxy behind Caddy with an A record `dht` at Squarespace, entered by hand (ca. 2 Stunden), including a
+    - ask SFL in the Jami forum whether community proxies are wanted in the proxy list
+    - the proxy behind Caddy with an A record `dht` at Squarespace, entered by hand, including a
       fail2ban jail on `/var/log/caddy/access-dht.sdwa5.org.log`, `sdwa5-firewall.sh` restoring the jump of
       every `f2b-*` chain rather than only `f2b-sshd`, a Caddy body-size cap, `/node/stats` blocked, a
       measurement whether Jami needs `/node/pingPush`, which would otherwise be an open push relay, and the
       recheck site lists with their tests
-    - optionally a self-hosted ntfy at `ntfy.sdwa5.org` as the UnifiedPush distributor (ca. 1 Stunde 30 Minuten)
-51. (proposal) **Chimo Diazz's return through its sandbox** ([docs/sandbox.md](docs/sandbox.md)) (ca. 45 Minuten).
+    - optionally a self-hosted ntfy at `ntfy.sdwa5.org` as the UnifiedPush distributor
+51. (proposal) **Chimo Diazz's return through its sandbox** ([docs/sandbox.md](docs/sandbox.md)).
     Its container runs in the sandbox daemon since 2026-11-17, so the root-daemon container lists miss it.
     Reference it as `sandbox:name` in `vps-health.sh` `EXPECTED_CONTAINERS`, in `database-backup.sh` (its lock
     block at lines 171-177 then opens a root-owned lock read-only, because `fs.protected_regular=2` blocks root
@@ -598,20 +592,20 @@
     `ISOLATION_APPS` (today they see no root-daemon container and report "not running" as OK,
     `security-recheck.sh:681`) and in its restore check. Install the deploy and worker cron as the account,
     with `SRC_DIR` and `STATE_DIR` in the home and `MONITOR_MAIL_TO` in the cron file
-52. (proposal) **Caddy admin API on a private unix socket** ([docs/caddy.md](docs/caddy.md)) (ca. 15 Minuten).
+52. (proposal) **Caddy admin API on a private unix socket** ([docs/caddy.md](docs/caddy.md)).
     `admin unix//run/caddy/admin.sock` with `RuntimeDirectory=caddy` and mode 0700. The sandbox firewall
     already rejects 127.0.0.1:2019 for sandbox uids; this closes it for every other local uid as well
-53. (proposal) **hide other users' processes and `/var/log/cron.log` from sandbox accounts** (ca. 15 Minuten).
+53. (proposal) **hide other users' processes and `/var/log/cron.log` from sandbox accounts**.
     `/proc` with `hidepid=invisible` and a group for root's monitoring; `/var/log/cron.log` is world-readable,
     measured 2026-11-17
-54. (proposal) **SMTP relay from sandboxes** (ca. 15 Minuten). `smtp-relay.gmail.com` accepts mail from any process
+54. (proposal) **SMTP relay from sandboxes**. `smtp-relay.gmail.com` accepts mail from any process
     on this host by its address, a sandbox included. Reject tcp 25, 465 and 587 in `SANDBOX-POLICY`, or give a
     returning shop its own authenticated sender
-55. (proposal) **disk quota per sandbox** (ca. 20 Minuten). A sandbox shares `/` and only vps-health's disk check
+55. (proposal) **disk quota per sandbox**. A sandbox shares `/` and only vps-health's disk check
     sees it fill; a project quota on `/opt/docker/sandbox/<name>` or a size-limited filesystem would cap it
-56. (proposal) **delete `/root/chimodiazz-premove-20261117.tar` after 2026-11-24** (ca. 5 Minuten). The tar of the
+56. (proposal) **delete `/root/chimodiazz-premove-20261117.tar` after 2026-11-24**. The tar of the
     three Chimo Diazz directories before their move into the sandbox, mode 600, the rollback of that move
-57. (proposal) **own DNS resolver with ad blocking** (ca. 2 Stunden). AdGuard Home as a container, used by the
+57. (proposal) **own DNS resolver with ad blocking**. AdGuard Home as a container, used by the
     household's devices, because it serves DNS-over-TLS and DNS-over-HTTPS itself and tells clients apart by a
     ClientID in the DoT hostname or DoH path; Pi-hole has no DoT or DoH server. Publish tcp 853 and DoH behind
     Caddy, never plain port 53, which would be an open UDP resolver. Allow only known ClientIDs. No VPN, since it
@@ -626,13 +620,13 @@
       The cost is the client on every device and the clash with Mullvad named above
     - neither way blocks ads that come from the content's own servers, such as those of YouTube
 58. (proposal) **new restic repository, since the master key outlived the Drive leak**
-    ([docs/backup.md](docs/backup.md#rotating-the-restic-password)) (ca. 2 Stunden). The password rotated on
+    ([docs/backup.md](docs/backup.md#rotating-the-restic-password)). The password rotated on
     2026-11-17 sat in a Google Doc in the owner's My Drive since 2025-12-06, and the Drive audit log was not
     reachable for ripper@sdwa5.org. A key rotation keeps the master key, so whoever copied the old password together
     with a key file before 2026-11-17 keeps it; the old key files themselves are deleted for good.
-    `restic init --from-repo … --copy-chunker-params` plus `restic copy` replaces the master key. The estimate is
-    the active work; `restic copy` pulls and pushes 109 GiB through the host, and its wall time is unmeasured
-59. (proposal) **a Tor relay, and every public service as an onion service too** (priority low, ca. 3 Stunden).
+    `restic init --from-repo … --copy-chunker-params` plus `restic copy` replaces the master key.
+    `restic copy` pulls and pushes 109 GiB through the host, and its wall time is unmeasured
+59. (proposal) **a Tor relay, and every public service as an onion service too** (priority low).
     Onion services come first. A `tor` container gets one `HiddenServicePort` per Caddy site, Caddy also answers
     the onion host names, and the clearnet sites send an `Onion-Location` header. They need no inbound port, since
     tor connects out. A relay needs an ORPort in `sdwa5-firewall`, and its address then sits in the public Tor
@@ -640,18 +634,18 @@
     payments and the IP-authorised `smtp-relay.gmail.com`. An unlisted obfs4 bridge or a Snowflake proxy avoids
     that, and an exit is out, since its abuse complaints would hit sdwa5.org. Check Contabo's terms on Tor first,
     and size the relay's bandwidth and memory against item 14, since the host has 5.8 GiB RAM
-    1. look for similar decentralised, community-run FOSS projects the host can serve (ca. 1 Stunde). The
+    1. look for similar decentralised, community-run FOSS projects the host can serve. The
        OpenDHT node for Jami already runs ([docs/jami.md](docs/jami.md#opendht-node)). Candidates are the NTP
        Pool, a Syncthing relay, a RIPE Atlas software probe, an I2P router, a Matrix or fediverse server and a
        Nostr relay; compare memory, traffic and abuse exposure per candidate
 
-60. (proposal) **`sync-pm.sh` and the MCP tools set the ticket statuses assigned and waiting** (ca. 45 Minuten).
+60. (proposal) **`sync-pm.sh` and the MCP tools set the ticket statuses assigned and waiting**.
     The spec's `status` knows only `open`, `closed` and `canceled`, and PmTools only closes, cancels and reopens.
     On 2026-11-20 TS2610-0036, -0041 and -0055 moved from waiting (5) to assigned (2) by hand through the core
     `PUT tickets/{id}` with `{"status": 2, "fk_statut": 2}`, which answered 200 and read back as status 2. Reuse
     that core route in `sync-pm.sh` for `assigned` and `waiting`, add a `pm_ticket_update` status field in PmTools
     for the MCP side, and test both
-61. (proposal) **single sign-on for every SdWa5 application** (priority medium, ca. 40 Minuten for the plan).
+61. (proposal) **single sign-on for every SdWa5 application** (priority medium).
     Requested on 2026-11-30. The Caddy sites and containers are Shopware (`sdwa5.org`, shop and admin),
     Vaultwarden (`vault.sdwa5.org`), Dolibarr (`erp.sdwa5.org`), two Paperless-ngx instances (`paper.sdwa5.org`,
     `paper.ripper.sdwa5.org`), Jami Web and `chimodiazz.sdwa5.org`, each with its own accounts today. The Google
@@ -663,7 +657,7 @@
     the break-glass admin per application, and how item 47's member accounts fit in. Plan first, then build per
     application.
 
-62. (proposal) **Evaluate Peekaping for local service monitoring on the Contabo VPS** (ca. 1 Stunde for a test).
+62. (proposal) **Evaluate Peekaping for local service monitoring on the Contabo VPS**.
     Keep at least one monitoring system outside Contabo with independent alert delivery.
     Retain the existing [external vps-health heartbeat](docs/monitoring.md#dead-mans-switch).
     Configure an independent HTTPS check for Peekaping itself if the pilot proceeds, because
@@ -682,7 +676,7 @@
        and when the test host stops sending its heartbeat.
        Keep the existing monitoring active during the trial.
 
-63. (proposal) **The SdWa5 HTML docs at `docs.sdwa5.org` (owner, 2026-12-17)** (ca. 1 Stunde, estimate `1eb9775e`).
+63. (proposal) **The SdWa5 HTML docs at `docs.sdwa5.org` (owner, 2026-12-17)**.
     The generated pages of the public repository `SdWa5/dsp` (`docs/*.html` with `docs/routing/`: Home rig, Hall
     rig, Routing, Wiring, Home sessions, Hall sessions, Measurements) are read only on GitHub or locally today.
     Serve them from this host's Caddy as a static site, the sdwa5-dsp pages under `/dsp/` and a small index at `/`
@@ -693,7 +687,7 @@
        and run a broken-link scan.
     Then link to the docs site from the `SdWa5/dsp` README.
 
-64. (proposal) **Jami Web's npm lockfile carries six open Dependabot alerts** (ca. 25 Minuten, estimate `aea2d7ae`).
+64. (proposal) **Jami Web's npm lockfile carries six open Dependabot alerts**.
     Measured on 2026-12-17 in `jami-web/package-lock.json`, all scope runtime: `ws` below 8.23.0
     (GHSA-37g9-w4hg-h9qr, high), `cross-spawn` below 7.1.1 and 7.1.0 (GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh,
     high), `css-what` below 8.1.0 (three advisories, medium). Jami Web is reached only through an SSH tunnel to

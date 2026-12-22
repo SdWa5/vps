@@ -130,8 +130,8 @@ substitute.
 |---|---|---|
 | `id_ed25519_sdwa5` | the only entry in root's `authorized_keys` | yes |
 
-Fingerprint `SHA256:3r0Dk1tFl8W/iHyFC6rsOFbQ1JznqEeP5+06iYug0mA`, comment
-`stefanr@stefan-desktop sdwa5-vps personal 2026-09-07`.
+Fingerprint `SHA256:3r0Dk1tFl8W/iHyFC6rsOFbQ1JznqEeP5+06iYug0mA`, comment ending in
+`sdwa5-vps personal 2026-09-07`.
 
 This host was **not** exposed by the unprotected copies of the old keys that sat on stefan-notebook
 until 2026-10-04, because `id_rsa` was removed from `authorized_keys` here and `id_ed25519_sdwa5` did

@@ -92,9 +92,7 @@ rclone-vault run lsjson --drive-trashed-only "$remote"
 rclone-vault run delete --drive-trashed-only --drive-use-trash=false --include "/<old key file>" "$remote"
 ```
 
-Rotated on 2026-11-17, because the old password was in a Google Doc in the owner's My Drive (see
-[infrastructure.md](infrastructure.md#secrets)). New key `f6d5d9c3`; `d4d7287a` and `e0b9d523` of
-2025-07-31 removed and deleted from the trash the same day.
+Rotated on 2026-11-17.
 
 ## The Vaultwarden database is copied consistently first
 
@@ -236,16 +234,12 @@ Delete the restored scratch copy afterward because it contains application data.
 
 The remote `sdwa5backup` is a Google Drive remote defined entirely through environment variables in
 `docker-compose.yml`, so it needs no entry in `rclone.conf`. It authenticates as the service account
-`restic-backup` in the Google Cloud project `pro-icon-447800-e5` of the organisation sdwa5.org. The
+`restic-backup` in the organisation's Google Cloud project. The
 account holds no IAM role. Its only Drive access is membership as **Content manager** of the Shared
 Drive "SdWa5 Backup", whose ID is `RESTIC_SHARED_DRIVE_ID` in `.env`. Its own My Drive is empty.
 
-Measured on 2026-10-15 before the switch: the service account listed exactly one Shared Drive, "SdWa5
-Backup", and nothing in its own drive. Its predecessor, the OAuth remote `[SdWa5]` with scope
-`drive`, listed the owner's whole My Drive (113 GB, of which the repository was 109 GB) and four
-Shared Drives, two of them private. A stolen token from this host therefore exposed far more than
-the backups. That token was revoked through Google's revoke endpoint on 2026-10-15 (HTTP 200, a
-probe afterwards failed with `invalid_grant`), and its section was removed from `rclone.conf`.
+An earlier OAuth remote could read more than the backup drive, and its token was revoked on
+2026-10-15.
 
 The key file `rclone-config/restic-sa.json` is a long-lived credential and is gitignored with the
 rest of `rclone-config/`. **Never commit it, never print it.** The organisation enforces

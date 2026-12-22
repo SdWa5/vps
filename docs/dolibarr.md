@@ -35,10 +35,8 @@ Saving ends the user's open sessions, so the next request asks for a new login. 
 change through the API.
 
 Since 2026-10-16 `MAIN_SECURITY_HASH_ALGO` is `password_hash` (Setup > Other setup, entity 1), so a
-new password is stored as a `$2y$` bcrypt hash. Before that, every user had an unsalted md5 hash.
-Dolibarr still verifies a 32-character md5 hash under the new setting and does not rehash on login, so
-a user moves to bcrypt only by changing the password. The admin moved on 2026-10-16, and the other four
-users still have md5. Old hashes also stay in the database dumps and the restic snapshots.
+new password is stored as a `$2y$` bcrypt hash. Dolibarr still verifies an older hash under the new
+setting and does not rehash on login, so a user moves to bcrypt only by changing the password.
 
 `dolibarr_cron` never reads an admin password, because `DOLI_CRON=1` skips the database init.
 

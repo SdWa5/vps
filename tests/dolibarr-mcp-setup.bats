@@ -13,7 +13,7 @@ setup() {
 user_list() {
     cat > "$BATS_TEST_TMPDIR/list.html" <<'EOF'
 <a href="/user/card.php?id=1" class="dropdown-toggle login-dropdown-a">
-<tr data-rowid="4" class="oddeven"><td><a href="card.php?id=4">Florian</a></td><td class="tdoverflowmax150">flo.sch</td></tr>
+<tr data-rowid="4" class="oddeven"><td><a href="card.php?id=4">Max Muster</a></td><td class="tdoverflowmax150">max.mus</td></tr>
 <tr data-rowid="5" class="oddeven"><td><a href="card.php?id=5">MCP service</a></td><td>mcp</td></tr>
 EOF
 }
@@ -55,7 +55,7 @@ EOF
 
 @test "a login that is only part of another one does not match" {
     user_list
-    run bash -c 'source "$MCP_SCRIPT"; user_id_from_list "$BATS_TEST_TMPDIR/list.html" flo'
+    run bash -c 'source "$MCP_SCRIPT"; user_id_from_list "$BATS_TEST_TMPDIR/list.html" max'
     [ -z "$output" ]
 }
 

@@ -16,7 +16,7 @@ curl -s https://sdwa5.org/api/product \
 
 ## Integration (client credentials grant)
 
-Integration "Claude MCP" (admin=true) registered in `/home/stefanr/.claude.json` (project scope) as `shopware-admin-mcp`
+Integration "Claude MCP" (admin=true) registered in `~/.claude.json` (project scope) as `shopware-admin-mcp`
 MCP server.
 
 ```bash

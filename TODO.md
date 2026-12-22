@@ -617,6 +617,14 @@
     Caddy, never plain port 53, which would be an open UDP resolver. Allow only known ClientIDs. No VPN, since it
     needs a client on every phone and clashes with Mullvad on the desktop, while Android Private DNS and iOS
     profiles speak DoT and DoH directly. Distinct from #13, which is the authoritative zone of sdwa5.org
+    - the DoT hostname with a ClientID takes a wildcard certificate, and Let's Encrypt issues those over DNS-01
+      only (AdGuard Home wiki and Let's Encrypt docs, 2026-12-22). So this way waits for a DNS provider with an
+      API (#13); Debian's `lego` speaks deSEC
+    - VPN variant (owner, 2026-12-22): WireGuard with the same AdGuard Home as its DNS server. It needs one udp
+      port and no certificate. Only DNS goes through the tunnel by default, and a second profile sends all
+      traffic for foreign networks. It can also reach UIs that sit behind an SSH tunnel today, such as Jami Web.
+      The cost is the client on every device and the clash with Mullvad named above
+    - neither way blocks ads that come from the content's own servers, such as those of YouTube
 58. (proposal) **new restic repository, since the master key outlived the Drive leak**
     ([docs/backup.md](docs/backup.md#rotating-the-restic-password)) (ca. 2 Stunden). The password rotated on
     2026-11-17 sat in a Google Doc in the owner's My Drive since 2025-12-06, and the Drive audit log was not

@@ -69,6 +69,7 @@ docker run --rm -v "$REPO_ROOT:/mnt" -w /mnt "$CI_SHELLCHECK_IMAGE" -x \
     tools/mariadb/reset-root-password.inner.sh \
     tools/secrets/write-secret-files.sh \
     tools/compose.sh \
+    tools/dns/sync.sh \
     tools/shopware/lib.sh \
     tools/shopware/image.sh \
     tools/shopware/deploy.sh \
@@ -94,6 +95,10 @@ docker run --rm -v "$REPO_ROOT:/mnt" -w /mnt "$CI_SHELLCHECK_IMAGE" -x \
 
 docker run --rm -v "$REPO_ROOT:/code:ro" -w /code "$CI_PHP_IMAGE" \
     php tests/shopware-database-client.php
+
+echo
+echo "== dns =="
+tools/dns/sync.sh --check
 
 echo
 echo "== python =="

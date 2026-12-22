@@ -203,6 +203,7 @@ measured runtime versions. Docker selects the immutable digest when a tag points
 | `php:8.5.12-cli` | PHP 8.5.12 |
 | `python:3.12.15-slim` | Python 3.12.15 |
 | `mcr.microsoft.com/playwright:v1.63.0-noble` | Playwright 1.63.0, in `tests/storefront/run.sh` |
+| `ghcr.io/dnscontrol/dnscontrol:5.13.0` | DNSControl 5.13.0, in `tools/dns/sync.sh`, which also writes the live DNS |
 
 The Playwright image tag must match `@playwright/test` in `tests/storefront/package.json`, because the
 browsers come with the image. Update both together and regenerate `package-lock.json` in the image.
@@ -247,8 +248,8 @@ Dependabot checks the pins weekly, configured in
 [`.github/dependabot.yml`](../.github/dependabot.yml) since 2026-10-18. It covers the compose files'
 images, the shop and Jami Web build directories and the workflow's actions, and it opens at most three
 image pull requests and two pull requests per other ecosystem at a time. A MariaDB major version is never proposed, because it upgrades the data files in
-place. The `:latest` services have no version to compare and are skipped. The test images in
-`tests/run.sh` are not covered and stay with [CI dependencies](#ci-dependencies).
+place. The `:latest` services have no version to compare and are skipped. The images under
+[CI dependencies](#ci-dependencies) are not covered.
 
 **No image is shared through a YAML anchor.** Dependabot's compose updater finds the image right after
 `image:` in the raw text, so `image: &name valkey/valkey:9.0-alpine` makes it raise "Expected content to

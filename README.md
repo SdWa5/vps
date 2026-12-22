@@ -76,6 +76,7 @@ See `docs/` for per-service documentation:
 - [Jami (always-on peer and OpenDHT node)](docs/jami.md)
 - [Backup (Restic + rclone)](docs/backup.md)
 - [Caddy](docs/caddy.md)
+- [DNS of sdwa5.org (records as code, deSEC)](docs/dns.md)
 - [SdWa5 docs site](docs/docs-site.md)
 - [Ollama](docs/ollama.md)
 - [Minecraft](docs/minecraft.md)
@@ -142,6 +143,9 @@ monitoring/security-recheck.sh
 
 # Upload a folder tree into Paperless as one user, dry-run by default (see docs/paperless.md)
 tools/paperless/upload-tree.sh SPEC USER ROOT...
+
+# Show what tools/dns/dnsconfig.js would change in the DNS of sdwa5.org (--apply writes, see docs/dns.md)
+tools/dns/sync.sh
 
 # Read the Dolibarr ERP from a workstation (see docs/dolibarr.md)
 tools/dolibarr/doli.sh status

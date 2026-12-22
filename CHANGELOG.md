@@ -49,6 +49,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.113.0] - 2026-12-22
+
+### Added
+
+- `tools/dns/`: the records of `sdwa5.org` as code and `sync.sh`, which writes them to deSEC with DNSControl, dry-run by default
+- `docs/dns.md`: changing a record, the API token, deSEC's terms and the move from Squarespace
+- `tests/run.sh`: validates `dnsconfig.js`
+
+### Changed
+
+- `TODO.md`: item 13 holds the open steps of the move to deSEC, self-hosting becomes its later goal
+
 ## [1.112.0] - 2026-12-17
 
 ### Added

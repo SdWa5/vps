@@ -302,24 +302,25 @@ Items marked `(internal)` are tracked outside this repository.
       new Cloud VPS 6 SSD that replaces this VPS (200 GB, new IP address, so the A records change; this server stays as
       fallback until the new one is checked). On the last two GitLab runs in a rootless sandbox next to Vaultwarden,
       omnibus rootless untested. Amounts (internal). The plan follows the choice
-13. **host the sdwa5.org dns ourselves** (priority low). today the domain and its dns sit
-    at squarespace, and squarespace has no dns api. checked on 2026-10-16: it offers commerce apis only,
-    its reseller apis are for approved partners, and its dns page drives an undocumented internal
-    endpoint. every record is therefore a hand step in the squarespace ui
-    1. the goal is an authoritative server with an api on the vps, e.g. powerdns with its http api in
-       a container, and the zone as code in this repo behind a dry-run-by-default sync script like
-       [tools/dolibarr/sync-pm.sh](tools/dolibarr/sync-pm.sh)
-    2. it needs a secondary nameserver off the vps, because otherwise a dead vps also takes down the mx
-       lookup for the google workspace mail. port 53 over udp and tcp opens on the firewall, and the
-       server answers authoritatively only and with response rate limiting
-    3. dnssec is off today (no ds, no dnskey), so the nameserver switch needs no key rollover
-    4. a zone cannot be listed over dns, so the squarespace page is the inventory. visible from outside
-       on 2026-10-16 were a records for the apex, `vault`, `erp`, `chimodiazz`, `paper` and
-       `paper.ripper`, mx `1 smtp.google.com`, the apex txt `sw-domain-hash` and spf, and the
-       `google._domainkey` dkim. there is no `www`
-    5. deSEC (deSEC e.V., Berlin, free, rest api, tokens scoped per rrset) was considered as an api
-       interim and set aside on 2026-10-16, because self-hosting is the goal
+13. **move the DNS of sdwa5.org to deSEC, host it ourselves later** ([docs/dns.md](docs/dns.md)) (priority medium).
+    Squarespace has no DNS API: commerce APIs only, reseller APIs for approved partners, and a DNS page that drives an
+    undocumented internal endpoint (checked on 2026-10-16). The move was decided on 2026-12-22. The records are
+    code since 1.113.0 and equal to what Squarespace answered that day. Open, in this order, with the details in the
+    [runbook](docs/dns.md#move-from-squarespace):
+    1. the owner creates the deSEC account with the domain and a token, then `tools/dns/sync.sh --apply`
+    2. the owner sends the DNS page of Squarespace. 153 names asked from outside led to ten records and
+       `_domainconnect`, but a zone cannot be listed over DNS, so only that page is complete
+    3. the owner switches the name servers at Squarespace
+    4. the owner enters deSEC's DNSSEC values at Squarespace a day later. Its help names that entry for domains at
+       "Squarespace Domains, LLC", and `sdwa5.org` is at "Squarespace Domains II LLC". If Squarespace refuses it, the
+       name servers go back within the four weeks that deSEC allows
+    5. `docs` (#63), `d` and `donate` (#22) become lines in `dnsconfig.js`, and #22, #47, #50, #57, #63 and
+       [docs/docs-site.md](docs/docs-site.md) lose their hand step at Squarespace
     6. (internal)
+    7. self-hosting stays the later goal: an authoritative server with an API on the VPS such as PowerDNS, which
+       DNSControl can write to as well. It needs a secondary name server off the VPS, because otherwise a dead VPS also
+       takes down the MX lookup for the Google Workspace mail. Port 53 over udp and tcp opens on the firewall, and the
+       server answers authoritatively only and with response rate limiting
 14. optimize memory and swap ([docs/infrastructure.md](docs/infrastructure.md#memory--swap)) (priority medium).
     zram and the swapfile overflow are already set up, and zswap is unavailable because the debian cloud
     kernel is built without it

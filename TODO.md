@@ -302,6 +302,10 @@ Items marked `(internal)` are tracked outside this repository.
       new Cloud VPS 6 SSD that replaces this VPS (200 GB, new IP address, so the A records change; this server stays as
       fallback until the new one is checked). On the last two GitLab runs in a rootless sandbox next to Vaultwarden,
       omnibus rootless untested. Amounts (internal). The plan follows the choice
+    - (proposal) Take the new Cloud VPS 6 SSD and order it on the day its move starts. Until GitLab comes this server
+      is enough: ca. 2 GB RAM available, swap unused and 44 GB disk free on 2026-12-22. Order sooner once less than
+      1 GB RAM or 20 GB disk stays free. Sequence: DNS at deSEC (item 13), because the A records change; written move
+      plan; order; move and check; cancel this server; GitLab
 13. **move the DNS of sdwa5.org to deSEC, host it ourselves later** ([docs/dns.md](docs/dns.md)) (priority medium).
     Squarespace has no DNS API: commerce APIs only, reseller APIs for approved partners, and a DNS page that drives an
     undocumented internal endpoint (checked on 2026-10-16). The move was decided on 2026-12-22. The records are

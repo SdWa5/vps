@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `TODO.md`: item 12 proposes when to order the replacement server
 - `TODO.md`: item 57 gets a WireGuard variant and the wildcard certificate its DNS-over-TLS names need
 - `TODO.md`: item 64 tracks a dependency update of Jami Web
 - `TODO.md`: item 63 proposes the SdWa5 HTML docs at `docs.sdwa5.org`

@@ -208,8 +208,8 @@ tools/paperless/dev-instance.sh purge "$INSTANCE" && rmdir "$SDWA5_PAPERLESS_DEV
 ```
 
 - The fresh dump and backup come first, because the nightly pair can miss documents added in between.
-- The mirror lives in the `$XDG_RUNTIME_DIR` tmpfs, because the notebook's root is not encrypted and
-  deleted documents would stay in its free blocks.
+- The files live in the `$XDG_RUNTIME_DIR` tmpfs, so no document reaches the disk, where deleted ones
+  would stay in free blocks.
 - The drill passes when the originals count matches and the checker reports no `ERROR` and no
   orphaned file. On a finding, keep the mirror and investigate.
 - Re-run it quarterly together with the vault drill in [backup.md](backup.md#restore-drill), and after

@@ -36,10 +36,7 @@ this host was the strength of the root password.
 group with `(ALL : ALL) ALL`, had a password, and had no `authorized_keys` at all. Closing root
 alone would have left it open, and the bots were already trying it 306 times a day.
 
-**A work key held sole root on the private server.** `authorized_keys` contained exactly one entry,
-an 8196-bit RSA work key that is also used for `github.com` and the employer's Git server. A work
-credential should not be the way into the private box that carries the Vaultwarden vault, and the
-reverse exposure is just as unwanted.
+**Root's keys are personal keys only**, because the box carries the Vaultwarden vault.
 
 **The flood was also a partial denial of service.** With `MaxStartups 10:30:100`, sshd starts
 dropping new connections once ten sit in the pre-auth phase. Concurrency was at 30, the log showed
@@ -676,10 +673,9 @@ acceptable or right after the console has done its job.
 That is why disabling SSH password authentication costs nothing in recoverability. SSH passwords
 were never the fallback.
 
-**The panel's password reset is untested since cloud-init was purged on 2026-10-24.** Contabo does
-not document how the reset reaches the VM, and it reboots the server, so it may rely on cloud-init.
-Root still has a password (`passwd -S` shows `P`), but a console login with it is untested, see
-TODO #34. If the reset fails, the Contabo rescue system is the way in. Boot it from the panel, mount
+**The panel's password reset may rely on cloud-init, which was purged on 2026-10-24.** Contabo does
+not document how the reset reaches the VM, and it reboots the server. If it fails, the Contabo
+rescue system is the way in. Boot it from the panel, mount
 the root partition and append a key to `/root/.ssh/authorized_keys`, then add its fingerprint to the
 allowlist above.
 

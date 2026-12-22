@@ -184,15 +184,10 @@ rewrites `DATABASE_URL` in the shop's `.env` and drops `root@'%'`. The password 
 `.env`, which sits in the html volume restic backs up. The backup jobs read the same `DATABASE_URL`,
 so they follow without a change.
 
-**`root@localhost` keeps dockware's default password, and that is deliberate.** dockware's entrypoint
-runs `update_domain.sh` on every start, that script logs in as `root`/`root` over `127.0.0.1`, and the
-entrypoint runs under `set -e`. A changed root password would therefore stop the shop from booting.
-The remote root is what mattered, and with `root@'%'` gone a root login works only from inside the
-container, where the shop's own `.env` already grants full access to its database. Tested on a
-throwaway container before the live change: after the script and a restart, dockware booted, its
-boot script updated the domain as `root@localhost`, and the storefront answered 200. Both live shops
-booted the same way on the new networks. The `ERROR 1062 ... Duplicate entry` line in their boot log
-is `update_domain.sh` inserting a domain that already exists, so it shows the root login worked and
+**Leave `root@localhost` of a dockware shop alone.** Its entrypoint logs in as root over `127.0.0.1` on
+every start and runs under `set -e`, so a changed password stops the shop from booting. With
+`root@'%'` gone, a root login works only from inside the container. The `ERROR 1062 ... Duplicate
+entry` line in the boot log is `update_domain.sh` inserting a domain that already exists, so it shows the root login worked and
 the boot continued.
 
 `dolibarr_db` had a `root@'%'` as well, from the MariaDB image's default `MARIADB_ROOT_HOST`. It is
@@ -234,10 +229,8 @@ uid 1000 and cannot read a root 400 file, and it needs the password only once, s
 into `jami-web setup`, which stores an argon2 hash in `jami-web-data/jami-web/admin.json`, see
 [jami.md](jami.md#setup).
 
-No server secret belongs in Google Drive. Until 2026-11-17 the owner's My Drive held Google Docs of an old
-`docker-compose.yml`, `rclone.conf` and `Caddyfile` of 2025-12-06, which are now in the Drive trash. Two of
-their values were still live. The restic password was rotated, see
-[backup.md](backup.md#rotating-the-restic-password), and the OAuth client named in the `rclone.conf` was deleted.
+No server secret belongs in Google Drive. The restic password is rotated as in
+[backup.md](backup.md#rotating-the-restic-password).
 
 ### No sshd in the shop containers
 

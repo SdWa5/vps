@@ -9,22 +9,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `TODO.md`: item 57 gets a WireGuard variant and the wildcard certificate its DNS-over-TLS names need
-- `TODO.md`: item 64 tracks the six open Dependabot alerts of Jami Web's npm lockfile
+- `TODO.md`: item 64 tracks a dependency update of Jami Web
 - `TODO.md`: item 63 proposes the SdWa5 HTML docs at `docs.sdwa5.org`
 - `TODO.md`: item 62 proposes a Peekaping evaluation for local service monitoring
 - `TODO.md`: item 61 proposes single sign-on for every SdWa5 application
 - `TODO.md`: item 47 gets admin-created member accounts, since Jami Web cannot switch self-signup off
 - `TODO.md`: item 60 proposes the ticket statuses assigned and waiting in `sync-pm.sh` and the MCP tools
 - `TODO.md`: item 59 proposes a Tor relay, onion services and other community-run FOSS services on the host
-- `TODO.md`: item 51 (52 before 1.109.0) proposes moving the server secrets out of the owner's My Drive
+- `TODO.md`: item 51 (52 before 1.109.0) added
 - `docs/shopware/TODO.md`: item 9.4 proposes linking the public git projects and Jami on sdwa5.org
 - `TODO.md`: item 12 gets the measured sandbox memory as GitLab's sizing basis
 - `TODO.md`: item 12 gets the host's RAM and disk headroom and the Contabo upgrade options
 - `TODO.md`: item 12 records the open decision between GitLab and Forgejo
 - `docs/sandbox.md`: measured figures, writing a root-owned file into a home, stdin in heredoc scripts
-- `docs/backup.md`: rotating the restic password, with the record of 2026-11-17
-- `docs/infrastructure.md`: the server secrets that sat in the owner's My Drive and what became of them
-- `TODO.md`: item 58 proposes a new restic repository, since the master key outlived the Drive leak
+- `docs/backup.md`: rotating the restic password
+- `docs/infrastructure.md`: where server secrets may live
+- `TODO.md`: item 58 proposes a restic follow-up
+- `composer.json`: licence field
 
 ### Changed
 
@@ -34,18 +35,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - TODO: effort estimates halved, by the user's request of 2026-11-16
 - TODO items 52 to 58 renumbered to 51 to 57
 - `docs/backup.md`: the My Drive copy of the repository is gone, no longer a fallback
+- `TODO.md`, `docs/`: internal items are kept outside this repository, descriptions shortened
 
 ### Removed
 
 - `TODO.md`, `docs/shopware/TODO.md` and this file: inline effort estimates (public repo)
-- `TODO.md` item 51, server secrets in the owner's My Drive, done
+- `TODO.md` item 51, done
 
 ### Security
 
-- restic password rotated by `key add` and `key remove` (new key `f6d5d9c3`), because it sat in a Google Doc in
-  the owner's My Drive; the old key files deleted from the Shared Drive trash for good
-- The three Google Docs of 2025-12-06 in My Drive `Backup/Server` moved to the Drive trash, and the OAuth client
-  named in their `rclone.conf` deleted
+- restic password rotated
+- An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
 ## [1.112.0] - 2026-12-17
@@ -82,7 +82,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Firewall chains `SANDBOX-OUT` and `SANDBOX-POLICY` in `OUTPUT` for sandbox uids and subuid ranges
 - `docs/sandbox.md`
 - Dependabot watches `projects/*`
-- TODO proposals 52 to 57: Chimo Diazz's return through its sandbox, Caddy admin socket, hidden processes and cron.log, SMTP relay from sandboxes, disk quota, premove tar deletion
+- TODO proposals 52 to 57 on sandbox follow-ups
 
 ### Changed
 
@@ -393,8 +393,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - The garbled `check_access_log` comment on how Caddy writes `&`; its tests use the measured form.
-- `docs/ssh-hardening.md` states the measured cloud-init key write instead of an unmeasured key match, and
-  no longer calls the console login tested.
+- `docs/ssh-hardening.md` states the measured cloud-init key write instead of an unmeasured key match.
 
 ## [1.97.0] - 2026-10-24
 
@@ -3665,10 +3664,8 @@ From the 2026-09-13 audit of all three repositories. The root repository's
 ### Changed
 
 - root's `authorized_keys` on the VPS holds one personal ed25519 key,
-  `SHA256:3r0Dk1tFl8W/iHyFC6rsOFbQ1JznqEeP5+06iYug0mA`, instead of the 8196-bit work RSA key that
-  was previously its only entry. That work key is also used for `github.com` and the employer's Git
-  server, and a work credential holding sole root on the private box that carries the vault is a
-  boundary problem in both directions. The old key is verified rejected.
+  `SHA256:3r0Dk1tFl8W/iHyFC6rsOFbQ1JznqEeP5+06iYug0mA`, instead of an RSA key.
+  The old key is verified rejected.
 
 ### Fixed
 
@@ -3688,9 +3685,7 @@ From the 2026-09-13 audit of all three repositories. The root repository's
   keep no copy at all rather than a paper one, using `genpass.py --show --verifier` and `--check` from
   the workstation docs, since a password not yet in use costs nothing to lose and only recall needs
   verifying.
-- `docs/vaultwarden.md` points at `~/PhpstormProjects/ai/docs/password-strength.md` for the master password length
-  analysis, and names the outcome of 18 lowercase characters with at least one digit so the answer is available
-  without leaving this repository.
+- `docs/vaultwarden.md` points at the workstation docs for the master password analysis.
 
 ### Fixed
 

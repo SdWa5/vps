@@ -28,8 +28,8 @@
 # and the open tickets in the spec's projects that the spec does not name, so
 # the spec can follow the UI. That section only reports and changes nothing.
 #
-# It writes to production, so it is **dry-run by default** and a human starts
-# it, the same split tools/dolibarr/set-address.sh uses.
+# It writes to production, so it is **dry-run by default**. docs/dolibarr.md says
+# who starts a write and why a ticket change gets a small spec of its own.
 #
 # Usage:
 #   tools/dolibarr/sync-pm.sh            show what would change

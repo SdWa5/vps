@@ -1,10 +1,15 @@
 # SdWa5 docs site
 
-Caddy serves the index for [docs.sdwa5.org](https://docs.sdwa5.org/) from
-`/opt/docker/docs-site/index.html`. It serves `/dsp/` from the generated pages in
+Caddy serves [docs.sdwa5.org](https://docs.sdwa5.org/) since 2026-12-23. The index is
+`/opt/docker/docs-site/index.html`, and `/dsp/` shows the generated pages in
 `/opt/docker/docs-src/dsp/docs`. The site's `X-Robots-Tag: noindex, nofollow`
 asks crawlers to leave the pages out of search results while the owner decides
 whether to index them.
+
+The pages are also read from a local checkout, so their links stay relative. On
+the site, Caddy redirects the ones that name a Markdown file or leave `docs/`
+to GitHub. A link into a folder besides `files/` and `tools/` needs that folder
+in the `@repository` matcher of the `Caddyfile`.
 
 ## Source updates
 
@@ -30,9 +35,8 @@ Caddy route for its generated directory and a relative link in
 
 ## Installation
 
-First add a `docs` CNAME for `sdwa5.org` to the
-[DNS records](dns.md#change-a-record). Wait for that record to resolve before
-enabling the site so Caddy can issue its certificate.
+These steps set the site up on a new host. Its name has to resolve to that host
+first ([DNS records](dns.md#change-a-record)), so Caddy can get a certificate.
 
 On the VPS as root, update the checkout, prepare the document root and run
 the first pull. The ignored `docs-src/` directory grants access to the
@@ -44,7 +48,7 @@ git pull --ff-only
 install -d -m 0750 -o root -g caddy /opt/docker/docs-src
 /opt/docker/monitoring/docs-deploy.sh
 runuser -u caddy -- test -r /opt/docker/docs-site/index.html
-runuser -u caddy -- test -r /opt/docker/docs-src/dsp/docs/home-rig.html
+runuser -u caddy -- test -r /opt/docker/docs-src/dsp/docs/overview.html
 ```
 
 Validate as the service user so the new access log has the correct owner.
@@ -58,6 +62,10 @@ systemctl reload caddy
 install -m 644 -o root -g root monitoring/cron.d/docs-deploy /etc/cron.d/docs-deploy
 ```
 
-Check HTTPS and the certificate for both `/` and `/dsp/`, the 308 redirect
-from `/dsp`, and the robots header. Run a broken-link scan across the HTML,
-CSS and routing diagrams, then link the site from the `SdWa5/dsp` README.
+Check the certificate, the 308 redirect from `/dsp` and the robots header. This
+command follows every link of the site and names the broken ones:
+
+```bash
+cd "$(mktemp -d)"
+LC_ALL=C wget --spider --recursive --level=inf --no-verbose https://docs.sdwa5.org/ 2>&1 | grep -A20 'broken link'
+```

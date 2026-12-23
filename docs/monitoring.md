@@ -39,7 +39,7 @@ auto-update.
 | `backup` | the newest snapshot **in the repository** is older than `BACKUP_MAX_AGE_HOURS` (26), the repository cannot be reached or holds no snapshots at all, or the container log reports an explicitly failed run |
 | `vaultwarden_db_backup` | the consistent database copy is missing, or older than `DB_BACKUP_MAX_AGE_HOURS` (26) |
 | `database_backups` | a configured SQL dump failed, an archive is missing or corrupt, or it is older than `DB_BACKUP_MAX_AGE_HOURS` (26) |
-| `http` | `vault.sdwa5.org/alive`, `sdwa5.org`, `erp.sdwa5.org` or `chimodiazz.sdwa5.org` returns anything but 200 |
+| `http` | a public site in `HEALTH_URLS` returns anything but 200 |
 | `dnssec` | both resolvers in `DNSSEC_RESOLVERS`, Cloudflare's and Google's, reject `sdwa5.org` (CRIT), or neither answers (WARN). They check DNSSEC, which `http` does not. What to do is in [dns.md](dns.md#when-the-health-check-reports-dnssec) |
 | `caddy` | `systemctl is-active caddy` is not `active` |
 | `accounts` | `monitoring/account-check.sh`: a login account other than root, a second uid 0, a member of a root-equivalent group, a sudoers rule or include beyond Debian's defaults, an `authorized_keys2`, or a root key outside `/etc/vps-health/root-authorized-keys` (CRIT); an unreadable file or no allowlist (WARN) |

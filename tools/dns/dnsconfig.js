@@ -15,6 +15,7 @@ D("sdwa5.org", REGISTRAR_NONE, DnsProvider(DESEC),
     // the certificate of a name without DNS forever.
     A("@", VPS),
     A("chimodiazz", VPS),
+    A("docs", VPS),
     A("erp", VPS),
     A("paper", VPS),
     A("paper.ripper", VPS),

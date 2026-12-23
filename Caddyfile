@@ -240,13 +240,20 @@ chimodiazz.sdwa5.org {
 docs.sdwa5.org {
     import hide_server_headers
     import access_log docs.sdwa5.org
+    header Strict-Transport-Security "max-age=31536000"
     header X-Robots-Tag "noindex, nofollow"
 
     redir /dsp /dsp/ 308
-    # SdWa5/dsp has no index page; its first tab is Home rig.
-    redir /dsp/ /dsp/home-rig.html 302
+    # SdWa5/dsp has no index page; its first tab is Overview.
+    redir /dsp/ /dsp/overview.html 302
+
+    # The pages also link to Markdown files and to files outside docs/. GitHub renders both.
+    @repository path /files/* /tools/*
+    redir @repository https://github.com/SdWa5/dsp/blob/main{path} 302
 
     handle_path /dsp/* {
+        @markdown path *.md
+        redir @markdown https://github.com/SdWa5/dsp/blob/main/docs{path} 302
         root * /opt/docker/docs-src/dsp/docs
         file_server
     }

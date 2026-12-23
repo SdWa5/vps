@@ -631,17 +631,8 @@ Items marked `(internal)` are tracked outside this repository.
        and when the test host stops sending its heartbeat.
        Keep the existing monitoring active during the trial.
 
-63. (proposal) **The SdWa5 HTML docs at `docs.sdwa5.org` (owner, 2026-12-17)**.
-    The generated pages of the public repository `SdWa5/dsp` (`docs/*.html` with `docs/routing/`: Home rig, Hall
-    rig, Routing, Wiring, Home sessions, Hall sessions, Measurements) are read only on GitHub or locally today.
-    Serve them from this host's Caddy as a static site, the sdwa5-dsp pages under `/dsp/` and a small index at `/`
-    for further repositories later, such as sdwa5-3d.
-    1. the DNS record `docs` (CNAME to `sdwa5.org`) in `tools/dns/dnsconfig.js`
-       ([steps](docs/dns.md#change-a-record)), before the Caddy block goes live, because Caddy retries ACME forever
-       on a name without DNS
-    2. follow the [docs site runbook](docs/docs-site.md) in `/opt/docker`, then check the site, the certificate
-       and run a broken-link scan.
-    Then link to the docs site from the `SdWa5/dsp` README.
+63. (decision) **Search engines at `docs.sdwa5.org`**. The site keeps them out until the owner decides whether they
+    may list the pages ([docs/docs-site.md](docs/docs-site.md))
 
 64. (internal)
 65. (proposal) **`sync-pm.sh --pull REF…` writes the live tickets into a small spec**

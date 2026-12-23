@@ -53,6 +53,7 @@ flowchart LR
     U -- " erp.sdwa5.org " --> C
     U -- " chimodiazz.sdwa5.org " --> C
     U -- " paper / paper.ripper.sdwa5.org " --> C
+    U -- " docs.sdwa5.org " --> C
     U -- " ssh :22 (key-only) " --> SSHD
     U -. " :25565 " .-> MC
     C --> SW & VW & DL
@@ -105,6 +106,7 @@ Cron jobs (host, not Docker) — see [monitoring.md](monitoring.md):
 | Vaultwarden auto-update    | `monitoring/vaultwarden-autoupdate.sh`  | Sunday 03:00   |
 | Shopware worker (x2)       | `monitoring/shopware-worker.sh`         | every minute   |
 | Chimo Diazz deploy         | `monitoring/chimodiazz-deploy.sh`       | every five minutes |
+| Docs site update           | `monitoring/docs-deploy.sh`             | every five minutes, see [docs-site.md](docs-site.md) |
 
 Reverse proxy: **Caddy** (systemd service, not in Docker) — see [caddy.md](caddy.md)
 

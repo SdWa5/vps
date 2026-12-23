@@ -321,7 +321,7 @@ FPM). The fixed versions are 8.2.35, 8.3.36, 8.4.27 and 8.5.12. Every PHP runtim
 build: 8.2.34 in Dolibarr and sdwa5.org, 8.2.31 in Chimo Diazz.
 
 The host was checked for a compromise on 2026-10-24 before anything changed, and no indicator was
-found. The evidence is kept root-only on the host.
+found.
 
 | Service | Change |
 |---|---|

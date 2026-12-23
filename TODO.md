@@ -311,13 +311,13 @@ Items marked `(internal)` are tracked outside this repository.
     undocumented internal endpoint (checked on 2026-10-16). The move was decided on 2026-12-22. The records are
     code since 1.113.0 and equal to what Squarespace answered that day. Open, in this order, with the details in the
     [runbook](docs/dns.md#move-from-squarespace):
-    1. the owner creates the deSEC account with the domain and a token, then `tools/dns/sync.sh --apply`
-    2. the owner sends the DNS page of Squarespace. 153 names asked from outside led to ten records and
-       `_domainconnect`, but a zone cannot be listed over DNS, so only that page is complete
-    3. the owner switches the name servers at Squarespace
-    4. the owner enters deSEC's DNSSEC values at Squarespace a day later. Its help names that entry for domains at
+    1. the owner switches the name servers at Squarespace. deSEC holds the domain and all ten records since 2026-12-23,
+       equal to Squarespace's DNS page and to the answers of its name servers, measured from two networks
+    2. check after the switch: the registry, public resolvers, every site over HTTPS, and mail
+    3. the owner enters deSEC's DNSSEC values at Squarespace a day later. Its help names that entry for domains at
        "Squarespace Domains, LLC", and `sdwa5.org` is at "Squarespace Domains II LLC". If Squarespace refuses it, the
        name servers go back within the four weeks that deSEC allows
+    4. after that the section on the move in [docs/dns.md](docs/dns.md) shrinks to the DNSSEC entry and the way back
     5. `docs` (#63), `d` and `donate` (#22) become lines in `dnsconfig.js`, and #22, #47, #50, #57, #63 and
        [docs/docs-site.md](docs/docs-site.md) lose their hand step at Squarespace
     6. (internal)

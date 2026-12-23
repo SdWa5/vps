@@ -197,6 +197,9 @@ tools/shopware/edit-slots.sh tools/shopware/slot-edits/hardware-m2122.json
 tools/shopware/edit-slots.sh tools/shopware/slot-edits/order-mail-copy.json
 tools/shopware/check-order-mail.sh ORDER_ID
 
+# Add an external link to a column of the shop's footer (--apply writes, see docs/shopware/content-cms.md)
+tools/shopware/footer-link.sh COLUMN NAME URL
+
 # Turn product photos into cutout, white, light and dark shop images (Docker)
 tools/shopware/images/shop-images.sh run tools/shopware/images/print-models.jobs PHOTO_DIR OUT_DIR
 

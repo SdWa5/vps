@@ -155,3 +155,11 @@ correct bare-UUID null-scope defaults. See [cookie-consent.md](cookie-consent.md
   Rechtliches — Impressum, Datenschutz, AGB, Widerrufsrecht
 - **Contact column**: shop@sdwa5.org + link to /Requests-Contact/ (via `footer.serviceHotline*` snippets — default "
   Service hotline" block repurposed)
+
+`tools/shopware/footer-link.sh` adds an external link to the end of a column. It shows what it would do until it gets
+`--apply`:
+
+```bash
+tools/shopware/footer-link.sh Admin Docs https://docs.sdwa5.org            # what would change
+tools/shopware/footer-link.sh Admin Docs https://docs.sdwa5.org --apply    # write it
+```

@@ -8,7 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `TODO.md`: item 13 records that deSEC holds the domain and its records
 - `TODO.md`: item 12 proposes when to order the replacement server
 - `TODO.md`: item 57 gets a WireGuard variant and the wildcard certificate its DNS-over-TLS names need
 - `TODO.md`: item 64 tracks a dependency update of Jami Web
@@ -31,7 +30,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `docs/dns.md`: deSEC's name servers answer for sdwa5.org since 2026-12-23. The finished move steps are gone, the
+  DNSSEC entry and the way back stay
 - `docs/dns.md`: the token may create the domain, so `sync.sh --apply` sets up everything at deSEC
+- `TODO.md`, `docs/docs-site.md`: a new name is a line in `dnsconfig.js`, no hand entry at Squarespace
+- `TODO.md`: item 13 keeps the DNSSEC entry and self-hosting
 - `docs/jami.md`: link only a fresh peer; cleanup of a second device from a relink
 - `TODO.md`: item 47 names the link routes next to signup as what the Caddy 404 must lock
 - `TODO.md`: item 12 records GitLab CE as the self-hosted git choice; the host decision stays open

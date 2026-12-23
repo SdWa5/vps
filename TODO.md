@@ -304,24 +304,16 @@ Items marked `(internal)` are tracked outside this repository.
       omnibus rootless untested. Amounts (internal). The plan follows the choice
     - (proposal) Take the new Cloud VPS 6 SSD and order it on the day its move starts. Until GitLab comes this server
       is enough: ca. 2 GB RAM available, swap unused and 44 GB disk free on 2026-12-22. Order sooner once less than
-      1 GB RAM or 20 GB disk stays free. Sequence: DNS at deSEC (item 13), because the A records change; written move
-      plan; order; move and check; cancel this server; GitLab
-13. **move the DNS of sdwa5.org to deSEC, host it ourselves later** ([docs/dns.md](docs/dns.md)) (priority medium).
-    Squarespace has no DNS API: commerce APIs only, reseller APIs for approved partners, and a DNS page that drives an
-    undocumented internal endpoint (checked on 2026-10-16). The move was decided on 2026-12-22. The records are
-    code since 1.113.0 and equal to what Squarespace answered that day. Open, in this order, with the details in the
-    [runbook](docs/dns.md#move-from-squarespace):
-    1. the owner switches the name servers at Squarespace. deSEC holds the domain and all ten records since 2026-12-23,
-       equal to Squarespace's DNS page and to the answers of its name servers, measured from two networks
-    2. check after the switch: the registry, public resolvers, every site over HTTPS, and mail
-    3. the owner enters deSEC's DNSSEC values at Squarespace a day later. Its help names that entry for domains at
+      1 GB RAM or 20 GB disk stays free. Sequence: written move plan; order; move, with the new address
+      in `tools/dns/dnsconfig.js`, and check; cancel this server; GitLab
+13. **finish the move of sdwa5.org's DNS to deSEC, host it ourselves later** ([docs/dns.md](docs/dns.md))
+    (priority medium). The records are code since 1.113.0, and deSEC's name servers answer since 2026-12-23.
+    1. the owner enters deSEC's DNSSEC values at Squarespace, on 2026-12-24 at the earliest
+       ([steps](docs/dns.md#dnssec-entry-at-squarespace)). Its help names that entry for domains at
        "Squarespace Domains, LLC", and `sdwa5.org` is at "Squarespace Domains II LLC". If Squarespace refuses it, the
        name servers go back within the four weeks that deSEC allows
-    4. after that the section on the move in [docs/dns.md](docs/dns.md) shrinks to the DNSSEC entry and the way back
-    5. `docs` (#63), `d` and `donate` (#22) become lines in `dnsconfig.js`, and #22, #47, #50, #57, #63 and
-       [docs/docs-site.md](docs/docs-site.md) lose their hand step at Squarespace
-    6. (internal)
-    7. self-hosting stays the later goal: an authoritative server with an API on the VPS such as PowerDNS, which
+    2. (internal)
+    3. self-hosting stays the later goal: an authoritative server with an API on the VPS such as PowerDNS, which
        DNSControl can write to as well. It needs a secondary name server off the VPS, because otherwise a dead VPS also
        takes down the MX lookup for the Google Workspace mail. Port 53 over udp and tcp opens on the firewall, and the
        server answers authoritatively only and with response rate limiting
@@ -391,8 +383,7 @@ Items marked `(internal)` are tracked outside this repository.
 22. **redirect `d.sdwa5.org` and `donate.sdwa5.org` to the PayPal donation page** ([docs/caddy.md](docs/caddy.md))
     (priority high). The donation links on sdwa5.org point to `https://paypal.me/SdWa5`
     (measured 2026-10-16). Neither name has a DNS record yet
-    1. two A records `d` and `donate` to 158.220.127.232 at Squarespace, entered by hand, since Squarespace
-       has no DNS API (TODO #13)
+    1. two A records `d` and `donate` in `tools/dns/dnsconfig.js` ([steps](docs/dns.md#change-a-record))
     2. one Caddy block for both names with `redir https://paypal.me/SdWa5 302`, deployed only once the records
        resolve, because Caddy retries ACME forever on a name without DNS
     3. the two names in `security-recheck.sh` (HSTS and TLS) and `docs/caddy.md`. `RECHECK_SITES` expects a
@@ -510,7 +501,7 @@ Items marked `(internal)` are tracked outside this repository.
     become tickets or close
 47. (proposal) **public `jami.sdwa5.org` once someone besides the owner keeps an account on the Jami peer**
     ([docs/jami.md](docs/jami.md#access)). Until then the UI stays on an SSH tunnel. The steps:
-    - an A record `jami` → 158.220.127.232 at Squarespace, entered by hand
+    - an A record `jami` in `tools/dns/dnsconfig.js` ([steps](docs/dns.md#change-a-record))
     - a Caddy site with `import hide_server_headers`, `import access_log jami.sdwa5.org` and HSTS that answers 404
       for `/api/admin`, `/api/admin/*`, `/api/auth/new-account`, `/api/auth/link-token` and `/api/auth/link/*`,
       deployed only after the name resolves. Caddy forwards WebSocket upgrades on its own
@@ -553,7 +544,7 @@ Items marked `(internal)` are tracked outside this repository.
     `config.jami.net/proxyList` (measured 2026-11-12). The UnifiedPush AND_3 fix is OpenDHT PR #804 (merged
     30.11.2025); PR #916 (push platform kept up to date, merged 26.10.2026) is not in v4.4.2.1. The steps:
     - ask SFL in the Jami forum whether community proxies are wanted in the proxy list
-    - the proxy behind Caddy with an A record `dht` at Squarespace, entered by hand, including a
+    - the proxy behind Caddy with an A record `dht` in `tools/dns/dnsconfig.js`, including a
       fail2ban jail on `/var/log/caddy/access-dht.sdwa5.org.log`, `sdwa5-firewall.sh` restoring the jump of
       every `f2b-*` chain rather than only `f2b-sshd`, a Caddy body-size cap, `/node/stats` blocked, a
       measurement whether Jami needs `/node/pingPush`, which would otherwise be an open push relay, and the
@@ -583,8 +574,7 @@ Items marked `(internal)` are tracked outside this repository.
     needs a client on every phone and clashes with Mullvad on the desktop, while Android Private DNS and iOS
     profiles speak DoT and DoH directly. Distinct from #13, which is the authoritative zone of sdwa5.org
     - the DoT hostname with a ClientID takes a wildcard certificate, and Let's Encrypt issues those over DNS-01
-      only (AdGuard Home wiki and Let's Encrypt docs, 2026-12-22). So this way waits for a DNS provider with an
-      API (#13); Debian's `lego` speaks deSEC
+      only (AdGuard Home wiki and Let's Encrypt docs, 2026-12-22). Debian's `lego` speaks deSEC
     - VPN variant (owner, 2026-12-22): WireGuard with the same AdGuard Home as its DNS server. It needs one udp
       port and no certificate. Only DNS goes through the tunnel by default, and a second profile sends all
       traffic for foreign networks. It can also reach UIs that sit behind an SSH tunnel today, such as Jami Web.
@@ -646,8 +636,9 @@ Items marked `(internal)` are tracked outside this repository.
     rig, Routing, Wiring, Home sessions, Hall sessions, Measurements) are read only on GitHub or locally today.
     Serve them from this host's Caddy as a static site, the sdwa5-dsp pages under `/dsp/` and a small index at `/`
     for further repositories later, such as sdwa5-3d.
-    1. the owner adds the DNS record `docs` (CNAME to `sdwa5.org`) at Squarespace, which has no API, before the
-       Caddy block goes live, because Caddy retries ACME forever on a name without DNS
+    1. the DNS record `docs` (CNAME to `sdwa5.org`) in `tools/dns/dnsconfig.js`
+       ([steps](docs/dns.md#change-a-record)), before the Caddy block goes live, because Caddy retries ACME forever
+       on a name without DNS
     2. follow the [docs site runbook](docs/docs-site.md) in `/opt/docker`, then check the site, the certificate
        and run a broken-link scan.
     Then link to the docs site from the `SdWa5/dsp` README.

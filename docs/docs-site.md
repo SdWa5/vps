@@ -30,9 +30,9 @@ Caddy route for its generated directory and a relative link in
 
 ## Installation
 
-The owner first adds a `docs` CNAME for `sdwa5.org` in Squarespace. Wait for
-that record to resolve before enabling the site so Caddy can issue its
-certificate.
+First add a `docs` CNAME for `sdwa5.org` to the
+[DNS records](dns.md#change-a-record). Wait for that record to resolve before
+enabling the site so Caddy can issue its certificate.
 
 On the VPS as root, update the checkout, prepare the document root and run
 the first pull. The ignored `docs-src/` directory grants access to the

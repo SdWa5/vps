@@ -3,8 +3,8 @@
 Operational runbooks for the SdWa5 VPS (Contabo, `/`= 99 GB).
 
 Since 2026-09-01 an hourly health check mails when disk, containers, backups, public endpoints,
-Caddy or the Vaultwarden version go wrong. See [monitoring.md](monitoring.md). The runbooks below are
-what to do once that mail arrives.
+DNSSEC, Caddy or the Vaultwarden version go wrong. See [monitoring.md](monitoring.md). The runbooks
+below are what to do once that mail arrives.
 
 Two incidents shaped them:
 

@@ -41,6 +41,17 @@ every resolver asks deSEC.
    record".
 2. Press "Re-check delegation" at deSEC, which has to report "Secure".
 
+## When the health check reports `dnssec`
+
+[`vps-health.sh`](monitoring.md#health-check) asks Cloudflare's and Google's resolvers every hour. If both
+reject the domain, everybody behind a resolver that checks DNSSEC loses the sites and the mail.
+
+1. Compare the entry at Squarespace with the DS values in deSEC's setup instructions, and correct it if
+   they differ.
+2. If they are equal, the fault is at deSEC. Delete the entry at Squarespace until it is repaired.
+   Resolvers accept the domain without DNSSEC after at most an hour, as long as deSEC's name servers
+   answer.
+
 ## Back to Squarespace's name servers
 
 1. Delete the DNSSEC entry if there is one and wait a day, because a resolver that still knows it

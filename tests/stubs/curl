@@ -151,6 +151,17 @@ JSON
     exit 0
 fi
 
+# A public resolver's JSON answer. STUB_DNS_CLOUDFLARE and STUB_DNS_GOOGLE hold the DNS status it gives,
+# 2 for a zone with broken DNSSEC, or "silent" for a resolver that cannot be reached.
+if [[ "$args" == *"application/dns-json"* ]]; then
+    dns_status="${STUB_DNS_GOOGLE:-0}"
+    [[ "$args" == *"https://1.1.1.1/"* ]] && dns_status="${STUB_DNS_CLOUDFLARE:-0}"
+    [[ "$dns_status" == "silent" ]] && exit 28
+    printf '{"Status":%s,"TC":false,"RD":true,"RA":true,"AD":false,"CD":false,"Question":[{"name":"sdwa5.org","type":1}]}' \
+        "$dns_status"
+    exit 0
+fi
+
 # HTTP status probe.
 if [[ "$args" == *"%{http_code}"* ]]; then
     printf '%s' "${STUB_HTTP_CODE:-200}"

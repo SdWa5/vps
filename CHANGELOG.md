@@ -10,7 +10,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `docs/dolibarr.md`: a change to existing tickets gets a small spec of its own
 - `TODO.md`: item 65 proposes `sync-pm.sh --pull`
-- `TODO.md`: item 13 proposes a DNSSEC check in `vps-health.sh`
 - `TODO.md`: item 12 proposes when to order the replacement server
 - `TODO.md`: item 57 gets a WireGuard variant and the wildcard certificate its DNS-over-TLS names need
 - `TODO.md`: item 64 tracks a dependency update of Jami Web
@@ -58,6 +57,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.114.0] - 2026-12-23
+
+### Added
+
+- `monitoring/vps-health.sh`: check `dnssec` asks Cloudflare's and Google's resolvers for `sdwa5.org` and mails when
+  both reject it
+- `docs/dns.md`: what to do when it mails
 
 ## [1.113.0] - 2026-12-22
 

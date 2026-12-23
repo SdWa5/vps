@@ -58,6 +58,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.116.0] - 2026-12-23
+
+### Added
+
+- `docs.sdwa5.org/sound-reinforcement/`: the handbook of `SdWa5/docs` as web pages and one PDF, built there on every
+  change
+- `Caddyfile`: `docs.sdwa5.org` compresses its pages
+- `docs/shopware/TODO.md`: item 9.4 covers content of the association's own projects on sdwa5.org
+
+### Changed
+
+- `docs-deploy.sh` pulls a list of repositories, each with its own alerts
+
 ## [1.115.0] - 2026-12-23
 
 ### Added

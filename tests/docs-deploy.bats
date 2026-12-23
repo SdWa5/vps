@@ -5,16 +5,20 @@ load test_helper
 setup() {
     common_setup
 
-    export DOCS_SRC_DIR="$BATS_TEST_TMPDIR/docs-src/dsp"
+    export DOCS_SRC_ROOT="$BATS_TEST_TMPDIR/docs-src"
     export DOCS_DEPLOY_LOCK="$BATS_TEST_TMPDIR/docs-deploy.lock"
     export STUB_GIT_LOCAL=1111111111111111111111111111111111111111
     export STUB_GIT_REMOTE="$STUB_GIT_LOCAL"
 
-    # Extend the shared Git stub with only the initial checkout commands.
+    # Extend the shared Git stub with the initial checkout commands. A fault that a test asks for hits only the
+    # checkout of SdWa5/dsp, which comes first, so every test also shows what the second source does meanwhile.
     local stub_dir="$BATS_TEST_TMPDIR/bin"
     mkdir -p "$stub_dir"
     cat > "$stub_dir/git" <<'STUB'
 #!/usr/bin/env bash
+if [[ "$*" != */dsp* ]]; then
+    unset STUB_CLONE_FAIL STUB_GIT_FETCH_RC STUB_GIT_FETCH_ERR STUB_GIT_RESET_RC
+fi
 case "$1" in
     clone)
         printf '%s\n' "$*" >> "$STUB_GIT_LOG"
@@ -44,44 +48,66 @@ docs_deploy() {
     run "$REPO_ROOT/monitoring/docs-deploy.sh" "$@"
 }
 
-@test "missing checkout clones only the public main branch and selects docs" {
+existing_checkouts() {
+    mkdir -p "$DOCS_SRC_ROOT/dsp/.git" "$DOCS_SRC_ROOT/docs/.git"
+}
+
+@test "missing checkouts clone one public branch each and select its folder" {
     docs_deploy
     [ "$status" -eq 0 ]
-    [ -d "$DOCS_SRC_DIR/.git" ]
-    grep -q '^clone --quiet --filter=blob:none --single-branch --branch main --no-checkout https://github.com/SdWa5/dsp.git ' "$STUB_GIT_LOG"
-    grep -q 'sparse-checkout set --no-cone /docs/$' "$STUB_GIT_LOG"
-    grep -q 'checkout --quiet main$' "$STUB_GIT_LOG"
+    local name branch folder
+    while read -r name branch folder; do
+        [ -d "$DOCS_SRC_ROOT/$name/.git" ]
+        grep -q "^clone --quiet --filter=blob:none --single-branch --branch $branch --no-checkout https://github.com/SdWa5/$name.git " "$STUB_GIT_LOG"
+        grep -q "/\.$name\..*/checkout sparse-checkout set --no-cone /$folder/$" "$STUB_GIT_LOG"
+        grep -q "/\.$name\..*/checkout checkout --quiet $branch$" "$STUB_GIT_LOG"
+    done <<'SOURCES'
+dsp main docs
+docs site sound-reinforcement
+SOURCES
     [ "$(mail_count)" -eq 0 ]
 }
 
-@test "equal commits fetch but leave checkout alone and stay silent" {
-    mkdir -p "$DOCS_SRC_DIR/.git"
+@test "equal commits fetch but leave the checkouts alone and stay silent" {
+    existing_checkouts
     docs_deploy
     [ "$status" -eq 0 ]
     [ -z "$output" ]
-    grep -q 'fetch --quiet --prune origin main$' "$STUB_GIT_LOG"
+    grep -q '/dsp fetch --quiet --prune origin main$' "$STUB_GIT_LOG"
+    grep -q '/docs fetch --quiet --prune origin site$' "$STUB_GIT_LOG"
     ! grep -q 'reset --hard' "$STUB_GIT_LOG" || false
     [ "$(mail_count)" -eq 0 ]
 }
 
 @test "a different commit resets to the fetched revision" {
-    mkdir -p "$DOCS_SRC_DIR/.git"
+    existing_checkouts
     export STUB_GIT_REMOTE=2222222222222222222222222222222222222222
     docs_deploy
     [ "$status" -eq 0 ]
-    grep -q "reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
+    grep -q "/dsp reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
+    grep -q "/docs reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
     [ "$(mail_count)" -eq 0 ]
 }
 
+@test "a source that fails is reported and does not keep the next one from being updated" {
+    existing_checkouts
+    export STUB_GIT_REMOTE=2222222222222222222222222222222222222222
+    STUB_GIT_RESET_RC=1 docs_deploy
+    [ "$status" -eq 1 ]
+    grep -q "/docs reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
+    [[ "$output" == *"Updated SdWa5/docs"* ]]
+    [ "$(mail_count)" -eq 1 ]
+    [[ "$(mail_body)" == *"Docs deploy of SdWa5/dsp: reset failed"* ]]
+}
+
 @test "a repeated reset failure mails once and a successful run clears it" {
-    mkdir -p "$DOCS_SRC_DIR/.git"
+    existing_checkouts
     export STUB_GIT_REMOTE=2222222222222222222222222222222222222222
     FAKE_NOW=1000000 STUB_GIT_RESET_RC=1 docs_deploy
     [ "$status" -eq 1 ]
     FAKE_NOW=1086400 STUB_GIT_RESET_RC=1 docs_deploy
     [ "$status" -eq 1 ]
     [ "$(mail_count)" -eq 1 ]
-    [[ "$(mail_body)" == *"Docs deploy: reset failed"* ]]
 
     docs_deploy
     [ "$status" -eq 0 ]
@@ -91,7 +117,7 @@ docs_deploy() {
 }
 
 @test "fetch failures wait for grace and back off between alerts" {
-    mkdir -p "$DOCS_SRC_DIR/.git"
+    existing_checkouts
     export STUB_GIT_FETCH_RC=1 STUB_GIT_FETCH_ERR="Connection timed out"
 
     FAKE_NOW=1000000 docs_deploy
@@ -111,25 +137,24 @@ docs_deploy() {
 @test "an unreachable remote leaves no partial checkout and clone can retry" {
     FAKE_NOW=1000000 STUB_CLONE_FAIL=1 docs_deploy
     [ "$status" -eq 1 ]
-    [ ! -e "$DOCS_SRC_DIR" ]
-    [ -z "$(ls -A "$(dirname "$DOCS_SRC_DIR")")" ]
+    [ "$(ls -A "$DOCS_SRC_ROOT")" = docs ]
     [ "$(mail_count)" -eq 0 ]
     FAKE_NOW=1000900 STUB_CLONE_FAIL=1 docs_deploy
     [ "$status" -eq 1 ]
     [ "$(mail_count)" -eq 1 ]
     FAKE_NOW=1001200 docs_deploy
     [ "$status" -eq 0 ]
-    [ -d "$DOCS_SRC_DIR/.git" ]
+    [ -d "$DOCS_SRC_ROOT/dsp/.git" ]
     [ "$(mail_count)" -eq 2 ]
     [[ "$(mail_body)" == *"remote reachable again"* ]]
 }
 
-@test "dry run on an absent checkout does not call Git or write" {
+@test "dry run on absent checkouts does not call Git or write" {
     docs_deploy --dry-run
     [ "$status" -eq 0 ]
-    [[ "$output" == *"Would clone:"* ]]
+    [ "$(grep -c 'Would clone:' <<<"$output")" -eq 2 ]
     [ ! -s "$STUB_GIT_LOG" ]
-    [ ! -e "$(dirname "$DOCS_SRC_DIR")" ]
+    [ ! -e "$DOCS_SRC_ROOT" ]
     [ ! -e "$DOCS_DEPLOY_LOCK" ]
     [ "$(mail_count)" -eq 0 ]
 }

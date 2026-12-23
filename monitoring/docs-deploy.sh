@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Pulls the generated HTML docs from SdWa5/dsp. The upstream repository is
-# public and needs no deploy key. A push deployment would require the VPS SSH
-# key that TODO.md item 1 is blocked on, so this job pulls over HTTPS.
+# Pulls the pages of docs.sdwa5.org from public repositories, which need no
+# deploy key. A push deployment would require the VPS SSH key that TODO.md
+# item 1 is blocked on, so this job pulls over HTTPS.
 #
 # Runs every five minutes from /etc/cron.d/docs-deploy. This script takes the
 # lock so scheduled and manual runs cannot update the same checkout together.
@@ -16,22 +16,31 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib.sh"
 load_env
 export GIT_TERMINAL_PROMPT=0
 
-SRC_DIR="${DOCS_SRC_DIR:-/opt/docker/docs-src/dsp}"
+# The checkout under docs-src/, its repository and branch, and the one folder it needs.
+SOURCES=(
+    "dsp SdWa5/dsp main docs"
+    "docs SdWa5/docs site sound-reinforcement"
+)
+SRC_ROOT="${DOCS_SRC_ROOT:-/opt/docker/docs-src}"
 LOCK_FILE="${DOCS_DEPLOY_LOCK:-/run/lock/docs-deploy.lock}"
 FETCH_GRACE="${DOCS_FETCH_GRACE:-900}"
-REMOTE_STATE="$STATE_DIR/docs-deploy-remote"
-LOCAL_STATE="$STATE_DIR/docs-deploy-local"
-REPOSITORY=SdWa5/dsp
-REMOTE_URL="https://github.com/$REPOSITORY.git"
-BRANCH=main
-MAIL_PREFIX="[sdwa5] Docs deploy"
 
 usage() {
     cat <<'USAGE'
-docs-deploy.sh              clone or update the public SdWa5/dsp documentation
+docs-deploy.sh              clone or update the public repositories behind docs.sdwa5.org
 docs-deploy.sh --dry-run    report what would happen without fetching or writing
 docs-deploy.sh --help       show this help
 USAGE
+}
+
+# Points the functions below at one line of SOURCES.
+use_source() {
+    read -r NAME REPOSITORY BRANCH FOLDER <<<"$1"
+    SRC_DIR="$SRC_ROOT/$NAME"
+    REMOTE_URL="https://github.com/$REPOSITORY.git"
+    REMOTE_STATE="$STATE_DIR/docs-deploy-remote-$NAME"
+    LOCAL_STATE="$STATE_DIR/docs-deploy-local-$NAME"
+    MAIL_PREFIX="[sdwa5] Docs deploy of $REPOSITORY"
 }
 
 local_fault() {
@@ -40,12 +49,11 @@ local_fault() {
         "$SRC_DIR on $(hostname): $detail" 0
 }
 
-clone_docs() (
-    local parent staging output
-    parent="$(dirname "$SRC_DIR")"
+clone_source() (
+    local staging output
     umask 077
-    if ! mkdir -p "$parent" || ! staging="$(mktemp -d "$parent/.dsp.XXXXXXXX")"; then
-        local_fault "checkout setup failed" "Cannot create a staging directory under $parent."
+    if ! mkdir -p "$SRC_ROOT" || ! staging="$(mktemp -d "$SRC_ROOT/.$NAME.XXXXXXXX")"; then
+        local_fault "checkout setup failed" "Cannot create a staging directory under $SRC_ROOT."
         return 1
     fi
     trap 'rm -rf -- "$staging"' EXIT
@@ -63,7 +71,7 @@ ${output:-(nothing)}"
     fi
     if ! output="$(
         {
-            git -C "$staging/checkout" sparse-checkout set --no-cone '/docs/' &&
+            git -C "$staging/checkout" sparse-checkout set --no-cone "/$FOLDER/" &&
                 git -C "$staging/checkout" checkout --quiet "$BRANCH"
         } 2>&1
     )" || ! mv -T -- "$staging/checkout" "$SRC_DIR"; then
@@ -75,35 +83,26 @@ ${output:-(nothing)}"
     log "Cloned $REPOSITORY into $SRC_DIR"
 )
 
-main() {
-    case "${1:-}" in
-        --help|-h) usage; return 0 ;;
-        --dry-run)
-            printf 'Checkout:       %s\nBranch:         %s\n' "$SRC_DIR" "$BRANCH"
-            if [[ -d "$SRC_DIR/.git" ]]; then
-                printf 'Local commit:   %s\n' "$(git -C "$SRC_DIR" rev-parse HEAD 2>/dev/null || echo unknown)"
-                printf 'Would run:      git fetch, then compare against origin/%s\n' "$BRANCH"
-            elif [[ -e "$SRC_DIR" || -L "$SRC_DIR" ]]; then
-                printf 'Checkout path exists without a Git checkout.\n' >&2
-                return 1
-            else
-                printf 'Would clone:    %s (sparse checkout of docs/)\n' "$REMOTE_URL"
-            fi
-            return 0
-            ;;
-        "") ;;
-        *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; return 2 ;;
-    esac
+show_source() {
+    printf 'Checkout:       %s\nBranch:         %s\n' "$SRC_DIR" "$BRANCH"
+    if [[ -d "$SRC_DIR/.git" ]]; then
+        printf 'Local commit:   %s\n' "$(git -C "$SRC_DIR" rev-parse HEAD 2>/dev/null || echo unknown)"
+        printf 'Would run:      git fetch, then compare against origin/%s\n' "$BRANCH"
+    elif [[ -e "$SRC_DIR" || -L "$SRC_DIR" ]]; then
+        printf 'Checkout path exists without a Git checkout.\n' >&2
+        return 1
+    else
+        printf 'Would clone:    %s (sparse checkout of %s/)\n' "$REMOTE_URL" "$FOLDER"
+    fi
+}
 
-    exec 9>"$LOCK_FILE" || return 1
-    flock -n 9 || return 0
-
+update_source() {
     if [[ ! -d "$SRC_DIR/.git" ]]; then
         if [[ -e "$SRC_DIR" || -L "$SRC_DIR" ]]; then
             local_fault "invalid checkout" "Checkout path exists without a Git checkout."
             return 1
         fi
-        clone_docs || return 1
+        clone_source || return 1
         rm -f -- "$LOCAL_STATE"
         return
     fi
@@ -125,6 +124,26 @@ main() {
             ;;
     esac
     rm -f -- "$LOCAL_STATE"
+}
+
+main() {
+    local action=update_source source failed=0
+    case "${1:-}" in
+        --help|-h) usage; return 0 ;;
+        --dry-run) action=show_source ;;
+        "")
+            exec 9>"$LOCK_FILE" || return 1
+            flock -n 9 || return 0
+            ;;
+        *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; return 2 ;;
+    esac
+
+    # A source that fails does not keep the next one from being updated.
+    for source in "${SOURCES[@]}"; do
+        use_source "$source"
+        "$action" || failed=1
+    done
+    return "$failed"
 }
 
 main "$@"

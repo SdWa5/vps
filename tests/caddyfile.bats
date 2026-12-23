@@ -19,8 +19,12 @@ site_block() {
     ! grep -q 'Content-Security-Policy-Report-Only' <<<"$block" || false
 }
 
-@test "only sdwa5.org carries a CSP, so the other sites keep their upstream behaviour" {
-    [ "$(grep -cE '^[[:space:]]*header .*Content-Security-Policy' "$REPO_ROOT/Caddyfile")" -eq 1 ]
+@test "only sdwa5.org and the static docs.sdwa5.org carry a CSP, so the other sites keep their upstream behaviour" {
+    local site
+    [ "$(grep -cE '^[[:space:]]*header .*Content-Security-Policy' "$REPO_ROOT/Caddyfile")" -eq 2 ]
+    for site in https://sdwa5.org docs.sdwa5.org; do
+        [ "$(site_block "$site" | grep -cE '^[[:space:]]*header .*Content-Security-Policy')" -eq 1 ]
+    done
 }
 
 @test "csp reports are answered by Caddy and logged without the client address" {
@@ -82,6 +86,13 @@ site_block() {
     local block
     block="$(site_block docs.sdwa5.org)"
     grep -qF 'redir /dsp/ /dsp/overview.html 302' <<<"$block"
+}
+
+@test "docs.sdwa5.org serves the handbook from its own folder and lets it run no script" {
+    local block
+    block="$(site_block docs.sdwa5.org | sed -n '/handle_path \/sound-reinforcement\/\* {/,/^    }/p')"
+    grep -qF "header Content-Security-Policy \"script-src 'none'\"" <<<"$block"
+    grep -qE '^\s+root \* /opt/docker/docs-src/docs/sound-reinforcement$' <<<"$block"
 }
 
 @test "docs.sdwa5.org sends Markdown and links that leave docs/ to GitHub" {

@@ -313,7 +313,12 @@ Items marked `(internal)` are tracked outside this repository.
        "Squarespace Domains, LLC", and `sdwa5.org` is at "Squarespace Domains II LLC". If Squarespace refuses it, the
        name servers go back within the four weeks that deSEC allows
     2. (internal)
-    3. self-hosting stays the later goal: an authoritative server with an API on the VPS such as PowerDNS, which
+    3. (proposal) `vps-health.sh` also asks a site through a resolver that checks DNSSEC. The host's own resolvers do
+       not check it: the plain `curl` connects to `dnssec-failed.org`, which is broken on purpose, while
+       `curl --doh-url https://1.1.1.1/dns-query` refuses it (measured on the host on 2026-12-23). One site is
+       enough, because all names are in one zone. Alert only when a second resolver such as
+       `https://dns.google/dns-query` fails as well
+    4. self-hosting stays the later goal: an authoritative server with an API on the VPS such as PowerDNS, which
        DNSControl can write to as well. It needs a secondary name server off the VPS, because otherwise a dead VPS also
        takes down the MX lookup for the Google Workspace mail. Port 53 over udp and tcp opens on the firewall, and the
        server answers authoritatively only and with response rate limiting

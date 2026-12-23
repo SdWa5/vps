@@ -28,6 +28,7 @@ setup() {
     [[ "$output" == *"backup"* ]]
     [[ "$output" == *"vaultwarden_db_backup"* ]]
     [[ "$output" == *"http"* ]]
+    [[ "$output" == *"dnssec"* ]]
     [[ "$output" == *"caddy"* ]]
     [[ "$output" == *"vaultwarden_version"* ]]
     [[ "$output" == *"accounts"* ]]
@@ -329,6 +330,37 @@ Container started." health
 @test "a failing chimodiazz subdomain is named in the mail" {
     STUB_HTTP_CODE=502 health
     [[ "$(mail_body)" == *"chimodiazz (https://chimodiazz.sdwa5.org/)"* ]]
+}
+
+# --- DNSSEC ----------------------------------------------------------------
+
+@test "a zone that both checking resolvers reject is critical" {
+    STUB_DNS_CLOUDFLARE=2 STUB_DNS_GOOGLE=2 health
+    [ "$(mail_count)" -eq 1 ]
+    [[ "$(mail_body)" == *"CRIT"*"sdwa5.org does not resolve where DNSSEC is checked"* ]]
+    [[ "$(mail_body)" == *"https://1.1.1.1/dns-query answers status 2"* ]]
+    [[ "$(mail_body)" == *"https://8.8.8.8/resolve answers status 2"* ]]
+}
+
+@test "one good answer is enough, whatever the other resolver does" {
+    STUB_DNS_CLOUDFLARE=2 health
+    [ "$(mail_count)" -eq 0 ]
+    STUB_DNS_CLOUDFLARE=silent health
+    [ "$(mail_count)" -eq 0 ]
+    STUB_DNS_GOOGLE=2 health
+    [ "$(mail_count)" -eq 0 ]
+}
+
+@test "a rejection counts even when the other resolver cannot be reached" {
+    STUB_DNS_CLOUDFLARE=silent STUB_DNS_GOOGLE=2 health
+    [ "$(mail_count)" -eq 1 ]
+    [[ "$(mail_body)" == *"CRIT"*"https://1.1.1.1/dns-query gives no answer"* ]]
+}
+
+@test "no resolver to ask warns, because nothing was checked" {
+    STUB_DNS_CLOUDFLARE=silent STUB_DNS_GOOGLE=silent health
+    [ "$(mail_count)" -eq 1 ]
+    [[ "$(mail_body)" == *"WARN"*"Could not check DNSSEC of sdwa5.org"* ]]
 }
 
 @test "an inactive Caddy is critical" {

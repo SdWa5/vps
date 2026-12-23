@@ -19,6 +19,7 @@
 #   DISK_WARN, DISK_CRIT           disk usage thresholds in percent
 #   EXPECTED_CONTAINERS            space-separated container names
 #   HEALTH_URLS                    space-separated "label=url" pairs
+#   DNSSEC_NAME, DNSSEC_RESOLVERS  name to resolve, and resolvers with a JSON API that check DNSSEC
 #   BACKUP_MAX_AGE_HOURS           age at which the restic backup counts as stale
 #   DB_BACKUP_MAX_AGE_HOURS        age at which the Vaultwarden db dump counts as stale
 #   SHOPWARE_MAIL_FAILED_HOURS     look-back for failed Shopware mails in the mail archive
@@ -42,6 +43,9 @@ DISK_WARN="${DISK_WARN:-85}"
 DISK_CRIT="${DISK_CRIT:-92}"
 EXPECTED_CONTAINERS="${EXPECTED_CONTAINERS:-vaultwarden shopware shopware_db dolibarr dolibarr_db dolibarr_cron restic paperless_sdwa5 paperless_sdwa5_db paperless_sdwa5_broker paperless_home paperless_home_db paperless_home_broker jami_web dhtnode}"
 HEALTH_URLS="${HEALTH_URLS:-vaultwarden=https://vault.sdwa5.org/alive shopware=https://sdwa5.org/ dolibarr=https://erp.sdwa5.org/ chimodiazz=https://chimodiazz.sdwa5.org/ paperless=https://paper.sdwa5.org/accounts/login/ paperless-home=https://paper.ripper.sdwa5.org/accounts/login/}"
+# One name is enough, because all of them are in one zone and share its keys.
+DNSSEC_NAME="${DNSSEC_NAME:-sdwa5.org}"
+DNSSEC_RESOLVERS="${DNSSEC_RESOLVERS:-https://1.1.1.1/dns-query https://8.8.8.8/resolve}"
 BACKUP_MAX_AGE_HOURS="${BACKUP_MAX_AGE_HOURS:-26}"
 DB_BACKUP_MAX_AGE_HOURS="${DB_BACKUP_MAX_AGE_HOURS:-26}"
 DATABASE_BACKUP_DIR="${DATABASE_BACKUP_DIR:-$COMPOSE_DIR/database-backup}"
@@ -350,6 +354,35 @@ check_http() {
     fi
 }
 
+# A broken signature or a wrong DNSSEC entry locks out many visitors while check_http stays green. The
+# resolvers asked here check DNSSEC and answer such a zone with status 2. One good answer is enough, so
+# trouble at one of them sends no mail.
+check_dnssec() {
+    local resolver status rejected=0 problems=()
+
+    for resolver in $DNSSEC_RESOLVERS; do
+        status="$(curl -fs --max-time 10 -H 'accept: application/dns-json' \
+            "$resolver?name=$DNSSEC_NAME&type=A" 2>/dev/null \
+            | sed -n 's/.*"Status"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' | head -1)"
+        if [[ "$status" == "0" ]]; then
+            printf 'OK\t%s resolves at %s, which rejects broken DNSSEC\n' "$DNSSEC_NAME" "$resolver"
+            return
+        elif [[ -n "$status" ]]; then
+            rejected=1
+            problems+=("$resolver answers status $status")
+        else
+            problems+=("$resolver gives no answer")
+        fi
+    done
+
+    if (( rejected )); then
+        printf 'CRIT\t%s does not resolve where DNSSEC is checked, so sites and mail fail there (%s). See docs/dns.md\n' \
+            "$DNSSEC_NAME" "$(IFS='; '; echo "${problems[*]}")"
+    else
+        printf 'WARN\tCould not check DNSSEC of %s: %s\n' "$DNSSEC_NAME" "$(IFS='; '; echo "${problems[*]}")"
+    fi
+}
+
 check_caddy() {
     local state
     state="$(systemctl is-active caddy 2>/dev/null)"
@@ -600,11 +633,11 @@ completely silent. Repeat reminders for an unchanged problem back off: 1, 2, 4,
 
 Checks: disk, containers, restic backup age, Shopware scheduled task age,
 failed Shopware mails, Vaultwarden database dump age, public HTTP endpoints,
-Caddy, Vaultwarden version drift.
+DNSSEC, Caddy, Vaultwarden version drift.
 
 Environment overrides (also honoured from the compose .env): DISK_WARN,
-DISK_CRIT, EXPECTED_CONTAINERS, HEALTH_URLS, BACKUP_MAX_AGE_HOURS,
-DB_BACKUP_MAX_AGE_HOURS, SHOPWARE_TASK_MAX_AGE_HOURS,
+DISK_CRIT, EXPECTED_CONTAINERS, HEALTH_URLS, DNSSEC_NAME, DNSSEC_RESOLVERS,
+BACKUP_MAX_AGE_HOURS, DB_BACKUP_MAX_AGE_HOURS, SHOPWARE_TASK_MAX_AGE_HOURS,
 SHOPWARE_MAIL_FAILED_HOURS, FIREWALL_PORTS, STATE_DIR, FAKE_NOW.
 USAGE
 }
@@ -680,6 +713,7 @@ run_checks() {
     emit vaultwarden_db_backup "$(check_vaultwarden_db_backup)"
     emit database_backups      "$(check_database_backups)"
     emit http                  "$(check_http)"
+    emit dnssec                "$(check_dnssec)"
     emit caddy                 "$(check_caddy)"
     emit firewall              "$(check_firewall)"
     emit accounts              "$("$ACCOUNT_CHECK" 2>/dev/null)"

@@ -40,6 +40,7 @@ auto-update.
 | `vaultwarden_db_backup` | the consistent database copy is missing, or older than `DB_BACKUP_MAX_AGE_HOURS` (26) |
 | `database_backups` | a configured SQL dump failed, an archive is missing or corrupt, or it is older than `DB_BACKUP_MAX_AGE_HOURS` (26) |
 | `http` | `vault.sdwa5.org/alive`, `sdwa5.org`, `erp.sdwa5.org` or `chimodiazz.sdwa5.org` returns anything but 200 |
+| `dnssec` | both resolvers in `DNSSEC_RESOLVERS`, Cloudflare's and Google's, reject `sdwa5.org` (CRIT), or neither answers (WARN). They check DNSSEC, which `http` does not. What to do is in [dns.md](dns.md#when-the-health-check-reports-dnssec) |
 | `caddy` | `systemctl is-active caddy` is not `active` |
 | `accounts` | `monitoring/account-check.sh`: a login account other than root, a second uid 0, a member of a root-equivalent group, a sudoers rule or include beyond Debian's defaults, an `authorized_keys2`, or a root key outside `/etc/vps-health/root-authorized-keys` (CRIT); an unreadable file or no allowlist (WARN) |
 | `sandbox` | `monitoring/sandbox-check.sh`: a sandbox account reaches host loopback, a root-daemon container or a private path, a sandbox home is not 700, or an ignored path of `/opt/docker` is open to others (CRIT); a positive control such as `sdwa5.org:443` fails (WARN), see [Sandbox check](#sandbox-check) |

@@ -21,9 +21,9 @@ minutes as the shortest time.
 
 ## API token
 
-Create it at deSEC under [Token Management](https://desec.io/tokens) with all permissions off. It can
-then write records, but neither create or delete a domain nor manage tokens. deSEC shows it once.
-Store it in `~/.config/sdwa5-desec-token` with mode 600.
+Create it at deSEC under [Token Management](https://desec.io/tokens) with only "Can create
+domains" on, so `sync.sh` can create the domain itself. The token can then neither delete a domain
+nor manage tokens. deSEC shows it once. Store it in `~/.config/sdwa5-desec-token` with mode 600.
 
 ## What deSEC requires
 
@@ -36,8 +36,9 @@ These points come from its [terms](https://desec.io/terms/).
 
 ## Move from Squarespace
 
-1. Create the account with the domain, then the [token](#api-token). Run `tools/dns/sync.sh`, then
-   `tools/dns/sync.sh --apply`.
+1. Create the account, then the [token](#api-token). Run `tools/dns/sync.sh`, then
+   `tools/dns/sync.sh --apply`, which also creates the domain. deSEC's name servers know a new domain
+   after about a minute.
 2. Compare `dnsconfig.js` with the DNS page at Squarespace. A zone cannot be listed over DNS, so only
    that page shows a record nobody thought of. `_domainconnect` stays behind, because it belongs to
    Squarespace's own automation.
@@ -49,8 +50,8 @@ These points come from its [terms](https://desec.io/terms/).
    ```
 
 4. At Squarespace open "DNS", "Domain Nameservers", "Use Custom Nameservers" and enter `ns1.desec.io`
-   and `ns2.desec.org`. The switch takes up to 48 hours. Visitors notice nothing, because both sides
-   give the same answers.
+   and `ns2.desec.org`. The switch takes up to 48 hours, and both sides give the same answers
+   meanwhile.
 5. Wait until every resolver asks deSEC, at least a day after the switch. Then copy the DS values from
    deSEC's setup instructions to Squarespace, under "DNS", "DNSSEC", "Add record". A wrong value makes
    the domain unreachable for everybody whose resolver checks DNSSEC. Press "Re-check delegation" at

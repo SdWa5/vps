@@ -242,6 +242,7 @@ docs.sdwa5.org {
     import access_log docs.sdwa5.org
     header Strict-Transport-Security "max-age=31536000"
     header X-Robots-Tag "noindex, nofollow"
+    encode zstd gzip
 
     redir /dsp /dsp/ 308
     # SdWa5/dsp has no index page; its first tab is Overview.
@@ -255,6 +256,14 @@ docs.sdwa5.org {
         @markdown path *.md
         redir @markdown https://github.com/SdWa5/dsp/blob/main/docs{path} 302
         root * /opt/docker/docs-src/dsp/docs
+        file_server
+    }
+
+    redir /sound-reinforcement /sound-reinforcement/ 308
+    handle_path /sound-reinforcement/* {
+        # CI builds these pages with npm packages and nobody reads them before they are online. They need no script.
+        header Content-Security-Policy "script-src 'none'"
+        root * /opt/docker/docs-src/docs/sound-reinforcement
         file_server
     }
 

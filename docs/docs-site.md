@@ -1,37 +1,49 @@
 # SdWa5 docs site
 
 Caddy serves [docs.sdwa5.org](https://docs.sdwa5.org/) since 2026-12-23. The index is
-`/opt/docker/docs-site/index.html`, and `/dsp/` shows the generated pages in
-`/opt/docker/docs-src/dsp/docs`. The site's `X-Robots-Tag: noindex, nofollow`
+`/opt/docker/docs-site/index.html`. The site's `X-Robots-Tag: noindex, nofollow`
 asks crawlers to leave the pages out of search results while the owner decides
 whether to index them.
 
-The pages are also read from a local checkout, so their links stay relative. On
-the site, Caddy redirects the ones that name a Markdown file or leave `docs/`
-to GitHub. A link into a folder besides `files/` and `tools/` needs that folder
-in the `@repository` matcher of the `Caddyfile`.
+| Path                    | Content                           | Source                         |
+|-------------------------|-----------------------------------|--------------------------------|
+| `/dsp/`                 | the sound system                  | `SdWa5/dsp`, `docs/` on `main` |
+| `/sound-reinforcement/` | the handbook as pages and one PDF | `SdWa5/docs`, branch `site`    |
+
+The pages of `SdWa5/dsp` are committed there. The handbook's are built by
+[`site.yml`](https://github.com/SdWa5/docs/blob/main/.github/workflows/site.yml)
+of `SdWa5/docs` whenever a chapter changes.
+
+The pages of `SdWa5/dsp` are also read from a local checkout, so their links stay
+relative. On the site, Caddy redirects the ones that name a Markdown file or
+leave `docs/` to GitHub. A link into a folder besides `files/` and `tools/` needs
+that folder in the `@repository` matcher of the `Caddyfile`.
+
+Nobody reads the handbook's pages between their build and the site, so Caddy
+forbids them every script. They have none.
 
 ## Source updates
 
-[`docs-deploy.sh`](../monitoring/docs-deploy.sh) pulls the public `SdWa5/dsp`
-repository over HTTPS. On the first run it creates a sparse checkout of
-`docs/` from `main`. On later runs it fetches `main` and resets the checkout
-only when the revision changes. Cron runs as root every five minutes. Manual
-runs take the same lock as cron. Treat the checkout as disposable.
+[`docs-deploy.sh`](../monitoring/docs-deploy.sh) pulls the public repositories in
+its list `SOURCES` over HTTPS. On the first run it creates a sparse checkout of
+the one folder each source needs. On later runs it fetches the branch and resets
+the checkout only when the revision changes, so a branch may also be replaced by
+an unrelated commit, as `site` is on every build. Cron runs as root every five
+minutes. Manual runs take the same lock as cron. Treat the checkouts as
+disposable.
 
 ```bash
 /opt/docker/monitoring/docs-deploy.sh --dry-run
 journalctl -t docs-deploy -n 50
 ```
 
+Each source has its own alerts, and one that fails does not hold up the others.
 Local failures send one alert per fault. Remote failures use the monitoring
 backoff schedule, with a 900-second grace period for an unreachable remote.
 Alert recipients come from the usual [monitoring configuration](monitoring.md).
 
-To add another repository, give it its own checkout under `docs-src/` and
-configure its pull job with a separate cron entry, lock and state files. Add a
-Caddy route for its generated directory and a relative link in
-`docs-site/index.html`.
+To add another repository, add its line to `SOURCES`, a Caddy route for its
+folder and a relative link in `docs-site/index.html`.
 
 ## Installation
 
@@ -39,7 +51,7 @@ These steps set the site up on a new host. Its name has to resolve to that host
 first ([DNS records](dns.md#change-a-record)), so Caddy can get a certificate.
 
 On the VPS as root, update the checkout, prepare the document root and run
-the first pull. The ignored `docs-src/` directory grants access to the
+the first pull of every source. The ignored `docs-src/` directory grants access to the
 `caddy` group while keeping “other” bits clear for the sandbox check.
 
 ```bash
@@ -49,6 +61,7 @@ install -d -m 0750 -o root -g caddy /opt/docker/docs-src
 /opt/docker/monitoring/docs-deploy.sh
 runuser -u caddy -- test -r /opt/docker/docs-site/index.html
 runuser -u caddy -- test -r /opt/docker/docs-src/dsp/docs/overview.html
+runuser -u caddy -- test -r /opt/docker/docs-src/docs/sound-reinforcement/index.html
 ```
 
 Validate as the service user so the new access log has the correct owner.

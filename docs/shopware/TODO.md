@@ -83,13 +83,20 @@
     3. Artists & Friends
         1. add links
         2. asked in SdWa5 Family Whatsapp group who wants to be featured -> wait for responses
-    4. (proposal) projects and Jami, requested on 2026-11-17
-        1. link the owner's public git projects, grouped by owner: `github.com/sdwa5` (docs, vps, 3d, dsp, banksync,
-           dolibarr-pmtools) and `github.com/bestcodename` (agent-eta, yt-dlp-wrapper and whatever item 86 of
-           bestcodename/ai makes public next); a CMS page or a homepage section, by [content-cms.md](content-cms.md)
-        2. Jami: what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the always-on peer), how
-           members join with their own Jami app, and the upstream swarm admin contribution. No Jami ID or username goes
-           on the page, decided by the owner on 2026-11-17
+    4. projects and Jami, requested on 2026-11-17 and 2026-12-23
+        1. show content of the association's own projects as pages on sdwa5.org, link it, or both. Candidates are the
+           handbook "Sound reinforcement" and the sound system pages at [docs.sdwa5.org](https://docs.sdwa5.org/),
+           the acoustics page of `SdWa5/docs` (item 8 of its
+           [`TODO.md`](https://github.com/SdWa5/docs/blob/main/TODO.md) also covers a sync into the shop) and the 3D
+           models and system documents of `SdWa5/3d`. A long text stays at its source and gets a short page with a
+           link, so it exists once
+        2. (proposal) link the owner's public git projects, grouped by owner: `github.com/sdwa5` (docs, vps, 3d,
+           dsp, banksync, dolibarr-pmtools) and `github.com/bestcodename` (agent-eta, yt-dlp-wrapper and whatever item
+           86 of bestcodename/ai makes public next); a CMS page or a homepage section, by
+           [content-cms.md](content-cms.md)
+        3. (proposal) Jami: what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
+           always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
+           Jami ID or username goes on the page, decided by the owner on 2026-11-17
 10. Apply the legal-page wording fixes from the 2026-07-22 review before editing the live
     Datenschutz, AGB, Impressum and Widerrufsrecht CMS pages. **The review itself lives in Google
     Drive and deliberately not here**, decided 2026-09-13: it is a dated, itemised list of gaps on a

@@ -3,11 +3,8 @@
 The records are code in [`tools/dns/dnsconfig.js`](../tools/dns/dnsconfig.js).
 [DNSControl](https://docs.dnscontrol.org/) writes them to [deSEC](https://desec.io/), a DNS host
 that a non-profit association in Berlin runs on open-source software. The domain stays registered at
-Squarespace, whose DNS has no API.
-
-Until the [move](#move-from-squarespace) is done, Squarespace still answers for the domain and a
-change here has no effect. A record added at Squarespace before the switch belongs into the file too,
-otherwise it is gone after the switch.
+Squarespace, whose DNS has no API. deSEC's name servers `ns1.desec.io` and `ns2.desec.org` answer for
+it since 2026-12-23, so a record entered at Squarespace has no effect.
 
 ## Change a record
 
@@ -34,29 +31,20 @@ These points come from its [terms](https://desec.io/terms/).
 - **A mailbox that somebody reads.** deSEC may disable an account that does not react to its mail.
   The address has to be outside `sdwa5.org`, so it works while the domain does not.
 
-## Move from Squarespace
+## DNSSEC entry at Squarespace
 
-1. Create the account, then the [token](#api-token). Run `tools/dns/sync.sh`, then
-   `tools/dns/sync.sh --apply`, which also creates the domain. deSEC's name servers know a new domain
-   after about a minute.
-2. Compare `dnsconfig.js` with the DNS page at Squarespace. A zone cannot be listed over DNS, so only
-   that page shows a record nobody thought of. `_domainconnect` stays behind, because it belongs to
-   Squarespace's own automation.
-3. Ask both sides for every record. The answers have to be equal. `dig` is in Debian's `bind9-dnsutils`.
+The entry (DS record) names the key that deSEC signs with. A wrong one makes the domain unreachable
+for everybody whose resolver checks DNSSEC. After a change of name servers wait at least a day, until
+every resolver asks deSEC.
 
-   ```bash
-   dig +short @ns-cloud-c1.googledomains.com sdwa5.org MX
-   dig +short @ns1.desec.io sdwa5.org MX
-   ```
+1. Copy the DS values from deSEC's setup instructions to Squarespace, under "DNS", "DNSSEC", "Add
+   record".
+2. Press "Re-check delegation" at deSEC, which has to report "Secure".
 
-4. At Squarespace open "DNS", "Domain Nameservers", "Use Custom Nameservers" and enter `ns1.desec.io`
-   and `ns2.desec.org`. The switch takes up to 48 hours, and both sides give the same answers
-   meanwhile.
-5. Wait until every resolver asks deSEC, at least a day after the switch. Then copy the DS values from
-   deSEC's setup instructions to Squarespace, under "DNS", "DNSSEC", "Add record". A wrong value makes
-   the domain unreachable for everybody whose resolver checks DNSSEC. Press "Re-check delegation" at
-   deSEC, which has to report "Secure".
+## Back to Squarespace's name servers
 
-**Way back.** Before step 5, choose "Use Squarespace nameservers" at Squarespace. After step 5, delete
-the DNSSEC entry first and wait a day, because a resolver that still knows it rejects unsigned
-answers. Then switch the name servers.
+1. Delete the DNSSEC entry if there is one and wait a day, because a resolver that still knows it
+   rejects unsigned answers.
+2. Compare the records at Squarespace with `dnsconfig.js`. Changes since 2026-12-23 are only in the
+   file.
+3. Choose "Use Squarespace nameservers" under "DNS", "Domain Nameservers".

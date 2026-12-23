@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `TODO.md`: item 13 proposes a DNSSEC check in `vps-health.sh`
 - `TODO.md`: item 12 proposes when to order the replacement server
 - `TODO.md`: item 57 gets a WireGuard variant and the wildcard certificate its DNS-over-TLS names need
 - `TODO.md`: item 64 tracks a dependency update of Jami Web

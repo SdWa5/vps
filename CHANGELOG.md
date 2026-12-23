@@ -50,6 +50,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- `TODO.md`: item 56, done
 - `TODO.md`, `docs/shopware/TODO.md` and this file: inline effort estimates (public repo)
 - `TODO.md` item 51, done
 

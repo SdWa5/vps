@@ -564,8 +564,6 @@ Items marked `(internal)` are tracked outside this repository.
 54. (internal)
 55. (proposal) **disk quota per sandbox**. A sandbox shares `/` and only vps-health's disk check
     sees it fill; a project quota on `/opt/docker/sandbox/<name>` or a size-limited filesystem would cap it
-56. (proposal) **delete `/root/chimodiazz-premove-20261117.tar` after 2026-11-24**. The tar of the
-    three Chimo Diazz directories before their move into the sandbox, mode 600, the rollback of that move
 57. (proposal) **own DNS resolver with ad blocking**. AdGuard Home as a container, used by the
     household's devices, because it serves DNS-over-TLS and DNS-over-HTTPS itself and tells clients apart by a
     ClientID in the DoT hostname or DoH path; Pi-hole has no DoT or DoH server. Publish tcp 853 and DoH behind

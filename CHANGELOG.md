@@ -13,7 +13,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`: item 12 proposes when to order the replacement server
 - `TODO.md`: item 57 gets a WireGuard variant and the wildcard certificate its DNS-over-TLS names need
 - `TODO.md`: item 64 tracks a dependency update of Jami Web
-- `TODO.md`: item 63 proposes the SdWa5 HTML docs at `docs.sdwa5.org`
 - `TODO.md`: item 62 proposes a Peekaping evaluation for local service monitoring
 - `TODO.md`: item 61 proposes single sign-on for every SdWa5 application
 - `TODO.md`: item 47 gets admin-created member accounts, since Jami Web cannot switch self-signup off
@@ -57,6 +56,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.115.0] - 2026-12-23
+
+### Added
+
+- `docs.sdwa5.org` is live: DNS record in `tools/dns/dnsconfig.js`, HSTS in the `Caddyfile`, watched by `vps-health.sh`
+  and `security-recheck.sh`
+- `Caddyfile`: links of the dsp pages to Markdown files and to files outside `docs/` lead to GitHub
+
+### Changed
+
+- `Caddyfile`: `/dsp/` opens `overview.html`, the first tab of `SdWa5/dsp`
+- `docs-site/index.html`: dark
 
 ## [1.114.0] - 2026-12-23
 

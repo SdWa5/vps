@@ -81,5 +81,14 @@ site_block() {
 @test "docs.sdwa5.org sends /dsp/ to the first page of SdWa5/dsp, which has no index page" {
     local block
     block="$(site_block docs.sdwa5.org)"
-    grep -qF 'redir /dsp/ /dsp/home-rig.html 302' <<<"$block"
+    grep -qF 'redir /dsp/ /dsp/overview.html 302' <<<"$block"
+}
+
+@test "docs.sdwa5.org sends Markdown and links that leave docs/ to GitHub" {
+    local block
+    block="$(site_block docs.sdwa5.org)"
+    grep -qF '@repository path /files/* /tools/*' <<<"$block"
+    grep -qF 'redir @repository https://github.com/SdWa5/dsp/blob/main{path} 302' <<<"$block"
+    grep -qF '@markdown path *.md' <<<"$block"
+    grep -qF 'redir @markdown https://github.com/SdWa5/dsp/blob/main/docs{path} 302' <<<"$block"
 }

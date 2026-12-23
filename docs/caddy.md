@@ -58,6 +58,7 @@ apt-get install --allow-downgrades -o Dpkg::Options::=--force-confold ./caddy_2.
 | paper.sdwa5.org           | http://localhost:8006 | `paperless` snippet: `/admin` 404, basic auth 403, HSTS |
 | paper.ripper.sdwa5.org    | http://localhost:8007 | same snippet as paper.sdwa5.org |
 | chimodiazz.sdwa5.org      | https://127.0.0.1:8444 | TLS skip verify, same shape as sdwa5.org |
+| docs.sdwa5.org            | static files          | HSTS, no search engines, see [docs-site.md](docs-site.md) |
 
 ## Caddyfile
 
@@ -122,7 +123,7 @@ Count only the reports, which arrive as `application/csp-report` or `application
 grep -cE '"Content-Type":\["application/(csp-report|reports\+json)"' /var/log/caddy/sdwa5-csp-report.log
 ```
 
-HSTS is set by Caddy for vault, erp and both Paperless sites with `max-age=31536000`. The two Shopware sites send
+HSTS is set by Caddy for vault, erp, docs and both Paperless sites with `max-age=31536000`. The two Shopware sites send
 `max-age=31536000; includeSubDomains` from the upstream, so Caddy leaves them alone.
 
 `monitoring/security-recheck.sh --external` checks the blocked paths with their bypass variants, the
@@ -132,8 +133,8 @@ headers and HSTS, see [monitoring.md](monitoring.md#security-recheck).
 
 Every site writes a JSON access log through the `access_log` snippet, to
 `/var/log/caddy/access-<site>.log` for `sdwa5.org`, `vault.sdwa5.org`, `erp.sdwa5.org`, `paper.sdwa5.org`,
-`paper.ripper.sdwa5.org` and `chimodiazz.sdwa5.org`. Caddy rolls each file daily and deletes rolled files
-after 14 days (`roll_keep_for 336h`). The files are mode 600 and owned by `caddy`.
+`paper.ripper.sdwa5.org`, `chimodiazz.sdwa5.org` and `docs.sdwa5.org`. Caddy rolls each file daily and
+deletes rolled files after 14 days (`roll_keep_for 336h`). The files are mode 600 and owned by `caddy`.
 
 A line keeps the time, client address, method, host, URI, user agent, status, size and duration, because an
 incident check needs them to tie a request to a client. Before the line is written, Caddy removes the

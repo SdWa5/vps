@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/dolibarr.md`: a change to existing tickets gets a small spec of its own
+- `TODO.md`: item 65 proposes `sync-pm.sh --pull`
 - `TODO.md`: item 13 proposes a DNSSEC check in `vps-health.sh`
 - `TODO.md`: item 12 proposes when to order the replacement server
 - `TODO.md`: item 57 gets a WireGuard variant and the wildcard certificate its DNS-over-TLS names need
@@ -31,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `docs/dolibarr.md`, `tools/dolibarr/sync-pm.sh`: an agent may write the text and status of an existing ticket
 - `docs/dns.md`: deSEC's name servers answer for sdwa5.org since 2026-12-23. The finished move steps are gone, the
   DNSSEC entry and the way back stay
 - `docs/dns.md`: the token may create the domain, so `sync.sh --apply` sets up everything at deSEC

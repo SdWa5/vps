@@ -304,12 +304,23 @@ tools/dolibarr/sync-pm.sh --apply    # write it
 ```
 
 Dry-run by default and a human starts it, because a write against the live ERP is a production
-mutation. That is the same split [`set-address.sh`](../tools/dolibarr/set-address.sh) uses.
+mutation. That is the same split [`set-address.sh`](../tools/dolibarr/set-address.sh) uses. **The text
+and the status of an existing ticket are the exception** (owner, 2026-12-23). Whoever changes what a
+ticket says, a coding agent included, brings it up to date in the same session, with a dry run before
+and a read back after the write.
 
 **The spec is `tools/dolibarr/pm-spec.json` and it is gitignored.** The real backlog names people and
 links private documents, and these repositories are going public.
 [`pm-spec.example.json`](../tools/dolibarr/pm-spec.example.json) is the committed shape, and
 `DOLIBARR_PM_SPEC` points the script at a different file.
+
+**A change to existing tickets gets a small spec of its own** that names only those tickets by `ref`,
+under the exact title of the project each one sits in. A spec writes the texts it holds, so a full one
+that is older than the last edit puts the older texts back.
+
+```json
+{"projects": [{"title": "<exact project title>", "tickets": [{"ref": "<ref>", "message": "<whole new text>"}]}]}
+```
 
 How it matches and what it writes:
 

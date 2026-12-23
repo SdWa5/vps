@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/docs-site.md`: how to tell a clean link scan from one that did not reach the site
 - `docs/dolibarr.md`: a change to existing tickets gets a small spec of its own
 - `TODO.md`: item 65 proposes `sync-pm.sh --pull`
 - `TODO.md`: item 12 proposes when to order the replacement server

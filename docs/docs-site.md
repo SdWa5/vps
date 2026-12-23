@@ -69,3 +69,6 @@ command follows every link of the site and names the broken ones:
 cd "$(mktemp -d)"
 LC_ALL=C wget --spider --recursive --level=inf --no-verbose https://docs.sdwa5.org/ 2>&1 | grep -A20 'broken link'
 ```
+
+`Found no broken links.` counts only with a `Downloaded:` line below it, because `wget` prints it as well
+when it does not reach the site.

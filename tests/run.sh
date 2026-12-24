@@ -30,7 +30,7 @@ CI_PYTHON_IMAGE='python:3.12.15-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c6
 
 echo "== bats =="
 docker run --rm -v "$REPO_ROOT:/code" -w /code --entrypoint sh "$CI_BATS_IMAGE" \
-    -c "apk add --no-cache coreutils jq git openssh-keygen openssh-server tar flock >/dev/null 2>&1 && bats ${*:-tests/}"
+    -c "apk add --no-cache coreutils jq git openssh-keygen openssh-server python3 tar flock >/dev/null 2>&1 && bats ${*:-tests/}"
 
 echo
 echo "== shellcheck =="
@@ -50,6 +50,7 @@ docker run --rm -v "$REPO_ROOT:/mnt" -w /mnt "$CI_SHELLCHECK_IMAGE" -x \
     restic/backup.sh \
     hardening/firewall/sdwa5-firewall.sh \
     hardening/dockware-boot-end.sh \
+    tools/dolibarr/company-setup.sh \
     tools/dolibarr/cron-key-setup.sh \
     tools/dolibarr/deploy-module.sh \
     tools/dolibarr/dev-instance.sh \

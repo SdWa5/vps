@@ -81,6 +81,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.125.0] - 2026-12-24
+
+### Added
+
+- `tools/dolibarr/company-setup.sh`: lists and changes the organisation record through its setup page, dry run
+  by default
+- `tools/dolibarr/form-fields.py`: the fields of an HTML form as JSON
+- `tests/dolibarr-company-setup.bats`
+- `docs/dolibarr.md`: changing the organisation record
+
+### Changed
+
+- The organisation record in Dolibarr carries info@sdwa5.org as its mail address
+- `tools/dolibarr/set-address.sh` prints the command for the organisation record instead of a UI step
+- `tests/run.sh`: the bats container gets Python
+
 ## [1.124.4] - 2026-12-24
 
 ### Added

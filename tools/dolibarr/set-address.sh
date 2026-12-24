@@ -4,8 +4,8 @@
 #
 # Three person records carry it and all three are writable over the REST API.
 # The organisation's own record is **not**: `/setup/company` exposes GET only,
-# measured against the live instance on 2026-09-14, so Home, Setup, Company is a
-# UI step and this script only reminds you of it.
+# measured against the live instance on 2026-09-14. company-setup.sh changes it
+# through the setup page, and this script only prints that command.
 #
 # The script is idempotent. Every record is read first and skipped when it
 # already carries the new value, so a second run is a no-op and a half-finished
@@ -149,5 +149,6 @@ done < <(jq -r '.[] | [.endpoint, .id, .expect, .label, (.town_only // 0)] | @ts
 
 printf '\n%d to change, %d already current.\n' "$CHANGED" "$SKIPPED"
 printf '\nThe organisation record is not part of this. /setup/company is GET only,\n'
-printf 'so set it under Home, Setup, Company/Organization:\n'
-printf '  %s, %s %s\n' "$NEW_ADDRESS" "$NEW_ZIP" "$NEW_TOWN"
+printf 'so set it through the setup page:\n'
+printf '  tools/dolibarr/company-setup.sh --apply MAIN_INFO_SOCIETE_ADDRESS="%s" \\\n' "$NEW_ADDRESS"
+printf '    MAIN_INFO_SOCIETE_ZIP="%s" MAIN_INFO_SOCIETE_TOWN="%s"\n' "$NEW_ZIP" "$NEW_TOWN"

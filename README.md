@@ -163,6 +163,9 @@ tools/dolibarr/module-setup.sh status PmTools
 # Compare or write the Dolibarr cron key against a key file, dev mirror by default (see docs/dolibarr.md#rotating-the-cron-key)
 DOLIBARR_CRON_KEY_FILE=cron-key.new tools/dolibarr/cron-key-setup.sh check
 
+# List or change the organisation record in Dolibarr, dev mirror and dry run by default (see docs/dolibarr.md#changing-the-organisation-record)
+tools/dolibarr/company-setup.sh mail=info@example.org
+
 # Set up the Dolibarr MCP server and its service user, on the dev mirror by default (see docs/dolibarr.md)
 tools/dolibarr/mcp-setup.sh
 

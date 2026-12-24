@@ -158,8 +158,8 @@ DOLIBARR_ADMIN_PASSWORD_FILE=<(bw get password <ERP admin item id>) \
     tools/dolibarr/module-setup.sh enable PmTools
 ```
 
-A reactivation is `disable` followed by `enable`. `mcp-setup.sh` shares the login helpers in
-`tools/dolibarr/lib.sh`.
+A reactivation is `disable` followed by `enable`. `mcp-setup.sh`, `cron-key-setup.sh` and
+`company-setup.sh` share the login helpers in `tools/dolibarr/lib.sh`.
 
 | Module | Repository | Purpose |
 |---|---|---|
@@ -228,15 +228,34 @@ tools/dolibarr/doli.sh get 'thirdparties?limit=5'  # any GET
 belongs in its own idempotent script that a human starts, such as
 [`sync-pm.sh`](#projects-tasks-and-tickets), which is the split the Shopware work uses as well.
 What the core API cannot write gets a route in our own module rather than a workaround over ssh,
-which is why [PmTools](#custom-modules) exists. The organisation address under Home → Setup →
-Company/Organization is still set in the UI.
+which is why [PmTools](#custom-modules) exists. A setting goes through its own setup page, as the
+[organisation record](#changing-the-organisation-record) does.
+
+## Changing the organisation record
+
+`/setup/company` exposes `GET` only, read off the live instance's `explorer/swagger.json` on
+2026-09-14 and off the code of 24.0.2 on 2026-12-24.
+[`tools/dolibarr/company-setup.sh`](../tools/dolibarr/company-setup.sh) therefore drives Home → Setup →
+Company/Organization from a workstation. It targets the dev mirror and is a dry run by default.
+
+```bash
+tools/dolibarr/company-setup.sh                          # the fields and their values
+tools/dolibarr/company-setup.sh mail=info@example.org    # what would change
+DOLIBARR_URL=https://erp.sdwa5.org \
+DOLIBARR_ADMIN_PASSWORD_FILE=<(rbw get <ERP admin item id> | tr -d '\n') \
+    tools/dolibarr/company-setup.sh --apply mail=info@example.org
+```
+
+**The page empties every field a request leaves out**, because it saves its whole form at once. The
+script sends the form back as it stands with only the named fields changed, and a fresh read has to
+match afterwards. Measured on the mirror: one of 492 settings changed. Dolibarr drops double quotes
+from a text field when it saves, and the script reports that as a difference.
 
 ## Changing the postal address
 
 Three person records carry it and all three are writable over the REST API. The organisation's own
-record is **not**: `/setup/company` exposes `GET` only, read off the live instance's
-`explorer/swagger.json` on 2026-09-14, so that one is a UI step under Home, Setup,
-Company/Organization.
+record is **not**, so it goes through [`company-setup.sh`](#changing-the-organisation-record), and
+`set-address.sh` prints that command.
 
 [`tools/dolibarr/set-address.sh`](../tools/dolibarr/set-address.sh) rolls the change through the
 three writable ones. Dry-run by default, `--apply` writes, and a human starts it because a write

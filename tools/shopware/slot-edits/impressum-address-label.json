@@ -10,6 +10,13 @@
       "lang": "en",
       "old": "<strong>Vereinssitz:</strong>",
       "new": "<strong>Zustellanschrift:</strong>"
+    },
+    {
+      "label": "Impressum, line with the Sitz",
+      "slot": "c75f2dbf219844f78ee363fd43d56ef3",
+      "lang": "en",
+      "old": "<p><strong>Zustellanschrift:</strong>",
+      "new": "<p><strong>Sitz:</strong> Ostermiething</p>\n<p><strong>Zustellanschrift:</strong>"
     }
   ]
 }

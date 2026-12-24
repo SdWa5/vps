@@ -31,7 +31,7 @@
        markedly cheaper per piece in bulk, and the association cannot accumulate the capital for a
        bulk order before it has sold anything. A preorder run turns that around, because the
        customers fund the order they are waiting for. That gives the two variants a shared purpose
-       and a clear split. 6.3 only counts interest, which sizes the bulk order but pays for nothing.
+       and a clear split. 5.3 only counts interest, which sizes the bulk order but pays for nothing.
        This item takes the money up front, which is what actually unlocks the bulk price.
        Check first how far core Shopware carries it. The clearance sale flag, the stock and restock
        time fields and the delivery time of a product are the relevant settings, and a plugin is
@@ -43,7 +43,7 @@
         - A minimum quantity below which the run does not happen, and what happens to the money
           then. A refund path has to exist before the first preorder is sold.
         - The legal wording for a binding prepaid sale with a later delivery date, which goes into
-          the same AGB pass as item 12. Taking money for goods not yet ordered is the part a
+          the same AGB pass as item 10. Taking money for goods not yet ordered is the part a
           non-profit should get right on paper.
     5. Print models (`SDWA5-MT-001` SdWa5 Top, `SDWA5-MS-001` SKRAM, `SDWA5-MR-001` rig set, all 1:12) are online.
        The name avoids "Tecnare", which is the maker's trademark. Decided on 2026-10-15:

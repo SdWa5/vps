@@ -1,0 +1,15 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "Impressum, label of the postal address",
+      "slot": "c75f2dbf219844f78ee363fd43d56ef3",
+      "lang": "en",
+      "old": "<strong>Vereinssitz:</strong>",
+      "new": "<strong>Zustellanschrift:</strong>"
+    }
+  ]
+}

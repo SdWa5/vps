@@ -64,6 +64,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.124.1] - 2026-12-24
+
+### Added
+
+- `tools/shopware/slot-edits/impressum-address-label.json`: the Impressum calls the postal address
+  Zustellanschrift
+
+### Changed
+
+- `tools/shopware/set-address.sh` also covers the Widerrufsrecht page.
+
 ## [1.124.0] - 2026-12-24
 
 ### Added

@@ -53,10 +53,10 @@ apt-get install --allow-downgrades -o Dpkg::Options::=--force-confold ./caddy_2.
 | Domain                    | Upstream            | Notes                              |
 |---------------------------|---------------------|------------------------------------|
 | sdwa5.org                 | http://127.0.0.1:8001 | `lb_try_duration 15s` bridges a container switch; de-browser 302→/de (see below) |
-| vault.sdwa5.org           | http://localhost:8000 | sets `X-Real-IP` for Vaultwarden; `/admin` 404, HSTS |
-| erp.sdwa5.org             | http://localhost:8002 | API explorer and cron URL 404, HSTS |
-| paper.sdwa5.org           | http://localhost:8006 | `paperless` snippet: `/admin` 404, basic auth 403, HSTS |
-| paper.ripper.sdwa5.org    | http://localhost:8007 | same snippet as paper.sdwa5.org |
+| vault.sdwa5.org           | http://127.0.0.1:8000 | sets `X-Real-IP` for Vaultwarden; `/admin` 404, HSTS |
+| erp.sdwa5.org             | http://127.0.0.1:8002 | API explorer and cron URL 404, HSTS |
+| paper.sdwa5.org           | http://127.0.0.1:8006 | `paperless` snippet: `/admin` 404, basic auth 403, HSTS |
+| paper.ripper.sdwa5.org    | http://127.0.0.1:8007 | same snippet as paper.sdwa5.org |
 | chimodiazz.sdwa5.org      | https://127.0.0.1:8444 | TLS skip verify, same shape as sdwa5.org |
 | docs.sdwa5.org            | static files          | HSTS, no search engines, see [docs-site.md](docs-site.md) |
 
@@ -70,6 +70,10 @@ caddy validate --adapter caddyfile --config /opt/docker/Caddyfile
 install -m 644 -o root -g root /opt/docker/Caddyfile /etc/caddy/Caddyfile
 systemctl reload caddy
 ```
+
+An upstream is named `127.0.0.1`, the address its container publishes on. Its port also belongs into the
+`SocketBindDeny=` lines of `tools/sandbox/sandbox.sh`, see [sandbox.md](sandbox.md); `tests/caddyfile.bats`
+checks both.
 
 `caddy validate` warns that the input is not formatted. That is the file's space indentation and
 is harmless.

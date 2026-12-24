@@ -132,10 +132,7 @@ every daemon restart stops and restarts every container. Update in a quiet hour:
 ```bash
 apt-get update && apt-get install --no-install-recommends docker-ce docker-ce-cli containerd.io docker-compose-plugin docker-ce-rootless-extras
 docker info --format '{{.ServerVersion}} {{.Driver}}'   # expect overlay2, the store the images live in
-systemctl restart sdwa5-firewall                         # Docker rebuilds its chains on start
-for name in $(getent group sandbox | cut -d: -f4 | tr ',' ' '); do
-    systemctl --user --machine="$name@" restart docker  # each sandbox daemon, see docs/sandbox.md
-done
+systemctl restart sdwa5-firewall   # Docker rebuilds its chains on start; restarts each sandbox too, see docs/sandbox.md
 ```
 
 The switch from docker.io took ca. 2 minutes of downtime on 2026-10-15. Both compose files went down

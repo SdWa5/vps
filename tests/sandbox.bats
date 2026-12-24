@@ -86,6 +86,18 @@ sandbox() {
     [[ "$output" == *"would run: systemctl restart sdwa5-firewall"* ]]
 }
 
+@test "create ties the account's user manager to the firewall and loads the firewall before linger" {
+    local firewall_line linger_line
+    sandbox create chimodiazz --dry-run
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"/etc/systemd/system/user@1001.service.d/50-sandbox.conf"* ]]
+    [[ "$output" == *$'[Unit]\nRequires=sdwa5-firewall.service\nAfter=sdwa5-firewall.service\n'* ]]
+    [[ "$output" == *$'[Service]\nSocketBindDeny=tcp:'* ]]
+    firewall_line="$(grep -n 'would run: systemctl restart sdwa5-firewall' <<<"$output" | cut -d: -f1)"
+    linger_line="$(grep -n 'would run: loginctl enable-linger' <<<"$output" | cut -d: -f1)"
+    [ "$firewall_line" -lt "$linger_line" ]
+}
+
 @test "create refuses an account without a subordinate id range" {
     : > "$SUBGID_FILE"
     sandbox create chimodiazz --dry-run

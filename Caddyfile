@@ -149,7 +149,7 @@ vault.sdwa5.org {
     }
 
     handle {
-        reverse_proxy localhost:8000 {
+        reverse_proxy 127.0.0.1:8000 {
             header_up X-Real-IP {remote_host}
         }
     }
@@ -170,7 +170,7 @@ erp.sdwa5.org {
     }
 
     handle {
-        reverse_proxy localhost:8002
+        reverse_proxy 127.0.0.1:8002
     }
 }
 
@@ -203,12 +203,12 @@ erp.sdwa5.org {
 
 paper.sdwa5.org {
     import access_log paper.sdwa5.org
-    import paperless localhost:8006
+    import paperless 127.0.0.1:8006
 }
 
 paper.ripper.sdwa5.org {
     import access_log paper.ripper.sdwa5.org
-    import paperless localhost:8007
+    import paperless 127.0.0.1:8007
 }
 
 # chimodiazz.sdwa5.org — Shopware as a CMS, same shape as sdwa5.org above.

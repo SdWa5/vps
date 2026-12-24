@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `tests/shopware-edit-slots.bats`: an edit that only removes text
+- `docs/shopware/content-cms.md`: the payment and shipping page, and edits that stay out of this repository
 - `README.md`: how to run the storefront suite over a slow line
 - `docs/shopware/TODO.md`: item 14 gets the load time of the Gallery over a slow line
 - `TODO.md`: item 68 proposes faster tests and a check of relative links
@@ -38,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `docs/shopware/shop-config.md`: the active payment and shipping methods
 - `docs/dns.md`: the DNSSEC entry is at the registry, and how to compare it there
 - `docs/dolibarr.md`, `tools/dolibarr/sync-pm.sh`: an agent may write the text and status of an existing ticket
 - `docs/dns.md`: deSEC's name servers answer for sdwa5.org since 2026-12-23. The finished move steps are gone, the

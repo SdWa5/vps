@@ -39,7 +39,9 @@ Text in a `text` slot is changed with `tools/shopware/edit-slots.sh` and an edit
 hand-written PATCH calls. Each edit names the slot, the language, the exact old text and the new text. The old
 text has to occur exactly once, and every edit is checked before the first write, so a typo leaves the page
 untouched. A slot's config is one JSON column, so the script writes the whole config back with only the content
-string changed. The edits that were run stay in `tools/shopware/slot-edits/` as a record and as examples.
+string changed. The edits that were run stay in `tools/shopware/slot-edits/` as a record and as examples. An edit
+whose old text should not be published runs from a file outside this public repository. An empty `new` removes the
+old text.
 
 ```bash
 tools/shopware/edit-slots.sh tools/shopware/slot-edits/hardware-m2122.json            # what would change
@@ -175,12 +177,17 @@ contactPage. **2026-07-20:** removed SC-scoped `{"_value": uuid}`-corrupted dupl
 (from the 2026-06-29 footer-nav write) that caused `/page/cms/Array` links — storefront now uses the
 correct bare-UUID null-scope defaults. See [cookie-consent.md](cookie-consent.md).
 
-| Page           | URL              | Content                                                       |
-|----------------|------------------|---------------------------------------------------------------|
-| Impressum      | /Impressum/      | §5 ECG — name, address, ZVR, Obmann, Kleinunternehmer         |
-| Datenschutz    | /Datenschutz/    | DSGVO — Art. 6, rights Art. 15–22, DSB contact, BAO retention |
-| AGB            | /AGB/            | Bilingual — German AGB + English T&C, donation model, no VAT  |
-| Widerrufsrecht | /Widerrufsrecht/ | §11 FAGG Widerrufsbelehrung + Muster-Formular                 |
+| Page               | URL              | Content                                                       |
+|--------------------|------------------|---------------------------------------------------------------|
+| Impressum          | /Impressum/      | §5 ECG — name, Sitz, address, ZVR, purpose, Kleinunternehmer  |
+| Datenschutz        | /Datenschutz/    | DSGVO — Art. 6, rights Art. 15–22, DSB contact, BAO retention |
+| AGB                | /AGB/            | Bilingual — German AGB + English T&C, donation model, no VAT  |
+| Widerrufsrecht     | /Widerrufsrecht/ | §11 FAGG Widerrufsbelehrung + Muster-Formular                 |
+| Payment / Shipping | see below        | Voluntary donation, pickup at events                          |
+
+The payment and shipping page has no address of its own and no entry in the navigation. It opens from the link
+"shipping costs" in the footer, as `/page/cms/<id>` with the id in `shippingPaymentInfoPage`. Its text is slot
+`019c36d78f2871c7bae74d2fc42d55f1`, German in the German translation and bilingual in the English one.
 
 ## Footer
 

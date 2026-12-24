@@ -5,7 +5,7 @@
 - Display name: Scheiß die Wand an 5 (SdWa5)
 - Legal name: Musikverein Schmeiß die Wand an 5
 - Address: Egitlweg 6, 5322 Hof bei Salzburg, Österreich (since 2026-09-14)
-- ZVR: 1115343752 · Obmann: Stefan Ripper
+- ZVR: 1115343752
 - The storefront Impressum, Datenschutz, AGB and Widerrufsrecht pages live in the Shopware database, not here.
   The AGB still name Ostermiething as the place of jurisdiction, and that is correct until the
   seat moves: the registered Sitz is still Ostermiething and only the postal address changed.
@@ -84,6 +84,7 @@ Two languages on the Storefront Sales Channel, subpath domain structure (set up 
 ## Tax / Payment / Shipping
 
 - Tax: Kleinunternehmer §6 Abs. 1 Z 27 UStG — no VAT on any product or invoice
-- Payment: Prepayment (bank transfer) only — invoice and COD disabled
-- Shipping zones: Austria, Germany, Self Pickup (free at events)
-- All items distributed as voluntary donations, no commercial sale
+- Payment: `Paid in advance` and `Payment on Pickup` are the only active methods
+- Shipping: `Self Pickup at Event` is the only active method since 2026-10-15
+- All items distributed as voluntary donations, no commercial sale. The [payment and shipping
+  page](content-cms.md#legal-pages) tells visitors the same, so it follows when a method changes

@@ -3,23 +3,23 @@
     "type": "project",
     "require": {
         "composer-runtime-api": "^2.0",
-        "frosh/lazy-sizes": "3.2.0",
-        "frosh/mail-platform-archive": "3.10.0",
-        "frosh/platform-filter-search": "3.1.0",
-        "frosh/platform-thumbnail-processor": "5.4.0",
-        "frosh/shopmon": "0.2.1",
-        "frosh/tools": "3.18.0",
+        "frosh/lazy-sizes": "^3.2",
+        "frosh/mail-platform-archive": "^3.10",
+        "frosh/platform-filter-search": "^3.1",
+        "frosh/platform-thumbnail-processor": "^5.4",
+        "frosh/shopmon": "^0.2.1",
+        "frosh/tools": "^3.18",
         "sdwa5/sdwa5-theme": "1.2.10",
         "shopware/administration": "*",
-        "shopware/core": "v6.7.17.1",
-        "shopware/deployment-helper": "0.1.13",
+        "shopware/core": "~6.7.0",
+        "shopware/deployment-helper": "^0.1.13",
         "shopware/elasticsearch": "*",
         "shopware/storefront": "*",
-        "store.shopware.com/dnestorefrontdarkmode": "4.0.0",
-        "store.shopware.com/swagplatformsecurity": "4.0.21",
-        "store.shopware.com/tcinncopyrightcustom": "1.1.1",
-        "swag/language-pack": "5.84.0",
-        "swag/swag-extension-store": "7.0.2",
+        "store.shopware.com/dnestorefrontdarkmode": "^4.0",
+        "store.shopware.com/swagplatformsecurity": "^4.0.21",
+        "store.shopware.com/tcinncopyrightcustom": "^1.1",
+        "swag/language-pack": "^5.84",
+        "swag/swag-extension-store": "^7.0",
         "symfony/flex": "~2"
     },
     "repositories": [
@@ -86,6 +86,6 @@
         }
     },
     "require-dev": {
-        "shopware/dev-tools": "1.6.0"
+        "shopware/dev-tools": "^1.6"
     }
 }

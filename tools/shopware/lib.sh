@@ -5,7 +5,7 @@
 #   - the admin API helpers of the scripts that write to the live shop. The
 #     sourcing script sets APPLY (0 for a dry run, 1 to write) before calling
 #     sw_report, and calls sw_auth once before the first sw_api;
-#   - the image helpers of image.sh, deploy.sh and dev-instance.sh
+#   - the image helpers of image.sh, deploy.sh, update.sh and dev-instance.sh
 #     (docs/shopware/image.md). Their callers set REPO_ROOT, the directory that
 #     holds docker-compose.yml, before calling them.
 #
@@ -106,6 +106,12 @@ compose_image() {
         $0 == service { found = 1; next }
         found && /^  [a-z_]+:$/ { exit }
         found && /^ +image:/ { print $2; exit }' "$REPO_ROOT/docker-compose.yml"
+}
+
+# Removes every shop image but the two newest: the one in use and the one for a rollback.
+prune_shop_images() {
+    docker image ls --format '{{.Repository}}:{{.Tag}}' localhost/sdwa5-shopware | sort -V | head -n -2 \
+        | xargs -r docker image rm
 }
 
 # deployment_helper PREFIX...: Shopware's deployment helper for a prebuilt image, run

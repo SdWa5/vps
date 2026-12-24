@@ -4,6 +4,7 @@ Since SEC-31 the sdwa5.org shop runs from its own image, `localhost/sdwa5-shopwa
 instead of the dockware development image. [`shopware/Dockerfile`](../../shopware/Dockerfile) builds it on
 Shopware's FrankenPHP `docker-base`, [`tools/shopware/image.sh`](../../tools/shopware/image.sh) builds and ships
 it, and [`tools/shopware/deploy.sh`](../../tools/shopware/deploy.sh) deploys it with Shopware's deployment helper.
+[`tools/shopware/update.sh`](../../tools/shopware/update.sh) runs all of that for an update, see [Updates](#updates).
 The database is `shopware_db` on `mysql:8.4`. Chimo Diazz still runs on dockware, see
 [../chimodiazz.md](../chimodiazz.md).
 
@@ -35,6 +36,9 @@ tools/shopware/image.sh composer ARGS...   # Composer on shopware-html-data/ in 
   and `update`, because the project's scripts need `vendor/` and a database, and Symfony Flex would write recipes.
   Its CLI image is the one of the Dockerfile's build stage.
 - **Ship** loads the image onto the host over ssh, without a registry. The first build takes 1.07 GB unpacked.
+  It compares the layers and labels on both machines, never the image ID. Docker's classic image store, which the
+  host uses, takes the ID from the configuration, and the containerd store, the default of a new installation
+  since Docker 29, takes it from the manifest.
 
 Building on the workstation keeps the store token and the three licensed Store plugins off any registry and puts
 no build load on production. A GitHub Actions build into a private registry is the target together with the push
@@ -50,12 +54,13 @@ for a new base digest.
 
 A shipped tag never changes, because `ship` refuses a tag that the host holds as another image. The previous image
 stays on the host for a rollback, and the prune in [../maintenance.md](../maintenance.md) spares every shop image
-by its label, because no registry could restore it. Older shop images are removed by hand: list them with
-`docker image ls localhost/sdwa5-shopware` and `docker image rm` each tag older than the previous one.
+by its label, because no registry could restore it. `deploy.sh` removes all shop images but the two newest, and
+`update.sh` does the same on the workstation.
 
-Dependabot proposes new digests for the two `FROM` lines of the Dockerfile. Merging such a pull request deploys
-nothing until the image is rebuilt and shipped. The image is only as patched as its last build, so a base digest
-pull request is the signal to rebuild.
+The two `FROM` lines name a moving tag, `latest-php-8.5` and `8.5-frankenphp`, and pin it by digest. `update.sh`
+takes the newest digest. The image is only as patched as its last build, so Dependabot's pull request with a new
+digest is the signal to run it. A new PHP version means another tag, which `update.sh` never takes and Dependabot
+proposes.
 
 ## Runtime
 
@@ -138,6 +143,8 @@ Nothing secret goes into `environment:`, and a compose test checks that.
 
 ## Deploy
 
+`tools/shopware/update.sh live` runs these steps. By hand they are:
+
 ```bash
 # on the workstation
 tools/shopware/image.sh build && tools/shopware/image.sh ship
@@ -163,7 +170,8 @@ git pull --ff-only && tools/shopware/deploy.sh
    only skipped;
 8. switches to the new container with `docker compose up -d --wait`, while Caddy holds requests for up to 15 s
    (`lb_try_duration`). After the maintenance of step 4 it then switches maintenance off in the new container and
-   runs the `system:check` of step 7 there, since it cannot pass under maintenance.
+   runs the `system:check` of step 7 there, since it cannot pass under maintenance;
+9. removes the shop images older than the two newest. A failure there only prints a line.
 
 A failure before step 8 leaves the old container serving and switches maintenance off again. A failure at or after
 the switch leaves maintenance on, see [Rollback](#rollback).
@@ -191,17 +199,38 @@ while each container keeps its own cache.
 
 ## Updates
 
-For a Shopware, plugin or PHP bump, or a merged Dependabot pull request of the `FROM` digests:
+```bash
+tools/shopware/update.sh prepare   # take what is new, build it and rehearse it on the mirror
+tools/shopware/update.sh live      # merge the rehearsed update and deploy it
+```
 
-1. Change the Composer files with `tools/shopware/image.sh composer require|update … --no-install --no-scripts
-   --no-plugins`, or take the digest, and raise the tag in `docker-compose.yml`.
-2. `tools/shopware/image.sh build`, then `tools/shopware/dev-instance.sh restore` as the preview and rehearsal, and
-   `SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh`. The suite includes the `theme-colours`
-   check for new core rules with a brand colour as text colour ([theme.md](theme.md)).
-3. Commit, merge, `tools/shopware/image.sh ship`, then on the host `git pull --ff-only` and
-   `tools/shopware/deploy.sh`.
-4. For a Shopware version change `deploy.sh` switches maintenance on and off itself and runs `system:check` after
-   the switch. A sales channel that is already in maintenance leaves both to the operator.
+`composer.json` names a range for every package and `composer.lock` pins the exact version, so nothing moves until
+`prepare` runs.
+
+- **`prepare`** works in a worktree of its own on the newest `main`, `~/.cache/sdwa5-shopware-update`. It takes the
+  newest digest of both `FROM` lines, runs `composer update` and raises the tag. The repository's checks on the
+  tag, the lock and the plugins follow, then the build. It copies the shop's data into the [mirror](#mirror),
+  replacing one that runs, and tests the image there with the storefront suite and a guest order. It commits
+  nothing. With nothing newer it says so and stops. `--rebuild` goes on in that case, for a merged change of the
+  theme or the configuration.
+- **`live`** raises the package version, writes the changelog and commits. It builds again from the commit and
+  requires the layers of the rehearsed image, so the revision label names a commit on `main` and the shop gets
+  what was tested. Then it merges, pushes, ships, deploys and opens five pages from outside. At the end it removes
+  the worktree, the old images and the mirror with its copy of the customer data. It can be repeated after a
+  failed upload or deploy.
+
+What it leaves to a person:
+
+- **A new major version** of Shopware or a plugin lies outside its range. `prepare` lists it, and it needs a new
+  range in `composer.json` on `main` first. A new PHP version needs other tags in both `FROM` lines.
+- **A storefront that looks different** fails the suite, and `live` refuses. The suite includes the `theme-colours`
+  check for new core rules with a brand colour as text colour ([theme.md](theme.md)). The fix goes to `main`, and
+  `prepare` starts over.
+- **The administration** has no test. The mirror stays up at `http://localhost:8090/admin` until `live`.
+
+Composer's `policy.cooldown`, which holds back packages for some days, stays off. It also holds back the release
+that fixes an advisory while the advisory blocks the older ones, and then the whole update fails. Measured on
+2026-12-24 with three days.
 
 Dependabot alerts are on and the dependency graph lists the Composer packages, but on 2026-11-04 it raised none of
 the 17 advisories that `composer audit` reported, because 16 of them come only from
@@ -261,7 +290,9 @@ The defaults read `/opt/docker/shopware-data` and `shopware_db.tar.gz`, which ex
   pre-deploy archive that `deploy.sh` wrote (`database-backup/shopware_db.tar.gz`, see [../backup.md](../backup.md)).
   When `deploy.sh` died at or after the switch of a core update, maintenance is still on, and
   `docker exec shopware php bin/console sales-channel:maintenance:disable --all` followed by `cache:clear` ends it
-  once the shop serves again.
+  once the shop serves again. Then revert the update's merge on `main` and pull on the host after
+  `git checkout docker-compose.yml`. On the workstation `git worktree remove --force ~/.cache/sdwa5-shopware-update`
+  drops the update, because `prepare` waits for `live` otherwise.
 - **After the shop has opened on the image**, a return to dockware would mean dumping `shopware_db`, importing it
   into dockware's MySQL 8.0 and copying the five data directories back. That path is untested, so a forward fix
   comes first.

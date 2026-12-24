@@ -44,7 +44,8 @@ YAML
     git -C "$SDWA5_REPO_ROOT" -c user.name=t -c user.email=t@t commit -qm init
 }
 
-# LOCAL_ID is the workstation's image ID, REV_LABEL its revision label.
+# LOCAL_CONTENT stands for the layers and labels of the workstation's image, REV_LABEL
+# for its revision label.
 fake_docker() {
     cat > "$BATS_TEST_TMPDIR/bin/docker" <<'STUB'
 #!/bin/bash
@@ -53,10 +54,11 @@ case "$*" in
     'buildx build '*)
         context="${*: -1}"
         find "$context" "$context/../shopware-html-data" -type f | sed "s#^$context/../#EXPORT #;s#^$context/#EXPORT shopware/#" >> "$DOCKER_LOG" ;;
-    *'.Config.Labels'*) printf '%s\n' "${REV_LABEL:-abc123}" ;;
-    'image inspect -f {{.Id}} '*)
-        [[ -n "${LOCAL_ID-sha256:local}" ]] || exit 1
-        printf '%s\n' "${LOCAL_ID-sha256:local}" ;;
+    *'.RootFS.Layers'*'.Config.Labels'*)
+        [[ -n "${LOCAL_CONTENT-layers}" ]] || exit 1
+        printf '%s\n' "${LOCAL_CONTENT-layers}" ;;
+    *'index .Config.Labels'*) printf '%s\n' "${REV_LABEL:-abc123}" ;;
+    'image inspect -f {{.Id}} '*) printf 'sha256:local\n' ;;
     save*) printf 'IMAGE-TAR' ;;
 esac
 exit 0
@@ -64,8 +66,8 @@ STUB
     chmod +x "$BATS_TEST_TMPDIR/bin/docker"
 }
 
-# REMOTE_ID is the host's ID before the load (empty: unknown image), LOADED_ID
-# after it. SSH_DOWN=1 makes ssh fail like an unreachable host.
+# REMOTE_CONTENT is the host's image before the load (empty: unknown image),
+# LOADED_CONTENT after it. SSH_DOWN=1 makes ssh fail like an unreachable host.
 fake_ssh() {
     cat > "$BATS_TEST_TMPDIR/bin/ssh" <<'STUB'
 #!/bin/bash
@@ -76,10 +78,10 @@ case "$*" in
     'gunzip | docker load')
         cat > /dev/null
         touch "$BATS_TEST_TMPDIR/loaded" ;;
-    'docker image inspect'*)
-        if [[ -e "$BATS_TEST_TMPDIR/loaded" ]]; then id="${LOADED_ID:-sha256:local}"; else id="${REMOTE_ID:-}"; fi
-        [[ -n "$id" ]] || exit 1
-        printf '%s\n' "$id" ;;
+    "docker image inspect -f '"*"' 'localhost/sdwa5-shopware:6.7.15.1-3'")
+        if [[ -e "$BATS_TEST_TMPDIR/loaded" ]]; then content="${LOADED_CONTENT:-layers}"; else content="${REMOTE_CONTENT:-}"; fi
+        [[ -n "$content" ]] || exit 1
+        printf '%s\n' "$content" ;;
 esac
 exit 0
 STUB
@@ -155,10 +157,11 @@ final_stage() { awk 'toupper($1) == "FROM" { stage = "" } { stage = stage $0 "\n
     [ ! -e "$SSH_LOG" ]
 }
 
-@test "ship loads the image and compares the IDs" {
+@test "ship loads the image and compares layers and labels, never the ID" {
     run bash "$IMAGE_SCRIPT" ship
     [ "$status" -eq 0 ]
-    [[ "$output" == *'Shipped localhost/sdwa5-shopware:6.7.15.1-3'* ]]
+    [[ "$output" == *'Shipped localhost/sdwa5-shopware:6.7.15.1-3 (abc123)'* ]]
+    run ! grep -q '{{.Id}}' "$DOCKER_LOG" "$SSH_LOG"
     grep -qx 'CALL save localhost/sdwa5-shopware:6.7.15.1-3' "$DOCKER_LOG"
     grep -qx 'SSH gunzip | docker load' "$SSH_LOG"
 }
@@ -171,23 +174,23 @@ final_stage() { awk 'toupper($1) == "FROM" { stage = "" } { stage = stage $0 "\n
 }
 
 @test "ship skips an image the host already holds" {
-    run env REMOTE_ID=sha256:local bash "$IMAGE_SCRIPT" ship
+    run env REMOTE_CONTENT=layers bash "$IMAGE_SCRIPT" ship
     [ "$status" -eq 0 ]
     [[ "$output" == *'already on the host'* ]]
     run ! grep -q '^CALL save' "$DOCKER_LOG"
 }
 
 @test "ship refuses a tag the host holds as another image" {
-    run env REMOTE_ID=sha256:other bash "$IMAGE_SCRIPT" ship
+    run env REMOTE_CONTENT=other bash "$IMAGE_SCRIPT" ship
     [ "$status" -eq 1 ]
     [[ "$output" == *'raise the build number'* ]]
     run ! grep -q '^CALL save' "$DOCKER_LOG"
 }
 
-@test "ship fails when the IDs differ after the load" {
-    run env LOADED_ID=sha256:broken bash "$IMAGE_SCRIPT" ship
+@test "ship fails when the host holds something else after the load" {
+    run env LOADED_CONTENT=broken bash "$IMAGE_SCRIPT" ship
     [ "$status" -eq 1 ]
-    [[ "$output" == *'loaded localhost/sdwa5-shopware:6.7.15.1-3 as sha256:broken'* ]]
+    [[ "$output" == *'localhost/sdwa5-shopware:6.7.15.1-3 on the host differ from the image here'* ]]
 }
 
 @test "ship fails when the host is out of reach" {
@@ -198,7 +201,7 @@ final_stage() { awk 'toupper($1) == "FROM" { stage = "" } { stage = stage $0 "\n
 }
 
 @test "ship fails for an image that is not built" {
-    run env LOCAL_ID= bash "$IMAGE_SCRIPT" ship
+    run env LOCAL_CONTENT= bash "$IMAGE_SCRIPT" ship
     [ "$status" -eq 1 ]
     [[ "$output" == *'is not built here'* ]]
 }

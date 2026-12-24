@@ -60,6 +60,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.119.0] - 2026-12-24
+
+### Added
+
+- `tools/shopware/update.sh`: `prepare` takes the newest Shopware, plugins and base images and rehearses them on the
+  mirror, `live` merges and deploys what was rehearsed
+- `tests/storefront/checkout.spec.ts`: a guest order on the mirror
+- `docs/shopware/TODO.md`: item 14 proposes small versions of the large pictures
+
+### Changed
+
+- `shopware-html-data/composer.json` names version ranges, `composer.lock` pins the exact versions
+- `shopware/Dockerfile`: moving tags of the base images, pinned by digest
+- `tools/shopware/deploy.sh` removes all shop images but the two newest
+
+### Fixed
+
+- `tools/shopware/image.sh ship` compares layers and labels, since the image ID differs between two Docker image stores
+- `tools/shopware/deploy.sh`: no "Access denied" line from the database's readiness ping
+- `README.md`: Composer runs through `image.sh`, no longer through `dev-instance.sh`
+
+### Removed
+
+- `TODO.md`: item 45, done
+
 ## [1.118.0] - 2026-12-24
 
 ### Added

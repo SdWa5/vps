@@ -1,7 +1,9 @@
 # The sdwa5.org shop (docs/shopware/image.md). tools/shopware/image.sh builds it
 # from a git export: this directory is the main context, and the named context
 # `project` is shopware-html-data/ with the composer files, config and theme.
-FROM ghcr.io/shopware/shopware-cli:0.23.0-php-8.5@sha256:e178e8cd7d00c976ae4036d7685d8d90191bb7f4894fd462837151fde273a2bb AS build
+# Both tags name a PHP minor version, and the digest fixes the image. The next
+# digest comes from tools/shopware/update.sh.
+FROM ghcr.io/shopware/shopware-cli:latest-php-8.5@sha256:e178e8cd7d00c976ae4036d7685d8d90191bb7f4894fd462837151fde273a2bb AS build
 WORKDIR /src
 COPY --from=project composer.json composer.lock symfony.lock .shopware-project.yml ./
 COPY --from=project config ./config
@@ -15,7 +17,7 @@ RUN --mount=type=secret,id=composer_auth,dst=/src/auth.json \
 # Shopware's own guard against its web installer, besides SHOPWARE_SKIP_WEBINSTALLER.
 RUN touch install.lock
 
-FROM ghcr.io/shopware/docker-base:8.5.14-frankenphp@sha256:3ed323a3457ae122c6db64c2b82b09cb13706fddf96987d74703bc9052d7089e
+FROM ghcr.io/shopware/docker-base:8.5-frankenphp@sha256:3ed323a3457ae122c6db64c2b82b09cb13706fddf96987d74703bc9052d7089e
 USER root
 # The shop listens on 8000, so frankenphp needs no file capability, and with one it
 # cannot start under cap_drop: [ALL]. Caddy on the host writes the access log with

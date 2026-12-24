@@ -31,7 +31,8 @@ Items marked `(internal)` are tracked outside this repository.
     6. the deploy step ships the shop image with `tools/shopware/image.sh ship` (or a registry pull) and runs
        `tools/shopware/deploy.sh` before any unscoped `docker compose up -d`, because only `deploy.sh` runs
        the migrations before the container switch and switches maintenance itself for a new core version,
-       see [docs/shopware/image.md](docs/shopware/image.md#deploy)
+       see [docs/shopware/image.md](docs/shopware/image.md#deploy). `tools/shopware/update.sh live` already
+       does both from the workstation
 2. connect google drive <-> [docs/dolibarr.md](docs/dolibarr.md) <-> shopware if possible
     1. **the dolibarr half now has a read path.** [tools/dolibarr/doli.sh](tools/dolibarr/doli.sh)
        reads the rest api with a dedicated api user, see
@@ -485,12 +486,6 @@ Items marked `(internal)` are tracked outside this repository.
     `dev-instance.sh` assertion, and rehearse it on the mirror. A separate release keeps the rollback simple
 44. (proposal) **Paperless-ngx 3.3.2 to 3.4.1** ([docs/paperless.md](docs/paperless.md)), Dependabot PR #5.
     Read the release notes, merge, deploy and run the restore drill's checks
-45. (proposal) **two error lines in the deploy log of 2026-11-04** ([tools/shopware/deploy.sh](tools/shopware/deploy.sh)).
-    FroshTools logged "Could not persist FroshTools security activity" with
-    `TableNotFoundException` five times while the helper updated it, and a line "Access denied for user
-    'root'@'127.0.0.1' (using password: NO)" appeared, presumably from the `mysqladmin ping`. Neither failed the
-    deploy and neither cause is measured. Reproduce both on the mirror with a restore of the 6.7.15.1 image followed
-    by the 6.7.16.0 helper, then silence the ping or report the FroshTools order upstream
 46. (proposal) **close the Dolibarr tasks that tickets replaced on 2026-10-15**
     ([docs/dolibarr.md](docs/dolibarr.md#projects-tasks-and-tickets)). On 2026-12-23, 11 of the 15 open tasks
     from 2026-09 stand next to an open ticket for the same work, such as TK2609-0009 next to TS2610-0042, so

@@ -72,8 +72,8 @@
    been submitted to Google Search Console**, which needs the account and cannot be answered from the host, plus the
    meta titles and descriptions, which were never measured
 8. frosh tools system-status
-    1. System Health. After the 6.7.16.0 update the mirror run of 2026-11-04 left one warning that production
-       also shows, `composer-conflicts-repository` with "not configured"
+    1. System Health. After the 6.7.17.1 update of 2026-12-24 production shows one warning, as it did after 6.7.16.0,
+       `composer-conflicts-repository` with "not configured"
     2. Performance recommendations
 9. Content
     1. add images
@@ -119,3 +119,7 @@
     Shopware 6.8 removes and that `theme:refresh` warns about at every deploy.
     `bin/console theme:migrate-translations SdWa5Theme --strip` on the mirror writes them into snippet files, which go
     into the theme with a version bump
+14. (proposal) **Small versions of the large pictures**. `/Gallery/` transfers 11.0 MB, 10.7 MB of it in 13 pictures of up
+    to 2.9 MB, at 1280 px as well as at 390 px width, measured on the mirror on 2026-12-24. All nine media files over
+    1 MB have no thumbnail at all, so a phone loads the original. Find out why, presumably a media folder without
+    thumbnail sizes, then run `media:generate-thumbnails` on the mirror and measure again

@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`: item 60 proposes the ticket statuses assigned and waiting in `sync-pm.sh` and the MCP tools
 - `TODO.md`: item 59 proposes a Tor relay, onion services and other community-run FOSS services on the host
 - `TODO.md`: item 51 (52 before 1.109.0) added
+- `docs/shopware/TODO.md`: item 5.5 proposes printing the 1:12 tops from our self-built top's model
 - `docs/shopware/TODO.md`: item 9.4 proposes linking the public git projects and Jami on sdwa5.org
 - `TODO.md`: item 12 gets the measured sandbox memory as GitLab's sizing basis
 - `TODO.md`: item 12 gets the host's RAM and disk headroom and the Contabo upgrade options

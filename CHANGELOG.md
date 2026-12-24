@@ -8,10 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `tools/shopware/slot-edits/hardware-self-built.json`: the Hardware page marks every self-built enclosure and shows
-  the current counts and drivers
-- `tools/shopware/slot-edits/contact-address.json`: info@sdwa5.org is the main contact on the contact, About,
-  Impressum and Datenschutz pages
 - `tests/shopware-edit-slots.bats`: an edit that only removes text
 - `docs/shopware/content-cms.md`: the payment and shipping page, and edits that stay out of this repository
 - `README.md`: how to run the storefront suite over a slow line
@@ -42,6 +38,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `docs/infrastructure.md`: where server secrets may live
 - `TODO.md`: item 58 proposes a restic follow-up
 - `composer.json`: licence field
+- `tools/shopware/slot-edits/hardware-self-built.json`: the Hardware page marks every self-built enclosure and shows
+  the current counts and drivers
+- `tools/shopware/slot-edits/contact-address.json`: info@sdwa5.org is the main contact on the contact, About,
+  Impressum and Datenschutz pages
 
 ### Changed
 

@@ -158,7 +158,9 @@ git pull --ff-only && tools/shopware/deploy.sh
    newer than the run's start;
 6. runs the helper in a one-off container of the new image while the old container keeps serving;
 7. runs `system:check --context=pre_rollout`, which renders the storefront in-process, because the health route
-   that `up --wait` waits for renders no storefront page;
+   that `up --wait` waits for renders no storefront page. Every check that ran has to be healthy. `system_check` in
+   [`lib.sh`](../../tools/shopware/lib.sh) reads that from the result, because 6.7.17.1 also exits 1 for a check it
+   only skipped;
 8. switches to the new container with `docker compose up -d --wait`, while Caddy holds requests for up to 15 s
    (`lb_try_duration`). After the maintenance of step 4 it then switches maintenance off in the new container and
    runs the `system:check` of step 7 there, since it cannot pass under maintenance.

@@ -94,8 +94,8 @@ text would be back at 1.5:1 on the light background. It reads the compiled CSS a
 selectors, when a rule outside `data-theme` sets the literal green or red as text colour and no later rule
 gives the same selector another colour. Its `COVERED_ELSEWHERE` list holds the four exceptions:
 `.header-cart-total`, which `_header.scss` hides, and three secondary icons, for which WCAG 1.4.11 asks 3:1
-and the red reaches 4.20:1. The 6.7.16.0 core added no such rule. After a Shopware update it runs with the
-suite against the mirror, or alone:
+and the red reaches 4.20:1. The cores 6.7.16.0 and 6.7.17.1 added no such rule. After a Shopware update it
+runs with the suite against the mirror, or alone:
 
 ```bash
 SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh --project theme-colours

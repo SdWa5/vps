@@ -38,7 +38,12 @@ case "$*" in
     *"url LIKE 'http://localhost:8090%'"*) printf '%s\n' "${LOCAL_DOMAINS:-2}" ;;
     *"name = 'FroshShopmon'"*) printf '%s\n' "${SHOPMON:-0}" ;;
     *'FROM app'*) printf '%s\n' "${APPS:-0}" ;;
-    *'system:check'*) exit "${CHECK_FAIL:-0}" ;;
+    *'system:check'*)
+        printf '            "name": "%s",\n            "healthy": %s,\n            "status": "%s",\n            "message": "text",\n' \
+            ProductDetailReadiness "${CHECK_HEALTHY:-true}" "${CHECK_STATUS:-OK}" \
+            AppUrlVerification null SKIPPED
+        exit 1
+        ;;
     *'shopware-deployment-helper run'*) exit "${HELPER_FAIL:-0}" ;;
     'inspect --format {{.State.Running}}'*) printf 'true\n' ;;
     'inspect --format {{.State.Status}}'*) printf 'running\n' ;;
@@ -316,7 +321,7 @@ compose_service_image() {
     fake_docker
     stub curl "printf 200"
     run bash "$DEV_SCRIPT" restore
-    check="$(line_of 'exec sdwa5-shopware-dev php bin/console --no-interaction system:check --context=pre_rollout')"
+    check="$(line_of 'exec sdwa5-shopware-dev php bin/console system:check --context=pre_rollout --format=json --no-interaction')"
     proxy="$(line_of 'run --detach --name sdwa5-shopware-dev-proxy')"
     [ -n "$check" ] && [ "$check" -lt "$proxy" ]
 }
@@ -324,7 +329,7 @@ compose_service_image() {
 @test "a failing system:check stops before the proxy" {
     fetched_copy
     fake_docker
-    run env CHECK_FAIL=1 bash "$DEV_SCRIPT" restore
+    run env CHECK_HEALTHY=false CHECK_STATUS=ERROR bash "$DEV_SCRIPT" restore
     [ "$status" -ne 0 ]
     [[ "$output" == *'system:check failed'* ]]
     run ! grep -q 'sdwa5-shopware-dev-proxy alpine' "$DOCKER_LOG"

@@ -116,3 +116,24 @@ compose_image() {
 deployment_helper() {
     "$@" vendor/bin/shopware-deployment-helper run --skip-assets-install
 }
+
+# system_check PREFIX...: Shopware's readiness check, run through PREFIX like
+# deployment_helper. It fails unless every check that ran is healthy. The command's exit
+# code cannot be used for that: 6.7.17 also exits 1 for a check it only skipped, and the
+# correction planned for 6.7.18.0 exits 0 when a check crashed
+# (https://github.com/shopware/shopware/pull/24127).
+system_check() {
+    { "$@" php bin/console system:check --context=pre_rollout --format=json --no-interaction || true; } | awk '
+        /^ +"name": /    { name = $2; gsub(/[",]/, "", name) }
+        /^ +"healthy": / { healthy = ($2 == "true,") }
+        /^ +"status": /  { status = $2; gsub(/[",]/, "", status) }
+        /^ +"message": / {
+            sub(/^ +"message": "/, "")
+            sub(/",$/, "")
+            printf "  %-8s %s: %s\n", status, name, $0
+            if (status == "SKIPPED") next
+            ran++
+            if (!healthy) unhealthy++
+        }
+        END { exit !(ran && !unhealthy) }'
+}

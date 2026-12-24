@@ -97,6 +97,10 @@
         3. (proposal) Jami: what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
            always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
            Jami ID or username goes on the page, decided by the owner on 2026-11-17
+    5. (proposal) the checkout header shows Shopware's placeholder "Questions regarding your order? 12345-123456789
+       Daily from 7:30 am to 10:00 pm", in both languages. Seen on the mirror on 2026-12-24, where the template is the
+       same as in 6.7.16.0. The text is the core snippet `header.supportInfo`, so an own snippet with the shop's mail
+       address from the footer replaces it, like `footer.serviceHotline`
 10. Apply the legal-page wording fixes from the 2026-07-22 review before editing the live
     Datenschutz, AGB, Impressum and Widerrufsrecht CMS pages. **The review itself lives in Google
     Drive and deliberately not here**, decided 2026-09-13: it is a dated, itemised list of gaps on a
@@ -111,3 +115,7 @@
 12. **Text wordmark as the header logo**, if the small graffiti logo of the SdWa5Theme does not
     convince. Decided 2026-10-06 to try the graffiti logo first. The wordmark would be "SdWa5" in Space Grotesk in
     `layout_header_logo_image`, which needs no image and stays sharp at every size
+13. (proposal) **Labels of the theme settings as snippets**. `theme.json` of SdWa5Theme holds 14 labels, a form that
+    Shopware 6.8 removes and that `theme:refresh` warns about at every deploy.
+    `bin/console theme:migrate-translations SdWa5Theme --strip` on the mirror writes them into snippet files, which go
+    into the theme with a version bump

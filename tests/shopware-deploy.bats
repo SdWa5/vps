@@ -37,10 +37,12 @@ STUB
     fake_docker
 }
 
-# IMAGE_MISSING, NOT_INSTALLED, HELPER_FAIL and CHECK_FAIL fail their call,
-# MAINTENANCE sets the count of sales channels in maintenance. RUNNING_IMAGE is
-# the serving container's image, by default the fixture's core version, and
-# RUNNING_MISSING=1 fails the inspect as if no container existed.
+# IMAGE_MISSING, NOT_INSTALLED and HELPER_FAIL fail their call, MAINTENANCE sets
+# the count of sales channels in maintenance. RUNNING_IMAGE is the serving
+# container's image, by default the fixture's core version, and RUNNING_MISSING=1
+# fails the inspect as if no container existed. system:check answers like 6.7.17,
+# which exits 1 for the check it skips. CHECK_HEALTHY and CHECK_STATUS set the
+# result of the other one, and CHECK_SILENT=1 prints nothing.
 fake_docker() {
     cat > "$BATS_TEST_TMPDIR/bin/docker" <<'STUB'
 #!/bin/bash
@@ -50,7 +52,13 @@ case "$*" in
     'inspect -f '*) printf '%s\n' "${RUNNING_IMAGE-localhost/sdwa5-shopware:6.7.15.1-1}"; exit "${RUNNING_MISSING:-0}" ;;
     *'shopware-deployment-helper is-installed') exit "${NOT_INSTALLED:-0}" ;;
     *'shopware-deployment-helper run '*) exit "${HELPER_FAIL:-0}" ;;
-    *'system:check'*) exit "${CHECK_FAIL:-0}" ;;
+    *'system:check'*)
+        [[ "${CHECK_SILENT:-0}" == 1 ]] && exit 0
+        printf '            "name": "%s",\n            "healthy": %s,\n            "status": "%s",\n            "message": "text",\n' \
+            ProductDetailReadiness "${CHECK_HEALTHY:-true}" "${CHECK_STATUS:-OK}" \
+            AppUrlVerification null SKIPPED
+        exit 1
+        ;;
     'exec shopware_db sh -c '*) printf '%s\n' "${MAINTENANCE:-0}" ;;
 esac
 exit 0
@@ -118,7 +126,7 @@ ONE_OFF='compose run --rm --no-deps -T --name shopware-deploy shopware'
     installed="$(line_of "$ONE_OFF vendor/bin/shopware-deployment-helper is-installed")"
     backup="$(line_of 'CALL backup')"
     helper="$(line_of "$ONE_OFF vendor/bin/shopware-deployment-helper run --skip-assets-install")"
-    check="$(line_of "$ONE_OFF php bin/console system:check --context=pre_rollout --no-interaction")"
+    check="$(line_of "$ONE_OFF php bin/console system:check --context=pre_rollout --format=json --no-interaction")"
     up="$(line_of 'compose up -d --no-deps --wait --wait-timeout 360 shopware')"
     [ -n "$db" ] && [ -n "$up" ]
     [ "$db" -lt "$ping" ] && [ "$ping" -lt "$installed" ] && [ "$installed" -lt "$backup" ]
@@ -133,11 +141,22 @@ ONE_OFF='compose run --rm --no-deps -T --name shopware-deploy shopware'
     run ! grep -q 'compose up -d --no-deps --wait' "$DOCKER_LOG"
 }
 
-@test "a failing system:check stops before the switch" {
-    run env CHECK_FAIL=1 bash "$DEPLOY_SCRIPT"
-    [ "$status" -eq 1 ]
-    [[ "$output" == *'system:check failed'* ]]
-    run ! grep -q 'compose up -d --no-deps --wait' "$DOCKER_LOG"
+@test "an unhealthy, a crashed and a silent system:check stop before the switch" {
+    for case in 'CHECK_HEALTHY=false CHECK_STATUS=ERROR' 'CHECK_HEALTHY=null CHECK_STATUS=FAILURE' 'CHECK_SILENT=1'; do
+        rm -f "$DOCKER_LOG"
+        # shellcheck disable=SC2086 # one assignment per word
+        run env $case bash "$DEPLOY_SCRIPT"
+        [ "$status" -eq 1 ]
+        [[ "$output" == *'system:check failed'* ]]
+        run ! grep -q 'compose up -d --no-deps --wait' "$DOCKER_LOG"
+    done
+}
+
+@test "system:check lists what it checked and what it skipped" {
+    run bash "$DEPLOY_SCRIPT"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *'OK       ProductDetailReadiness: text'* ]]
+    [[ "$output" == *'SKIPPED  AppUrlVerification: text'* ]]
 }
 
 @test "maintenance mode skips system:check and still switches" {
@@ -157,10 +176,16 @@ ONE_OFF='compose run --rm --no-deps -T --name shopware-deploy shopware'
     backup="$(line_of 'CALL backup')"
     up="$(line_of 'compose up -d --no-deps --wait --wait-timeout 360 shopware')"
     disable="$(line_of 'exec shopware php bin/console sales-channel:maintenance:disable --all --no-interaction')"
-    check="$(line_of 'exec shopware php bin/console system:check --context=pre_rollout --no-interaction')"
+    check="$(line_of 'exec shopware php bin/console system:check --context=pre_rollout --format=json --no-interaction')"
     [ -n "$enable" ] && [ -n "$check" ]
     [ "$enable" -lt "$backup" ] && [ "$backup" -lt "$up" ] && [ "$up" -lt "$disable" ] && [ "$disable" -lt "$check" ]
     run ! grep -q "$ONE_OFF php bin/console system:check" "$DOCKER_LOG"
+}
+
+@test "a new core version that fails system:check after the switch is reported" {
+    run env RUNNING_IMAGE=localhost/sdwa5-shopware:6.7.14.0-3 CHECK_HEALTHY=false CHECK_STATUS=ERROR bash "$DEPLOY_SCRIPT"
+    [ "$status" -eq 1 ]
+    [[ "$output" == *'system:check failed on the new container.'* ]]
 }
 
 @test "a new build of the same core version deploys without maintenance" {

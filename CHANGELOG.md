@@ -60,6 +60,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.118.0] - 2026-12-24
+
+### Added
+
+- `tools/shopware/lib.sh`: `system_check` judges Shopware's readiness check by its result
+- `docs/shopware/infrastructure.md`: the update to 6.7.17.1
+- `docs/shopware/TODO.md`: item 9.5 (placeholder hotline in the checkout header) and 13 (labels of the theme settings)
+
+### Changed
+
+- Shopware 6.7.17.1, FroshTools 3.18.0, FroshPlatformMailArchive 3.10.0, SwagLanguagePack 5.84.0,
+  SwagExtensionStore 7.0.2 and SwagPlatformSecurity 4.0.21
+- shopware-cli 0.23.0, deployment-helper 0.1.13, the docker-base digest with PHP 8.5.14 and the image tag 6.7.17.1-1
+
+### Fixed
+
+- `tools/shopware/deploy.sh`, `tools/shopware/dev-instance.sh`: a check that Shopware skips no longer counts as failed,
+  as the exit code of 6.7.17.1 has it
+
 ## [1.117.1] - 2026-12-24
 
 ### Changed

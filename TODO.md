@@ -639,3 +639,8 @@ Items marked `(internal)` are tracked outside this repository.
     with the test stubs: three hourly runs with an old Vaultwarden sent three mails
     1. hash the message without its ages, such as `30h`
     2. a test with two hourly runs of a stale backup
+68. (proposal) **`tests/run.sh` runs its parts side by side and checks relative links**. It runs all test files one after
+    another, and GitHub's `Tests` job needed 264 to 359 s on 2026-12-24. Split into groups that run at the same time,
+    with the two slowest files cut into three and four groups, the whole suite took ca. 2 minutes on a workstation
+    1. `bats --jobs`, which needs GNU `parallel` in the image
+    2. a check that every relative link in a tracked Markdown file has a target, as `docs.yml` of `SdWa5/docs` has one

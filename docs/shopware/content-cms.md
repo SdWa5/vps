@@ -159,6 +159,8 @@ pinned in `tools/shopware/set-homepage-sections.sh`. See [theme.md](theme.md#hom
 Each page = compact text block (form-critical info only) + Shopware native `form` block (`type: contact`, posts to
 `/form/contact`). Crosslinked from Events, About SdWa5, and Requests & Contact slots (EN+DE).
 
+- Both forms send to info@sdwa5.org, set with [`form-receivers.json`](../../tools/shopware/sync/form-receivers.json).
+  A form without a receiver sends to `core.basicInformation.email`, which is shop@sdwa5.org.
 - Form slot config must carry full `{type, mailReceiver, confirmationText}` — if you pass partial `config` via
   `translations`, it **overwrites** the base config and drops `type: contact`, leaving an empty/broken form. Set the
   full config in both the base `config` and each language translation.

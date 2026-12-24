@@ -43,6 +43,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the current counts and drivers
 - `tools/shopware/slot-edits/contact-address.json`: info@sdwa5.org is the main contact on the contact, About,
   Impressum and Datenschutz pages
+- `tools/shopware/sync/form-receivers.json`: the event and the membership form send to info@sdwa5.org
 
 ### Changed
 

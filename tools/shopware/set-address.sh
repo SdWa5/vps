@@ -2,8 +2,8 @@
 #
 # Roll the organisation's postal address through the live Shopware shop.
 #
-# Four places hold it and none of them is in this repository: the Impressum and
-# Datenschutz CMS pages, the AGB page, and `core.basicInformation.address`.
+# Five places hold it and none of them is in this repository: the Impressum,
+# Datenschutz, AGB and Widerrufsrecht CMS pages, and `core.basicInformation.address`.
 # The document templates hold the sender block that invoices carry.
 #
 # The script is idempotent. Every target is read first and skipped when it
@@ -164,7 +164,8 @@ update_documents() {
 #
 # Slot and language ids are pinned rather than searched, because a substring
 # sweep over every CMS slot in the shop is not something to point at production.
-# Read on 2026-09-14; if a page is rebuilt these have to be re-read.
+# Read on 2026-09-14, the Widerrufsrecht slot on 2026-12-24; if a page is rebuilt
+# these have to be re-read.
 
 EN_LANG="2fbb5fe2e29a4d70aa5854ce7ce3e20b"
 DE_LANG="019c36d736207216a1f1d943de40f765"
@@ -176,6 +177,7 @@ printf '\n'
 update_slot "c75f2dbf219844f78ee363fd43d56ef3" "$EN_LANG" "Impressum page"
 update_slot "02bbb49aaa0145e8b1276b2c90404d30" "$EN_LANG" "Datenschutz page"
 update_slot "9115152f846b4593a95b8fb6da7c2003" "$DE_LANG" "AGB page, German"
+update_slot "9b8e85d8489f4fba9f42fc83231b65b3" "$EN_LANG" "Widerrufsrecht page"
 update_basic_address
 update_documents
 

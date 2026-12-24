@@ -44,16 +44,18 @@ setup() {
     [[ "$output" == *"Impressum page"* ]]
     [[ "$output" == *"Datenschutz page"* ]]
     [[ "$output" == *"AGB page, German"* ]]
+    [[ "$output" == *"Widerrufsrecht page"* ]]
     [[ "$output" == *"core.basicInformation.address"* ]]
     [[ "$output" == *"document invoice"* ]]
-    [[ "$output" == *"5 to change, 0 already current"* ]]
+    [[ "$output" == *"6 to change, 0 already current"* ]]
 }
 
 @test "apply patches every target" {
     set_address --apply
     [ "$status" -eq 0 ]
-    [ "$(sw_patch_count)" -eq 5 ]
+    [ "$(sw_patch_count)" -eq 6 ]
     run sw_requests
+    [[ "$output" == *"PATCH /api/cms-slot/9b8e85d8489f4fba9f42fc83231b65b3"* ]]
     [[ "$output" == *"PATCH /api/system-config/cfg1"* ]]
     [[ "$output" == *"PATCH /api/document-base-config/doc1"* ]]
 }
@@ -65,6 +67,14 @@ setup() {
     [[ "$output" == *"5322 Hof bei Salzburg"* ]]
     [[ "$output" != *"Mühlenstraße 24"* ]]
     [[ "$output" != *"5121 Ostermiething"* ]]
+}
+
+# The Widerrufsrecht page names the address in the instruction and in the form.
+@test "a page that names the address twice gets both replaced" {
+    sw_fixture_slot "Mühlenstraße 24, 5121 Ostermiething. An: Mühlenstraße 24, 5121 Ostermiething"
+    set_address --apply
+    run sw_requests
+    [[ "$output" == *"Egitlweg 6, 5322 Hof bei Salzburg. An: Egitlweg 6, 5322 Hof bei Salzburg"* ]]
 }
 
 # A slot's config is one JSON column, so a partial write would drop the rest of
@@ -96,7 +106,7 @@ setup() {
     sw_fixture_documents "Musikverein Schmeiß die Wand an 5" "Egitlweg 6, 5322 Hof bei Salzburg, Österreich"
     set_address
     [ "$status" -eq 0 ]
-    [[ "$output" == *"0 to change, 5 already current"* ]]
+    [[ "$output" == *"0 to change, 6 already current"* ]]
 }
 
 @test "an already current shop needs no write at all" {

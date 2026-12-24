@@ -6,7 +6,7 @@
 - Legal name: Musikverein Schmeiß die Wand an 5
 - Address: Egitlweg 6, 5322 Hof bei Salzburg, Österreich (since 2026-09-14)
 - ZVR: 1115343752 · Obmann: Stefan Ripper
-- The storefront Impressum, Datenschutz and AGB pages live in the Shopware database, not here.
+- The storefront Impressum, Datenschutz, AGB and Widerrufsrecht pages live in the Shopware database, not here.
   The AGB still name Ostermiething as the place of jurisdiction, and that is correct until the
   seat moves: the registered Sitz is still Ostermiething and only the postal address changed.
   See the parent repo's
@@ -17,8 +17,8 @@
 
 ## Changing the postal address
 
-Four places in the live shop hold it and none of them is in this repository:
-the Impressum, Datenschutz and AGB CMS pages, and `core.basicInformation.address`.
+Five places in the live shop hold it and none of them is in this repository: the Impressum,
+Datenschutz, AGB and Widerrufsrecht CMS pages, and `core.basicInformation.address`.
 The four document templates hold the sender block invoices carry.
 
 [`tools/shopware/set-address.sh`](../../tools/shopware/set-address.sh) rolls a change
@@ -33,10 +33,13 @@ docker exec shopware bin/console cache:pool:clear cache.http   # on the VPS, aft
 
 Every target is read first and skipped when it already carries the new value, so a second run is a
 no-op and a half-finished run can simply be repeated. Slot and language ids are pinned in the script
-and were read on 2026-09-14; rebuilding a page means re-reading them.
+and were read on 2026-09-14, the Widerrufsrecht slot on 2026-12-24; rebuilding a page means
+re-reading them.
 
 The **place of jurisdiction** is deliberately untouched. It follows the Sitz, not the postal
-address, and the registered Sitz is still Ostermiething.
+address, and the registered Sitz is still Ostermiething. For the same reason the Impressum labels
+the address Zustellanschrift, not Vereinssitz
+([`impressum-address-label.json`](../../tools/shopware/slot-edits/impressum-address-label.json)).
 
 Measured on 2026-09-14, before the first run: all four document templates still carried Shopware's
 stock `companyName: "Example Company"` with an empty `companyAddress`. The shop has **zero orders and

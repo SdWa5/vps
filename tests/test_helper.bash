@@ -449,7 +449,7 @@ sw_setup() {
     sw_fixture_documents "Example Company" ""
 }
 
-# Every slot lookup hits the same path, so one fixture answers all three.
+# Every slot lookup hits the same path, so one fixture answers all four.
 sw_fixture_slot() {
     printf '{"data":[{"config":{"content":{"value":%s,"source":"static"},"verticalAlign":{"value":null}}}],"total":1}' \
         "$(printf '%s' "$1" | jq -Rs .)" > "$STUB_SW_DIR/_api_search_cms-slot-translation"

@@ -88,6 +88,37 @@ template ids come from one on `mail-template-translation`.
 `set-address.sh` predates the tool and keeps its own slot logic, because it also writes the system config and
 the document templates.
 
+### Links in the texts
+
+A link to a page of the shop is written as `124c71d524604ccbad6042edce3ac799/navigation/<category id>#`. Shopware
+turns it into the address in the visitor's language, in CMS texts and in snippets. A plain path such as `/Events/`
+always leads to the English page, so the German texts carry none.
+
+## Records and fields
+
+Everything that is no text in a slot, such as a menu entry, a tile, a snippet or the title of a page for search
+engines, is written with `tools/shopware/sync.sh`. Its file is the body of Shopware's sync API with the ids of the
+records, so a second run changes nothing and a new id creates the record. The files that were run stay in
+`tools/shopware/sync/`.
+
+```bash
+tools/shopware/sync.sh tools/shopware/sync/docs-and-search.json            # what would change
+tools/shopware/sync.sh tools/shopware/sync/docs-and-search.json --apply    # write it
+```
+
+The title and description of a page for search engines are `metaTitle` and `metaDescription` of its category. Those
+of the homepage are `homeMetaTitle` and `homeMetaDescription` of the sales channel. A new page needs both in both
+languages.
+
+The category indexer writes the addresses of the pages. A page that has only `/de/navigation/<id>` in German gets
+its address when it is saved again, or for all pages at once:
+
+```bash
+source tools/shopware/lib.sh
+sw_auth
+sw_api POST /_action/indexing/category.indexer '{"offset":0}'
+```
+
 ## Navigation & CMS pages
 
 Main nav root: "SdWa5" category (homepage → Homepage CMS page)
@@ -103,13 +134,17 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |
 | Artists & Friends  | /Artists-Friends/        | 🚧 in progress — DJs (MEQ1) + Friends incl. darkbloc 🇹🇷; PSL (IG) + Scheiterhaufen (FB) linked (bilingual) |
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
+| Docs               | https://docs.sdwa5.org/  | none, a link to the [docs site](../docs-site.md)          |
 | Gallery            | /Gallery/                | Galerie (11 Flyer images, image-gallery block)            |
 | Requests & Contact | /Requests-Contact/       | Booking & Contact                                         |
 | Clothing & Merch   | /Clothing-Merch/         | → Clothing, Stickers, Accessories, Buttons (last)         |
 
 Order set via `afterCategoryId` linked-list chain. CMS page names carry no "page" suffix (renamed "Music / Mixes page"
 → "Music / Mixes", "Booking & Contact page" → "Booking & Contact"). Homepage has link tiles: About, Events, Merch,
-Music / Mixes, Hardware.
+Music / Mixes, Hardware, Docs & Build Plans.
+
+The search box finds products only. When it finds none, the snippets `header.searchNoResult` and
+`listing.emptyResultMessage` name the search of the docs site.
 
 **The homepage sections carry the classes the theme styles, and they have to stay.** The hero image section
 (position 0) is `full_width` with the class `sdwa5-hero`, the hero text section (position 1) has
@@ -153,8 +188,8 @@ correct bare-UUID null-scope defaults. See [cookie-consent.md](cookie-consent.md
   Instagram, YouTube), **Admin** (Vault vault.sdwa5.org, Docs docs.sdwa5.org, ERP erp.sdwa5.org)
 - **Footer service navigation** (`serviceCategoryId`, rendered as a flat bottom-bar link row):
   Rechtliches — Impressum, Datenschutz, AGB, Widerrufsrecht
-- **Contact column**: shop@sdwa5.org + link to /Requests-Contact/ (via `footer.serviceHotline*` snippets — default "
-  Service hotline" block repurposed)
+- **Contact column**: shop@sdwa5.org + link to /Requests-Contact/, in German to /de/Booking-Kontakt/ (via
+  `footer.serviceHotline*` snippets — default "Service hotline" block repurposed)
 
 `tools/shopware/footer-link.sh` adds an external link to the end of a column. It shows what it would do until it gets
 `--apply`:

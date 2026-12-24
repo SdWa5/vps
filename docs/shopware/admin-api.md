@@ -37,6 +37,18 @@ MCP tools: `product_list/get/create/update`, `category_list/create/update/delete
 `sales_channel_list/update`, `theme_config_get/change`, `upload_media_by_url`, `dal_aggregate`, `fetch_entity_list`,
 `fetch_single_entity_schema`
 
+The [local mirror](image.md#mirror) knows the integrations of its backup only, so a rehearsal gets one of its own. The
+file lies in the mirror's folder, which `purge` removes:
+
+```bash
+key_file=~/.local/share/sdwa5-shopware-dev/integration.env
+(umask 077 && tools/shopware/dev-instance.sh console integration:create rehearsal --admin > "$key_file")
+
+export SW_API_URL=http://localhost:8090
+export SW_API_CLIENT_ID="$(sed -n 's/^SHOPWARE_ACCESS_KEY_ID=//p' "$key_file")"
+export SW_API_CLIENT_SECRET="$(sed -n 's/^SHOPWARE_SECRET_ACCESS_KEY=//p' "$key_file")"
+```
+
 ## Key API patterns
 
 ```bash

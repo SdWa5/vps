@@ -46,7 +46,7 @@ in the `Caddyfile`.
 its list `SOURCES` over HTTPS. On the first run it creates a sparse checkout of
 the one folder each source needs. On later runs it fetches the branch and resets
 the checkout only when the revision changes, so a branch may also be replaced by
-an unrelated commit, as `web` is on every build. Cron runs as root every five
+an unrelated commit, as `web` is on each change. Cron runs as root every five
 minutes. Manual runs take the same lock as cron.
 
 Treat the checkouts as disposable. Git keeps the files of replaced builds in

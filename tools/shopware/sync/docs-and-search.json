@@ -1,0 +1,324 @@
+[
+  {
+    "entity": "sales_channel",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "019c36d914f7706bbebf391b033a74d0",
+        "hreflangActive": true,
+        "hreflangDefaultDomainId": "30783738434530373332324438363430",
+        "translations": {
+          "en-GB": {
+            "homeMetaTitle": "SdWa5 – Free Tekno Sound System from Austria",
+            "homeMetaDescription": "Scheiß die Wand an 5 is a free tekno sound system and registered music association from Austria. Find events, mixes, hardware, build plans and merch."
+          },
+          "de-DE": {
+            "homeMetaTitle": "SdWa5 – Free Tekno Sound System aus Österreich",
+            "homeMetaDescription": "Scheiß die Wand an 5 ist ein Free Tekno Sound System und eingetragener Musikverein aus Österreich, mit Events, Mixes, Hardware, Bauplänen und Merch."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "entity": "category",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "11163699ef604bcc9c8484c416aebc84",
+        "parentId": "019c36d7497172cfb7b2e3668d0bef8f",
+        "afterCategoryId": "4edaf90711a040c5ba72bfa8ad3346b8",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Docs",
+            "linkType": "external",
+            "externalLink": "https://docs.sdwa5.org/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Doku",
+            "linkType": "external",
+            "externalLink": "https://docs.sdwa5.org/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "bbff9a6ffc5a493c840cfee55040fb1a",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "About SdWa5 – Free Tekno Sound System",
+            "metaDescription": "SdWa5 is a free tekno sound system from Austria with 30 kW RMS. A registered association runs it and promotes tekno music culture."
+          },
+          "de-DE": {
+            "metaTitle": "Über SdWa5 – Free Tekno Sound System",
+            "metaDescription": "SdWa5 ist ein Free Tekno Sound System aus Österreich mit 30 kW RMS. Dahinter steht ein eingetragener Verein, der die Tekno-Musikkultur fördert."
+          }
+        }
+      },
+      {
+        "id": "35cae268c1b243c4934328334909afac",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Become a member of SdWa5",
+            "metaDescription": "Join the registered association behind the SdWa5 sound system. You can attend events and take part in the scene without a membership."
+          },
+          "de-DE": {
+            "metaTitle": "Mitglied bei SdWa5 werden",
+            "metaDescription": "Werde Mitglied im Verein hinter dem SdWa5 Sound System. Events und die Szene stehen dir auch ohne Mitgliedschaft offen."
+          }
+        }
+      },
+      {
+        "id": "2d2be85bcea24702999a59267cc60d65",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Free tekno events with SdWa5",
+            "metaDescription": "Find upcoming events and raves with the SdWa5 sound system, or invite us to yours."
+          },
+          "de-DE": {
+            "metaTitle": "Free Tekno Events mit SdWa5",
+            "metaDescription": "Hier findest du kommende Events und Raves mit dem SdWa5 Sound System. Du kannst uns auch zu deinem Event einladen."
+          }
+        }
+      },
+      {
+        "id": "3a6f7a52c0bf4e9c8acb4527a874a129",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Book the SdWa5 sound system for your event",
+            "metaDescription": "Tell us about your event and ask for the SdWa5 sound system with this form."
+          },
+          "de-DE": {
+            "metaTitle": "SdWa5 Sound System für dein Event anfragen",
+            "metaDescription": "Erzähl uns in diesem Formular von deinem Event und frag das SdWa5 Sound System an."
+          }
+        }
+      },
+      {
+        "id": "3048f3430c7946828e790a0bb36d2aa1",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Free tekno mixes and sets by SdWa5",
+            "metaDescription": "Listen to mixes and sets by SdWa5 and explore free tekno and related styles on our genre map."
+          },
+          "de-DE": {
+            "metaTitle": "Free Tekno Mixes und Sets von SdWa5",
+            "metaDescription": "Hör dir Mixes und Sets von SdWa5 an und entdecke Free Tekno und verwandte Stile auf unserer Genre-Map."
+          }
+        }
+      },
+      {
+        "id": "bcbdc3bbf03b4dd8bd3f678a18c7288a",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Artists and friends of SdWa5",
+            "metaDescription": "Meet the DJs of SdWa5 and the sound systems and crews we are friends with."
+          },
+          "de-DE": {
+            "metaTitle": "Artists & Friends von SdWa5",
+            "metaDescription": "Hier stellen wir die DJs von SdWa5 und befreundete Sound Systems und Crews vor."
+          }
+        }
+      },
+      {
+        "id": "4edaf90711a040c5ba72bfa8ad3346b8",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "SdWa5 sound system hardware: speakers, amps, DSP",
+            "metaDescription": "Our self-built active sound system has 30 kW RMS. See its speakers, amplifiers and DSP with frequency ranges and power, and find the build plans."
+          },
+          "de-DE": {
+            "metaTitle": "SdWa5 Sound System Hardware: Speaker, Amps, DSP",
+            "metaDescription": "Unser selbstgebautes Aktivsystem hat 30 kW RMS. Hier stehen Lautsprecher, Verstärker und DSP mit Frequenzbereich und Leistung, dazu die Baupläne."
+          }
+        }
+      },
+      {
+        "id": "c16312062d764655afeb38fcd46e4907",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "SdWa5 gallery: flyers and events",
+            "metaDescription": "See flyers and pictures from events with the SdWa5 sound system."
+          },
+          "de-DE": {
+            "metaTitle": "SdWa5 Galerie: Flyer und Events",
+            "metaDescription": "Hier siehst du Flyer und Bilder von Events mit dem SdWa5 Sound System."
+          }
+        },
+        "afterCategoryId": "11163699ef604bcc9c8484c416aebc84"
+      },
+      {
+        "id": "d522e2824bfe48a1a37d076c3be968fc",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Booking and contact: SdWa5 sound system",
+            "metaDescription": "Write to SdWa5 to book the sound system, to become a member or to ask a question."
+          },
+          "de-DE": {
+            "metaTitle": "Booking und Kontakt: SdWa5 Sound System",
+            "metaDescription": "Schreib uns, wenn du das Sound System buchen, Mitglied werden oder etwas fragen willst."
+          }
+        }
+      },
+      {
+        "id": "cae39b7948ee4791a232083d81a236ec",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "SdWa5 merch: T-shirts, hoodies, stickers",
+            "metaDescription": "Get T-shirts, hoodies, stickers and accessories of the SdWa5 free tekno sound system."
+          },
+          "de-DE": {
+            "metaTitle": "SdWa5 Merch: T-Shirts, Hoodies, Sticker",
+            "metaDescription": "Hier gibt es T-Shirts, Hoodies, Sticker und Zubehör vom Free Tekno Sound System SdWa5."
+          }
+        }
+      },
+      {
+        "id": "019f12dc45347dfbadaba12eb2519230",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Free tekno clothing by SdWa5",
+            "metaDescription": "Browse T-shirts and hoodies of the SdWa5 free tekno sound system."
+          },
+          "de-DE": {
+            "metaTitle": "Free Tekno Kleidung von SdWa5",
+            "metaDescription": "Hier findest du T-Shirts und Hoodies vom Free Tekno Sound System SdWa5."
+          }
+        }
+      },
+      {
+        "id": "019f12ff86127fabac2d0d65a80abf54",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Free tekno stickers by SdWa5",
+            "metaDescription": "Browse stickers of the SdWa5 free tekno sound system."
+          },
+          "de-DE": {
+            "metaTitle": "Free Tekno Sticker von SdWa5",
+            "metaDescription": "Hier findest du Sticker vom Free Tekno Sound System SdWa5."
+          }
+        }
+      },
+      {
+        "id": "71013c9ebbb04224aa3e53536e8f5ce6",
+        "translations": {
+          "en-GB": {
+            "metaTitle": "Free tekno accessories by SdWa5",
+            "metaDescription": "Browse accessories of the SdWa5 free tekno sound system."
+          },
+          "de-DE": {
+            "metaTitle": "Free Tekno Zubehör von SdWa5",
+            "metaDescription": "Hier findest du Zubehör vom Free Tekno Sound System SdWa5."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "entity": "cms_block",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "3c9f01eb1e0d48958bf315afa7eba33a",
+        "sectionId": "fe11e555fd554ac69a914c34b0b2093f",
+        "type": "text",
+        "position": 5,
+        "sectionPosition": "main",
+        "marginTop": "20px",
+        "marginRight": "20px",
+        "marginBottom": "20px",
+        "marginLeft": "20px",
+        "backgroundMediaMode": "cover",
+        "visibility": {
+          "mobile": true,
+          "tablet": true,
+          "desktop": true
+        }
+      }
+    ]
+  },
+  {
+    "entity": "cms_slot",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "c20cb4466d04492abf0c92b24facdee2",
+        "blockId": "3c9f01eb1e0d48958bf315afa7eba33a",
+        "type": "text",
+        "slot": "content",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"https://docs.sdwa5.org/\">Docs &amp; Build Plans</a></h3><p align=\"center\">Speaker build plans, a handbook on live sound and our software. Free for everyone.</p><p align=\"center\"><a href=\"https://docs.sdwa5.org/\">Read →</a></p>"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"https://docs.sdwa5.org/\">Doku &amp; Baupläne</a></h3><p align=\"center\">Lautsprecher-Baupläne, ein Handbuch für Live-Sound und unsere Software. Auf Englisch und gratis.</p><p align=\"center\"><a href=\"https://docs.sdwa5.org/\">Lesen →</a></p>"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "entity": "snippet",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "5d0c6c1f7a5b4a0e9f0f6f1f3b7c2a11",
+        "setId": "019c36d74a4a73138e8cc658753f3aba",
+        "translationKey": "header.searchNoResult",
+        "author": "user",
+        "value": "No results found. Our docs and build plans have their own search at <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+      },
+      {
+        "id": "8e2b9d34c6f14f7fb1a2d5e07c93ab22",
+        "setId": "019c36d74a4a73138e8cc658753b7a9b",
+        "translationKey": "header.searchNoResult",
+        "author": "user",
+        "value": "Keine Suchergebnisse gefunden. Unsere Doku und Baupläne haben eine eigene Suche auf <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+      },
+      {
+        "id": "a17f40e2d9b84c3c8b6e4f925d01cd33",
+        "setId": "019c36d74a4a73138e8cc658753f3aba",
+        "translationKey": "listing.emptyResultMessage",
+        "author": "user",
+        "value": "No products found. Our docs and build plans have their own search at <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+      },
+      {
+        "id": "c49a5b7e13d24d6aa7f8096be2f4de44",
+        "setId": "019c36d74a4a73138e8cc658753b7a9b",
+        "translationKey": "listing.emptyResultMessage",
+        "author": "user",
+        "value": "Keine Produkte gefunden. Unsere Doku und Baupläne haben eine eigene Suche auf <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+      },
+      {
+        "id": "4f9ebfa4d99049698355f76a3e7534c2",
+        "value": "<a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a><br />Booking, Anfragen &amp; Support<br /><a href=\"124c71d524604ccbad6042edce3ac799/navigation/d522e2824bfe48a1a37d076c3be968fc#\">→ Kontaktformular</a>"
+      },
+      {
+        "id": "019f816bdf1c725cab1aae8e9a7d0a3f",
+        "value": "Diese Website verwendet Cookies, um dir das bestmögliche Erlebnis zu bieten. Weitere Informationen findest du in unserer <a href=\"124c71d524604ccbad6042edce3ac799/navigation/7e6cf9ce2b0a4928a6fbe54b8f9f1a86#\" title=\"Datenschutzerklärung\">Datenschutzerklärung</a>."
+      },
+      {
+        "id": "059c6b4efa3f492c930948f452768ef3",
+        "value": "Diese Website verwendet ausschließlich technisch notwendige Cookies, die für den Betrieb erforderlich sind. <a href=\"124c71d524604ccbad6042edce3ac799/navigation/7e6cf9ce2b0a4928a6fbe54b8f9f1a86#\" title=\"Datenschutzerklärung\">Mehr erfahren</a>"
+      },
+      {
+        "id": "af3c2be8cfd0476dbeab32285de9969d",
+        "value": "Diese Website verwendet ausschließlich technisch notwendige Cookies, die für den Betrieb erforderlich sind. <a href=\"124c71d524604ccbad6042edce3ac799/navigation/7e6cf9ce2b0a4928a6fbe54b8f9f1a86#\" title=\"Datenschutzerklärung\">Mehr erfahren</a>"
+      }
+    ]
+  }
+]

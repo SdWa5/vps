@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/shopware/TODO.md`: item 9.6, links on the Music / Mixes page
 - `tests/shopware-edit-slots.bats`: an edit that only removes text
 - `docs/shopware/content-cms.md`: the payment and shipping page, and edits that stay out of this repository
 - `README.md`: how to run the storefront suite over a slow line

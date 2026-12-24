@@ -96,6 +96,8 @@
        Daily from 7:30 am to 10:00 pm", in both languages. Seen on the mirror on 2026-12-24, where the template is the
        same as in 6.7.16.0. The text is the core snippet `header.supportInfo`, so an own snippet with the shop's mail
        address from the footer replaces it, like `footer.serviceHotline`
+    6. (proposal) the Music / Mixes page says "More links coming soon." and links only the social channels, seen on
+       2026-12-24. Link the mixes and sets themselves, or take the sentence out
 10. Apply the legal-page wording fixes from the 2026-07-22 review before editing the live
     Datenschutz, AGB, Impressum and Widerrufsrecht CMS pages. **The review itself lives in Google
     Drive and deliberately not here**, decided 2026-09-13: it is a dated, itemised list of gaps on a

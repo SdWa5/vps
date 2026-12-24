@@ -64,6 +64,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.124.0] - 2026-12-24
+
+### Added
+
+- `tools/shopware/sync.sh` writes records of the shop from a JSON file, dry-run by default
+- sdwa5.org: "Docs" in the main menu, the homepage tile "Docs & Build Plans", and links to docs.sdwa5.org on
+  Hardware, About SdWa5 and Membership
+- sdwa5.org: titles and descriptions for search engines on 14 pages, `hreflang`, and German addresses for all pages
+- sdwa5.org: the search box names the search of the docs when it finds nothing
+- `docs/shopware/admin-api.md`: an API key for the local mirror
+
+### Fixed
+
+- sdwa5.org: links in German texts lead to the German pages
+- sdwa5.org: the English Gallery has an English heading, Membership and Event Inquiry have one at all
+
+### Removed
+
+- `docs/shopware/TODO.md`: item 9.4.1, and what is done of items 7 and 9.4.2
+
 ## [1.123.0] - 2026-12-24
 
 ### Added

@@ -12,10 +12,11 @@
 **Snippet overrides in DB:**
 
 - Banner text, German labels, accept button — custom copy
-- `cookie.descriptionInfo` — hardcoded Datenschutz link, updated 2026-07-03 to `/Datenschutz/`
-  (secondary offcanvas snippet, not the main banner).
+- `cookie.descriptionInfo` — own link to the privacy page (secondary offcanvas snippet, not the main banner).
 - `cookie.messageTextPage` (main banner text) — overridden 2026-07-20 in both `de-DE` and `en-GB`
-  BASE snippet sets with a hardcoded `/Datenschutz/` anchor. See the `/page/cms/Array` fix below.
+  BASE snippet sets with an own link to the privacy page. See the `/page/cms/Array` fix below.
+- The English texts link `/Datenschutz/`. The German ones carry
+  [Shopware's placeholder](content-cms.md#links-in-the-texts), so they lead to `/de/Datenschutz/`.
 - Cache cleared via `DELETE /api/_action/cache` after each snippet/config change.
 
 ## The `/page/cms/Array` bug (fixed 2026-07-20)
@@ -42,8 +43,8 @@ rows were affected: SC-scoped `imprintPage`, `privacyPage`, `tosPage`, `revocati
    from homepage, Music/Mixes, and footer. (`phone` was empty either way.)
 2. **Snippet override:** the raw `frontend.cms.page.full` route has no SEO URL for the Privacy
    CMS page, so it would render `/page/cms/<uuid>` (functional but ugly). Overriding
-   `cookie.messageTextPage` with a hardcoded `/Datenschutz/` anchor (rendered `|raw`, same pattern
-   as `cookie.descriptionInfo`) guarantees the pretty link and is immune to the config entirely.
+   `cookie.messageTextPage` with an own link (rendered `|raw`, same pattern as
+   `cookie.descriptionInfo`) guarantees the pretty address and is immune to the config entirely.
 
 ## Storefront settings (audited 2026-07-20)
 

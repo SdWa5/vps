@@ -86,6 +86,7 @@ docker run --rm -v "$REPO_ROOT:/mnt" -w /mnt "$CI_SHELLCHECK_IMAGE" -x \
     tools/shopware/print-cost/slice-inner.sh \
     tools/shopware/set-address.sh \
     tools/shopware/set-homepage-sections.sh \
+    tools/shopware/sync.sh \
     tools/shopware/sync-production-cost.sh \
     monitoring/sandbox-check.sh \
     tools/sandbox/sandbox.sh \

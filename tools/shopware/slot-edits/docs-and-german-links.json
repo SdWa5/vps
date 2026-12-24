@@ -1,0 +1,183 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "German link /Datenschutz/",
+      "slot": "019f140b914273348981aae490f739fc",
+      "lang": "de",
+      "old": "href=\"/Datenschutz/\"",
+      "new": "href=\"124c71d524604ccbad6042edce3ac799/navigation/7e6cf9ce2b0a4928a6fbe54b8f9f1a86#\""
+    },
+    {
+      "label": "German tile /Music-Mixes",
+      "slot": "019f14543f4a73f4b5f1445027712482",
+      "lang": "de",
+      "old": "<h3 align=\"center\"><a href=\"/Music-Mixes\">Music / Mixes</a></h3><p align=\"center\">Mixes, Sets &amp; unsere Genre-Map — Free Tekno und mehr.</p><p align=\"center\"><a href=\"/Music-Mixes\">Reinhören →</a></p>",
+      "new": "<h3 align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/3048f3430c7946828e790a0bb36d2aa1#\">Music / Mixes</a></h3><p align=\"center\">Mixes, Sets &amp; unsere Genre-Map — Free Tekno und mehr.</p><p align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/3048f3430c7946828e790a0bb36d2aa1#\">Reinhören →</a></p>"
+    },
+    {
+      "label": "German tile /Hardware",
+      "slot": "019f145440ab710cb36f4a9674a265fd",
+      "lang": "de",
+      "old": "<h3 align=\"center\"><a href=\"/Hardware\">Hardware</a></h3><p align=\"center\">Unser selbstgebautes Aktivsystem — 30 kW RMS. Speaker, Amps, DSP.</p><p align=\"center\"><a href=\"/Hardware\">Specs →</a></p>",
+      "new": "<h3 align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/4edaf90711a040c5ba72bfa8ad3346b8#\">Hardware</a></h3><p align=\"center\">Unser selbstgebautes Aktivsystem — 30 kW RMS. Speaker, Amps, DSP.</p><p align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/4edaf90711a040c5ba72bfa8ad3346b8#\">Specs →</a></p>"
+    },
+    {
+      "label": "German tile /Events",
+      "slot": "0e7e9e7290a649fcbe20433c8c34215d",
+      "lang": "de",
+      "old": "<h3 align=\"center\"><a href=\"/Events\">Events</a></h3><p align=\"center\">Keine angekündigten Events — wir kommen einfach. Follow the flyers.</p><p align=\"center\"><a href=\"/Events\">Events →</a></p>",
+      "new": "<h3 align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/2d2be85bcea24702999a59267cc60d65#\">Events</a></h3><p align=\"center\">Keine angekündigten Events — wir kommen einfach. Follow the flyers.</p><p align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/2d2be85bcea24702999a59267cc60d65#\">Events →</a></p>"
+    },
+    {
+      "label": "German link /Events/Event-Inquiry/",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "de",
+      "old": "href=\"/Events/Event-Inquiry/\"",
+      "new": "href=\"124c71d524604ccbad6042edce3ac799/navigation/3a6f7a52c0bf4e9c8acb4527a874a129#\""
+    },
+    {
+      "label": "German link /Events/Event-Inquiry/",
+      "slot": "4fa2feea17eb49fc9de6323a09841830",
+      "lang": "de",
+      "old": "href=\"/Events/Event-Inquiry/\"",
+      "new": "href=\"124c71d524604ccbad6042edce3ac799/navigation/3a6f7a52c0bf4e9c8acb4527a874a129#\""
+    },
+    {
+      "label": "German link /About-SdWa5/Membership/",
+      "slot": "4fa2feea17eb49fc9de6323a09841830",
+      "lang": "de",
+      "old": "href=\"/About-SdWa5/Membership/\"",
+      "new": "href=\"124c71d524604ccbad6042edce3ac799/navigation/35cae268c1b243c4934328334909afac#\""
+    },
+    {
+      "label": "German link /About-SdWa5/Membership/",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "de",
+      "old": "href=\"/About-SdWa5/Membership/\"",
+      "new": "href=\"124c71d524604ccbad6042edce3ac799/navigation/35cae268c1b243c4934328334909afac#\""
+    },
+    {
+      "label": "German tile /About-SdWa5",
+      "slot": "c292cd73c0454b7da22c81e81e47087b",
+      "lang": "de",
+      "old": "<h3 align=\"center\"><a href=\"/About-SdWa5\">Über SdWa5</a></h3><p align=\"center\">Freies Tekno Sound System aus Österreich — für die Szene, von der Szene.</p><p align=\"center\"><a href=\"/About-SdWa5\">Mehr erfahren →</a></p>",
+      "new": "<h3 align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/bbff9a6ffc5a493c840cfee55040fb1a#\">Über SdWa5</a></h3><p align=\"center\">Freies Tekno Sound System aus Österreich — für die Szene, von der Szene.</p><p align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/bbff9a6ffc5a493c840cfee55040fb1a#\">Mehr erfahren →</a></p>"
+    },
+    {
+      "label": "German tile /Clothing-Merch",
+      "slot": "ef3379ed51fa4f368efe1d58b9b3c9df",
+      "lang": "de",
+      "old": "<h3 align=\"center\"><a href=\"/Clothing-Merch\">Merch</a></h3><p align=\"center\">T-Shirts, Hoodies, Sticker, Buttons &amp; mehr — bald erhältlich.</p><p align=\"center\"><a href=\"/Clothing-Merch\">Shop →</a></p>",
+      "new": "<h3 align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/cae39b7948ee4791a232083d81a236ec#\">Merch</a></h3><p align=\"center\">T-Shirts, Hoodies, Sticker, Buttons &amp; mehr — bald erhältlich.</p><p align=\"center\"><a href=\"124c71d524604ccbad6042edce3ac799/navigation/cae39b7948ee4791a232083d81a236ec#\">Shop →</a></p>"
+    },
+    {
+      "label": "Hardware, en",
+      "slot": "019f14287889719aaa533225b8a2d1f9",
+      "lang": "en",
+      "old": "→ amplifiers → speakers.</p>",
+      "new": "→ amplifiers → speakers.</p><p>Settings, wiring and measurements are at <a href=\"https://docs.sdwa5.org/dsp/overview.html\">docs.sdwa5.org</a>. Our <a href=\"https://docs.sdwa5.org/sound-reinforcement/\">handbook</a> explains how live sound works.</p>"
+    },
+    {
+      "label": "Hardware, de",
+      "slot": "019f14287889719aaa533225b8a2d1f9",
+      "lang": "de",
+      "old": "→ Verstärker → Lautsprecher.</p>",
+      "new": "→ Verstärker → Lautsprecher.</p><p>Einstellungen, Verkabelung und Messungen stehen auf <a href=\"https://docs.sdwa5.org/dsp/overview.html\">docs.sdwa5.org</a>. Unser <a href=\"https://docs.sdwa5.org/sound-reinforcement/\">Handbuch</a> erklärt auf Englisch, wie Live-Sound funktioniert.</p>"
+    },
+    {
+      "label": "Enclosures, en",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "en",
+      "old": "<h2>Enclosures</h2>",
+      "new": "<h2>Enclosures</h2><p>Plans, CAD files and 3D models of several enclosures are free to download from our <a href=\"https://docs.sdwa5.org/build-plans/\">build plans</a>.</p>"
+    },
+    {
+      "label": "Enclosures, de",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "de",
+      "old": "<h2>Gehäuse</h2>",
+      "new": "<h2>Gehäuse</h2><p>Pläne, CAD-Dateien und 3D-Modelle mehrerer Gehäuse gibt es gratis bei unseren <a href=\"https://docs.sdwa5.org/build-plans/\">Bauplänen</a>.</p>"
+    },
+    {
+      "label": "DSP, en",
+      "slot": "019f14287bd172b69364d51780220bb9",
+      "lang": "en",
+      "old": "<h2>Signal Processing (DSP)</h2>",
+      "new": "<h2>Signal Processing (DSP)</h2><p>We wrote a free <a href=\"https://docs.sdwa5.org/software/dsp-editor/\">editor for the t.racks DSP 8x8</a> that runs on Linux.</p>"
+    },
+    {
+      "label": "DSP, de",
+      "slot": "019f14287bd172b69364d51780220bb9",
+      "lang": "de",
+      "old": "<h2>Signalverarbeitung (DSP)</h2>",
+      "new": "<h2>Signalverarbeitung (DSP)</h2><p>Für den t.racks DSP 8x8 haben wir einen freien <a href=\"https://docs.sdwa5.org/software/dsp-editor/\">Editor für Linux</a> geschrieben.</p>"
+    },
+    {
+      "label": "About, en",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "en",
+      "old": "music belongs to everyone.</p>",
+      "new": "music belongs to everyone.</p><p>Our <a href=\"https://docs.sdwa5.org/association/statutes/\">statutes</a>, <a href=\"https://docs.sdwa5.org/\">docs and build plans</a> are open to everyone.</p>"
+    },
+    {
+      "label": "About, de",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "de",
+      "old": "Musik gehört allen.</p>",
+      "new": "Musik gehört allen.</p><p>Unsere <a href=\"https://docs.sdwa5.org/association/statutes/\">Statuten</a>, <a href=\"https://docs.sdwa5.org/\">Doku und Baupläne</a> sind für alle offen.</p>"
+    },
+    {
+      "label": "Membership, en",
+      "slot": "019f1439855172bd8f746a24b7e989a2",
+      "lang": "en",
+      "old": "<p><strong>Membership:</strong>",
+      "new": "<h1>Membership</h1><p><strong>Membership:</strong>"
+    },
+    {
+      "label": "Membership, de",
+      "slot": "019f1439855172bd8f746a24b7e989a2",
+      "lang": "de",
+      "old": "<p><strong>Mitgliedschaft:</strong>",
+      "new": "<h1>Mitgliedschaft</h1><p><strong>Mitgliedschaft:</strong>"
+    },
+    {
+      "label": "Membership, en",
+      "slot": "019f1439855172bd8f746a24b7e989a2",
+      "lang": "en",
+      "old": "Interested? Send us a message:",
+      "new": "Your rights and duties are in our <a href=\"https://docs.sdwa5.org/association/statutes/\">statutes</a> (in German). Interested? Send us a message:"
+    },
+    {
+      "label": "Membership, de",
+      "slot": "019f1439855172bd8f746a24b7e989a2",
+      "lang": "de",
+      "old": "Interesse? Schick uns eine Nachricht:",
+      "new": "Deine Rechte und Pflichten stehen in unseren <a href=\"https://docs.sdwa5.org/association/statutes/\">Statuten</a>. Interesse? Schick uns eine Nachricht:"
+    },
+    {
+      "label": "Event Inquiry, en",
+      "slot": "019f14397db3721da9bc0a098898e50a",
+      "lang": "en",
+      "old": "<p><strong>In the comment field",
+      "new": "<h1>Event Inquiry</h1><p><strong>In the comment field"
+    },
+    {
+      "label": "Event Inquiry, de",
+      "slot": "019f14397db3721da9bc0a098898e50a",
+      "lang": "de",
+      "old": "<p><strong>Bitte gebt im Kommentarfeld",
+      "new": "<h1>Veranstaltungsanfrage</h1><p><strong>Bitte gebt im Kommentarfeld"
+    },
+    {
+      "label": "Gallery, en",
+      "slot": "81ec14cf07c64b63aacbc1741a8dfffd",
+      "lang": "en",
+      "old": "<h1 align=\"center\">Galerie</h1><p align=\"center\">Flyer &amp; Events</p>",
+      "new": "<h1 align=\"center\">Gallery</h1><p align=\"center\">Flyers &amp; Events</p>"
+    }
+  ]
+}

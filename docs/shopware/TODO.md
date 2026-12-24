@@ -67,13 +67,9 @@
         - (proposal) Print the next tops from `self-built-top-2x12` in `SdWa5/3d` instead of `tecnare-m2122`. It is
           our own design and has a model of its own since 0.161.0. Its solid export at 1:12 measures
           41.4 × 80.0 × 43.3 mm, so the product text stays true.
-7. SEO — **the sitemap is fine and regenerating again.** Re-measured 2026-09-08: it exists at
-   `https://sdwa5.org/sitemap.xml`, returns HTTP 200, is a valid `sitemapindex`, holds **32 URLs** covering the
-   homepage, 13 CMS pages, 5 category listings and 13 products, and `robots.txt` advertises it **twice**, for the
-   default and the `/de/` sales channel. Its `lastmod` was frozen at 2026-07-22 because
-   `shopware.sitemap_generate` had stopped, and the worker now runs it again. **What is left is whether it has ever
-   been submitted to Google Search Console**, which needs the account and cannot be answered from the host, plus the
-   meta titles and descriptions, which were never measured
+7. SEO — verify the domain `sdwa5.org` in Google Search Console, which needs the association's Google account. The
+   TXT record goes next to `sw-domain-hash` in [dnsconfig.js](../../tools/dns/dnsconfig.js). No sitemap has to be
+   submitted, because the `robots.txt` of sdwa5.org and of docs.sdwa5.org name theirs
 8. frosh tools system-status
     1. System Health. After the 6.7.17.1 update of 2026-12-24 production shows one warning, as it did after 6.7.16.0,
        `composer-conflicts-repository` with "not configured"
@@ -87,17 +83,11 @@
         1. add links
         2. asked in SdWa5 Family Whatsapp group who wants to be featured -> wait for responses
     4. projects and Jami, requested on 2026-11-17 and 2026-12-23
-        1. show content of the association's own projects as pages on sdwa5.org, link it, or both. Candidates are the
-           handbook "Sound reinforcement" and the sound system pages at [docs.sdwa5.org](https://docs.sdwa5.org/),
-           the acoustics page of `SdWa5/docs` (item 8 of its
-           [`TODO.md`](https://github.com/SdWa5/docs/blob/main/TODO.md) also covers a sync into the shop) and the 3D
-           models and system documents of `SdWa5/3d`. A long text stays at its source and gets a short page with a
-           link, so it exists once
-        2. (proposal) link the owner's public git projects, grouped by owner: `github.com/sdwa5` (docs, vps, 3d,
-           dsp, banksync, dolibarr-pmtools) and `github.com/bestcodename` (agent-eta, yt-dlp-wrapper and whatever item
-           86 of bestcodename/ai makes public next); a CMS page or a homepage section, by
-           [content-cms.md](content-cms.md)
-        3. (proposal) Jami: what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
+        1. (proposal) link the owner's public git projects of `github.com/bestcodename` (agent-eta, yt-dlp-wrapper
+           and whatever item 86 of bestcodename/ai makes public next); a CMS page or a homepage section, by
+           [content-cms.md](content-cms.md). The index of [docs.sdwa5.org](https://docs.sdwa5.org/) links those of
+           `github.com/SdWa5`
+        2. (proposal) Jami: what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
            always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
            Jami ID or username goes on the page, decided by the owner on 2026-11-17
     5. (proposal) the checkout header shows Shopware's placeholder "Questions regarding your order? 12345-123456789

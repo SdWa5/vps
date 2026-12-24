@@ -64,6 +64,9 @@
           asking him went out through the jwsound.live contact form on 2026-10-15, with a request to
           forward it, and the answer is pending. The same question applies to the public `meshes/skram.stl` in
           `SdWa5/3d`.
+        - (proposal) Print the next tops from `self-built-top-2x12` in `SdWa5/3d` instead of `tecnare-m2122`. It is
+          our own design and has a model of its own since 0.161.0. Its solid export at 1:12 measures
+          41.4 × 80.0 × 43.3 mm, so the product text stays true.
 7. SEO — **the sitemap is fine and regenerating again.** Re-measured 2026-09-08: it exists at
    `https://sdwa5.org/sitemap.xml`, returns HTTP 200, is a valid `sitemapindex`, holds **32 URLs** covering the
    homepage, 13 CMS pages, 5 category listings and 13 products, and `robots.txt` advertises it **twice**, for the

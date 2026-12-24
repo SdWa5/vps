@@ -108,6 +108,25 @@ patch_body() {
     [ "$(count '^DELETE ')" -eq 0 ]
 }
 
+@test "an empty new text removes the passage, and a second run finds nothing to do" {
+    jq '.edits = [{label: "power", slot: "slot2", lang: "en", old: "<td>250</td>", new: ""}]' \
+        "$EDITS" > "$EDITS.new" && mv "$EDITS.new" "$EDITS"
+    edit_slots "$EDITS" --apply
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"1 changed, 0 already current."* ]]
+    [ "$(jq -r .config.content.value <<<"$(patch_body slot2)")" = "<td>HF</td>" ]
+
+    # The shop as that run leaves it.
+    slots="$STUB_SW_DIR/_api_search_cms-slot-translation"
+    jq '(.data[] | select(.cmsSlotId == "slot2") | .config.content.value) = "<td>HF</td>"' \
+        "$slots" > "$slots.new" && mv "$slots.new" "$slots"
+    : > "$STUB_SW_LOG"
+    edit_slots "$EDITS" --apply
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"0 changed, 1 already current."* ]]
+    [ "$(count '^PATCH ')" -eq 0 ]
+}
+
 @test "old text found twice stops the run, and the edits before it are not written either" {
     jq '.edits += [{label: "ambiguous", slot: "slot1", lang: "en", old: "<td>", new: "<p>"}]' \
         "$EDITS" > "$EDITS.new" && mv "$EDITS.new" "$EDITS"

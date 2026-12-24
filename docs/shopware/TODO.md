@@ -35,7 +35,9 @@
        This item takes the money up front, which is what actually unlocks the bulk price.
        Check first how far core Shopware carries it. The clearance sale flag, the stock and restock
        time fields and the delivery time of a product are the relevant settings, and a plugin is
-       only needed if they are not enough. Three decisions belong to this.
+       only needed if they are not enough. A run also needs a payment method that takes the money at
+       order time and the delivery period in the cart, which are both off
+       ([shop-config.md](shop-config.md)). Three decisions belong to this.
         - When the money is taken, at order time or at dispatch. Only "at order time" finances the
           bulk order, so this is the decision the whole item rests on.
         - A minimum quantity below which the run does not happen, and what happens to the money

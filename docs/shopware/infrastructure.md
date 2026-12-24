@@ -99,7 +99,7 @@ eight apps with seven active, because `SwagRecommendations`, `SwagPreviewGenerat
 
 `POST /api/services/disable` ran on production on 2026-10-17 after a database backup. It persists
 `core.services.disabled` and uninstalled seven of the eight apps, `ShopwarePayments` included, so a cart
-no longer calls Shopware's payment gateway. The shop offers only prepayment and pickup. The flag keeps
+no longer calls Shopware's payment gateway. The shop offers only payment on pickup. The flag keeps
 every service with the `services_enabled` requirement from installing again, which
 `system:update:finish` and `services:install` confirmed on the mirror.
 

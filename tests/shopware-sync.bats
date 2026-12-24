@@ -94,3 +94,19 @@ written() {
     [[ "$output" == *"writing"*"failed"* ]]
     ! grep -q '^DELETE ' "$STUB_SW_LOG" || false
 }
+
+# A record that changes an existing text names only its id and the new value.
+@test "every tracked file is a list of upserts with ids and creates each text in both languages" {
+    for file in "$REPO_ROOT"/tools/shopware/sync/*.json; do
+        jq -e 'all(.[]; .action == "upsert" and all(.payload[]; .id | test("^[0-9a-f]{32}$")))' "$file"
+        jq -e '[.[] | select(.entity == "snippet") | .payload[] | select(has("translationKey"))]
+            | group_by(.translationKey) | all(map(.setId) | unique | length == 2)' "$file"
+    done
+}
+
+# The payment page has no entry in the navigation, only this link.
+@test "the footer line on VAT keeps its link to the payment page" {
+    jq -e '[.[] | select(.entity == "snippet") | .payload[] | select(.translationKey == "footer.includeVatTextPage")]
+        | length == 2 and all(.value | contains("<a href=\"%url%\">"))' \
+        "$REPO_ROOT/tools/shopware/sync/pickup-only.json"
+}

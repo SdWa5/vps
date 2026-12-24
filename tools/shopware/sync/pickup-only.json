@@ -1,0 +1,57 @@
+[
+  {
+    "entity": "payment_method",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "019c36d748b57054ac35dc3eb78e891b",
+        "active": false
+      }
+    ]
+  },
+  {
+    "entity": "system_config",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "019c36d864e6705b971b5208eca03a23",
+        "configurationKey": "core.cart.showDeliveryTime",
+        "configurationValue": false
+      }
+    ]
+  },
+  {
+    "entity": "snippet",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "2c1e4b274e7e41778eafe8be299ce9e5",
+        "setId": "019c36d74a4a73138e8cc658753f3aba",
+        "translationKey": "footer.includeVatTextPage",
+        "author": "user",
+        "value": "No VAT, no <a href=\"%url%\">shipping costs</a>."
+      },
+      {
+        "id": "0566f1e0360542f6bf03188260465dee",
+        "setId": "019c36d74a4a73138e8cc658753f3aba",
+        "translationKey": "general.grossTaxInformation",
+        "author": "user",
+        "value": "No VAT, no shipping costs"
+      },
+      {
+        "id": "1657aefcbaab4368b6be26f3b3d3d9f7",
+        "setId": "019c36d74a4a73138e8cc658753b7a9b",
+        "translationKey": "footer.includeVatTextPage",
+        "author": "user",
+        "value": "Keine Umsatzsteuer, keine <a href=\"%url%\">Versandkosten</a>."
+      },
+      {
+        "id": "cc128ee15f2c4df18e53dd64aa77f319",
+        "setId": "019c36d74a4a73138e8cc658753b7a9b",
+        "translationKey": "general.grossTaxInformation",
+        "author": "user",
+        "value": "Keine Umsatzsteuer, keine Versandkosten"
+      }
+    ]
+  }
+]

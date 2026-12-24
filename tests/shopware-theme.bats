@@ -171,8 +171,9 @@ snippet_keys() {
     [ "$(jq -r '.config.fields["sdwa5-donation-url"].scss' "$RES/theme.json")" = "false" ]
 }
 
-# The VAT notice is part of the pending legal pass. Its look may change, its
-# wording may not.
+# The wording of the VAT notice is a text in the shop's database, written by
+# tools/shopware/sync/pickup-only.json. A second one in the theme would hide
+# which of the two shows.
 @test "the theme leaves the wording of the VAT notice alone" {
     for f in "$SNIPPET_EN" "$SNIPPET_DE"; do
         run jq -r '.footer // empty' "$f"

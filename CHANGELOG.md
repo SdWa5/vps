@@ -71,6 +71,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.124.4] - 2026-12-24
+
+### Added
+
+- `tests/shopware-sync.bats`: the tracked record files, and the footer's link to the payment page
+
+### Changed
+
+- sdwa5.org offers payment on pickup only, its price note says that there is no VAT and no shipping cost, and the
+  cart shows no delivery period (`tools/shopware/sync/pickup-only.json`)
+- `docs/shopware/shop-config.md`, `infrastructure.md` and `theme.md`: payment method, price note and cart setting
+- `docs/shopware/TODO.md`: item 5.4 names the two settings a preorder run needs
+
 ## [1.124.3] - 2026-12-24
 
 ### Changed

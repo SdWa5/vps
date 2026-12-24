@@ -307,14 +307,10 @@ Items marked `(internal)` are tracked outside this repository.
       is enough: ca. 2 GB RAM available, swap unused and 44 GB disk free on 2026-12-22. Order sooner once less than
       1 GB RAM or 20 GB disk stays free. Sequence: written move plan; order; move, with the new address
       in `tools/dns/dnsconfig.js`, and check; cancel this server; GitLab
-13. **finish the move of sdwa5.org's DNS to deSEC, host it ourselves later** ([docs/dns.md](docs/dns.md))
-    (priority medium). The records are code since 1.113.0, and deSEC's name servers answer since 2026-12-23.
-    1. the owner enters deSEC's DNSSEC values at Squarespace, on 2026-12-24 at the earliest
-       ([steps](docs/dns.md#dnssec-entry-at-squarespace)). Its help names that entry for domains at
-       "Squarespace Domains, LLC", and `sdwa5.org` is at "Squarespace Domains II LLC". If Squarespace refuses it, the
-       name servers go back within the four weeks that deSEC allows
-    2. (internal)
-    3. self-hosting stays the later goal: an authoritative server with an API on the VPS such as PowerDNS, which
+13. **host the DNS of sdwa5.org ourselves later** ([docs/dns.md](docs/dns.md)) (priority medium). The move to deSEC
+    is finished since 2026-12-24.
+    1. (internal)
+    2. self-hosting stays the later goal: an authoritative server with an API on the VPS such as PowerDNS, which
        DNSControl can write to as well. It needs a secondary name server off the VPS, because otherwise a dead VPS also
        takes down the MX lookup for the Google Workspace mail. Port 53 over udp and tcp opens on the firewall, and the
        server answers authoritatively only and with response rate limiting

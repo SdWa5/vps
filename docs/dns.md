@@ -33,13 +33,22 @@ These points come from its [terms](https://desec.io/terms/).
 
 ## DNSSEC entry at Squarespace
 
-The entry (DS record) names the key that deSEC signs with. A wrong one makes the domain unreachable
-for everybody whose resolver checks DNSSEC. After a change of name servers wait at least a day, until
-every resolver asks deSEC.
+The entry (DS record) names the key that deSEC signs with. The registry has it since 2026-12-24. A
+wrong one makes the domain unreachable for everybody whose resolver checks DNSSEC.
 
-1. Copy the DS values from deSEC's setup instructions to Squarespace, under "DNS", "DNSSEC", "Add
-   record".
-2. Press "Re-check delegation" at deSEC, which has to report "Secure".
+To enter it again, for example after deSEC changed its key:
+
+1. After a change of name servers wait at least a day, until every resolver asks deSEC.
+2. Copy the DS values from deSEC's setup instructions to Squarespace, under "DNS", "DNSSEC", "Add
+   record". The value with digest type 2 is enough.
+3. Compare what the registry received. Its name servers publish it some minutes later.
+
+   ```bash
+   curl -s https://rdap.publicinterestregistry.org/rdap/domain/sdwa5.org | jq .secureDNS
+   ```
+
+4. deSEC checks the entry once a day and then reports "Secure". Its button "Re-check delegation"
+   does it at once.
 
 ## When the health check reports `dnssec`
 
@@ -54,8 +63,8 @@ reject the domain, everybody behind a resolver that checks DNSSEC loses the site
 
 ## Back to Squarespace's name servers
 
-1. Delete the DNSSEC entry if there is one and wait a day, because a resolver that still knows it
-   rejects unsigned answers.
+1. Delete the DNSSEC entry and wait a day, because a resolver that still knows it rejects unsigned
+   answers.
 2. Compare the records at Squarespace with `dnsconfig.js`. Changes since 2026-12-23 are only in the
    file.
 3. Choose "Use Squarespace nameservers" under "DNS", "Domain Nameservers".

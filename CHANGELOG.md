@@ -35,12 +35,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `docs/dns.md`: the DNSSEC entry is at the registry, and how to compare it there
 - `docs/dolibarr.md`, `tools/dolibarr/sync-pm.sh`: an agent may write the text and status of an existing ticket
 - `docs/dns.md`: deSEC's name servers answer for sdwa5.org since 2026-12-23. The finished move steps are gone, the
   DNSSEC entry and the way back stay
 - `docs/dns.md`: the token may create the domain, so `sync.sh --apply` sets up everything at deSEC
 - `TODO.md`, `docs/docs-site.md`: a new name is a line in `dnsconfig.js`, no hand entry at Squarespace
-- `TODO.md`: item 13 keeps the DNSSEC entry and self-hosting
+- `TODO.md`: item 13 keeps self-hosting, the move to deSEC is finished
 - `docs/jami.md`: link only a fresh peer; cleanup of a second device from a relink
 - `TODO.md`: item 47 names the link routes next to signup as what the Caddy 404 must lock
 - `TODO.md`: item 12 records GitLab CE as the self-hosted git choice; the host decision stays open

@@ -66,6 +66,7 @@ VAULTWARDEN_RELEASE_API="${VAULTWARDEN_RELEASE_API:-https://api.github.com/repos
 # happened with 1.37.3 on 2026-09-13. Warning after it means a WARN says the updater is not working,
 # which is the only version of this alert anybody can act on.
 VAULTWARDEN_DRIFT_GRACE_HOURS="${VAULTWARDEN_DRIFT_GRACE_HOURS:-26}"
+SHOPWARE_RELEASE_API="${SHOPWARE_RELEASE_API:-https://repo.packagist.org/p2/shopware/core.json}"
 FIREWALL_PORTS="${FIREWALL_PORTS:-22 80 443}"
 # unattended-upgrades schedules a required reboot for 04:00 Europe/Berlin, by decision of 2026-11-12.
 # Keep warning while the marker exists, so a reboot that never happens remains visible.
@@ -562,6 +563,41 @@ check_vaultwarden_version() {
     fi
 }
 
+# Shopware moves only when somebody starts tools/shopware/update.sh, so this check says when there is a reason to.
+# It stays on the running line, such as 6.7, because the script takes no new major version either. It asks
+# Packagist, which is where the script's composer update finds the versions.
+check_shopware_version() {
+    local running line newest
+
+    # The tag is <core version>-<build> (docs/shopware/image.md), so the shop itself is not asked.
+    running="$(docker inspect -f '{{.Config.Image}}' shopware 2>/dev/null \
+        | sed -nE 's/^.*:([0-9]+(\.[0-9]+){3})-[0-9]+$/\1/p')"
+    if [[ -z "$running" ]]; then
+        printf 'WARN\tCould not determine the running Shopware version\n'
+        return
+    fi
+    line="${running%.*.*}"
+
+    # A release candidate has a suffix, such as v6.7.0.0-rc1, and does not match.
+    newest="$(curl -fsS --compressed --max-time 20 "$SHOPWARE_RELEASE_API" 2>/dev/null \
+        | grep -oE "\"version\":\"v?${line//./\\.}(\.[0-9]+){2}\"" \
+        | grep -oE '[0-9]+(\.[0-9]+){3}' \
+        | sort -V | tail -1)"
+
+    # Packagist being unreachable is not a server fault, the same as GitHub above.
+    if [[ -z "$newest" ]]; then
+        printf 'OK\tShopware %s running, newest release could not be checked\n' "$running"
+        return
+    fi
+
+    if [[ "$(printf '%s\n%s\n' "$running" "$newest" | sort -V | tail -1)" == "$running" ]]; then
+        printf 'OK\tShopware %s is current (newest %s)\n' "$running" "$newest"
+    else
+        printf 'WARN\tShopware %s is behind %s. On the workstation run tools/shopware/update.sh prepare, then live (docs/shopware/image.md#updates)\n' \
+            "$running" "$newest"
+    fi
+}
+
 # ---------------------------------------------------------------------------
 # Alert state and backoff
 # ---------------------------------------------------------------------------
@@ -719,6 +755,7 @@ run_checks() {
     emit accounts              "$("$ACCOUNT_CHECK" 2>/dev/null)"
     emit sandbox               "$("$SANDBOX_CHECK" 2>/dev/null)"
     emit vaultwarden_version   "$(check_vaultwarden_version)"
+    emit shopware_version      "$(check_shopware_version)"
     emit git_remote            "$(check_git_remote)"
     emit reboot                "$(check_reboot)"
 }

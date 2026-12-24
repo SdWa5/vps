@@ -639,3 +639,10 @@ Items marked `(internal)` are tracked outside this repository.
 66. (proposal) **Dependabot names an assignee for every proposal**, through `assignees` in all five entries of
     [.github/dependabot.yml](.github/dependabot.yml). GitHub notifies those who watch the repository or take part in
     a pull request, and an assignee takes part
+67. (proposal) **`vps-health.sh` backs off for alerts that name an age**
+    ([docs/monitoring.md](docs/monitoring.md#health-check)). `fingerprint` hashes the whole message, so "snapshot is
+    30h old" is a new problem an hour later and mails every hour instead of after 1, 2, 4, 8, 16 and 30 days. This
+    concerns `backup`, `vaultwarden_db_backup`, `shopware_tasks` and `vaultwarden_version`. Measured on 2026-12-24
+    with the test stubs: three hourly runs with an old Vaultwarden sent three mails
+    1. hash the message without its ages, such as `30h`
+    2. a test with two hourly runs of a stale backup

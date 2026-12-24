@@ -644,3 +644,11 @@ Items marked `(internal)` are tracked outside this repository.
     with the two slowest files cut into three and four groups, the whole suite took ca. 2 minutes on a workstation
     1. `bats --jobs`, which needs GNU `parallel` in the image
     2. a check that every relative link in a tracked Markdown file has a target, as `docs.yml` of `SdWa5/docs` has one
+69. **host the browser builder of `SdWa5/3d`** (owner, 2026-12-24), SCN-14 in the
+    [TODO of sdwa5-3d](https://github.com/SdWa5/3d/blob/main/TODO.md). It waits for the builder's first
+    version. (proposal) It needs here:
+    1. `3d.sdwa5.org` as the address, with its record in `tools/dns/dnsconfig.js`
+    2. pages and models as static files, pulled like the docs ([docs/docs-site.md](docs/docs-site.md)). Blender never
+       runs on this host
+    3. one small PHP container for the stability and overlap checks. Measure its memory first, because about 2 GB are
+       available (item 12)

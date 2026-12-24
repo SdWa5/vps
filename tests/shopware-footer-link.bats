@@ -60,6 +60,15 @@ written() {
     written | grep -q '^DELETE /api/_action/cache'
 }
 
+@test "in a column without a stored order the link goes after the last one of the answer" {
+    jq '(.data[] | select(.id == "erp") | .afterCategoryId) = null' "$STUB_SW_DIR/_api_search_category" \
+        > "$BATS_TEST_TMPDIR/unordered"
+    mv "$BATS_TEST_TMPDIR/unordered" "$STUB_SW_DIR/_api_search_category"
+    footer_link Admin Docs https://docs.example --apply
+    [ "$status" -eq 0 ]
+    [ "$(written | sed -n 's|^POST /api/category ||p' | jq -r .afterCategoryId)" = vault ]
+}
+
 @test "an address the column already links is left alone" {
     footer_link Admin Accounts https://erp.example --apply
     [ "$status" -eq 0 ]

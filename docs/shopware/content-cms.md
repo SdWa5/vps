@@ -150,7 +150,7 @@ correct bare-UUID null-scope defaults. See [cookie-consent.md](cookie-consent.md
 ## Footer
 
 - **Footer navigation** (`footerCategoryId`, rendered as columns): **Follow Us** (Facebook,
-  Instagram, YouTube), **Admin** (ERP erp.sdwa5.org, Vault vault.sdwa5.org)
+  Instagram, YouTube), **Admin** (Vault vault.sdwa5.org, Docs docs.sdwa5.org, ERP erp.sdwa5.org)
 - **Footer service navigation** (`serviceCategoryId`, rendered as a flat bottom-bar link row):
   Rechtliches — Impressum, Datenschutz, AGB, Widerrufsrecht
 - **Contact column**: shop@sdwa5.org + link to /Requests-Contact/ (via `footer.serviceHotline*` snippets — default "

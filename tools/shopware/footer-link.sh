@@ -72,9 +72,10 @@ fi
 
 sw_report add "$NAME in $COLUMN, opens $URL"
 if (( APPLY )); then
-    # Each link names the one before it, so the last is the one that no other names.
+    # Each link names the one before it, so the last is one that no other names. Links without a
+    # stored order all qualify, and the shop shows them in the order of the answer.
     sw_write_ok "$(sw_api POST /category "$(jq -c --arg column "$column" --arg name "$NAME" --arg url "$URL" '{
-        parentId: $column, afterCategoryId: ([.[].id] - [.[].afterCategoryId])[0], type: "link", name: $name,
+        parentId: $column, afterCategoryId: ([.[].id] - [.[].afterCategoryId])[-1], type: "link", name: $name,
         linkType: "external", externalLink: $url, linkNewTab: true, active: true, visible: true}' <<<"$links")")" \
         "the link $NAME"
     sw_write_ok "$(sw_api DELETE /_action/cache)" "cache clear"

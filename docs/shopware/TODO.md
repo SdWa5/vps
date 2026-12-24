@@ -97,9 +97,6 @@
         3. (proposal) Jami: what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
            always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
            Jami ID or username goes on the page, decided by the owner on 2026-11-17
-    5. add docs.sdwa5.org to the footer, requested on 2026-12-23: run the two commands of
-       [content-cms.md](content-cms.md#footer) on a machine that holds the shop's API access, check the footer in both
-       languages and add the link to the list there
 10. Apply the legal-page wording fixes from the 2026-07-22 review before editing the live
     Datenschutz, AGB, Impressum and Widerrufsrecht CMS pages. **The review itself lives in Google
     Drive and deliberately not here**, decided 2026-09-13: it is a dated, itemised list of gaps on a

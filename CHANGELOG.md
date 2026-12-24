@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `docs/docs-site.md`: how to tell a clean link scan from one that did not reach the site
 - `docs/dolibarr.md`: a change to existing tickets gets a small spec of its own
+- `TODO.md`: item 67 proposes reminders with a backoff for alerts that name an age
 - `TODO.md`: item 66 proposes an assignee for Dependabot proposals
 - `TODO.md`: item 65 proposes `sync-pm.sh --pull`
 - `TODO.md`: item 12 proposes when to order the replacement server
@@ -61,6 +62,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.122.0] - 2026-12-24
+
+### Added
+
+- `monitoring/vps-health.sh`: `shopware_version` mails when Packagist lists a newer release of the running
+  Shopware line
 
 ## [1.121.0] - 2026-12-24
 

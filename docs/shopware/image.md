@@ -205,7 +205,8 @@ tools/shopware/update.sh live      # merge the rehearsed update and deploy it
 ```
 
 `composer.json` names a range for every package and `composer.lock` pins the exact version, so nothing moves until
-`prepare` runs.
+`prepare` runs. The host's health check mails when a newer Shopware is out
+([monitoring.md](../monitoring.md#health-check)).
 
 - **`prepare`** works in a worktree of its own on the newest `main`, `~/.cache/sdwa5-shopware-update`. It takes the
   newest digest of both `FROM` lines, runs `composer update` and raises the tag. The repository's checks on the

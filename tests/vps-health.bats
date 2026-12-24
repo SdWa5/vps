@@ -31,6 +31,7 @@ setup() {
     [[ "$output" == *"dnssec"* ]]
     [[ "$output" == *"caddy"* ]]
     [[ "$output" == *"vaultwarden_version"* ]]
+    [[ "$output" == *"shopware_version"* ]]
     [[ "$output" == *"accounts"* ]]
     [ "$(mail_count)" -eq 0 ]
 }
@@ -502,6 +503,41 @@ Container started." health
 @test "a nonsense release tag is treated as no answer, not as drift" {
     STUB_VW_VERSION=1.36.0 STUB_GITHUB_JSON='{"tag_name":"nightly"}' STUB_GITHUB_TAG="" health
     [ "$(mail_count)" -eq 0 ]
+}
+
+@test "a Shopware behind the newest release of its line warns and names the command" {
+    STUB_SHOPWARE_RELEASES="v6.7.18.0 v6.7.17.1 v6.6.10.34" health
+    [ "$(mail_count)" -eq 1 ]
+    [[ "$(mail_body)" == *"[WARN] shopware_version: Shopware 6.7.17.1 is behind 6.7.18.0"* ]]
+    [[ "$(mail_body)" == *"tools/shopware/update.sh prepare"* ]]
+}
+
+@test "the newest Shopware version decides, not the first or the longest one" {
+    STUB_SHOPWARE_RELEASES="v6.7.9.2 v6.7.17.1 v6.7.17.0" health
+    [ "$(mail_count)" -eq 0 ]
+    STUB_SHOPWARE_RELEASES="v6.7.9.2 v6.7.17.2 v6.7.17.1" health
+    [[ "$(mail_body)" == *"6.7.17.1 is behind 6.7.17.2."* ]]
+}
+
+@test "a release candidate or another line of Shopware is no update" {
+    export STUB_SHOPWARE_RELEASES="v6.8.0.0 v6.7.18.0-rc1 v6.7.17.1 v6.6.10.34"
+    health
+    [ "$(mail_count)" -eq 0 ]
+    health --dry-run
+    [[ "$output" == *"Shopware 6.7.17.1 is current (newest 6.7.17.1)"* ]]
+}
+
+@test "an unreachable Packagist does not alert" {
+    health
+    [ "$(mail_count)" -eq 0 ]
+    health --dry-run
+    [[ "$output" == *"Shopware 6.7.17.1 running, newest release could not be checked"* ]]
+}
+
+@test "an image tag without a Shopware version warns rather than staying silent" {
+    STUB_SHOPWARE_IMAGE="dockware/shopware:latest" health
+    [ "$(mail_count)" -eq 1 ]
+    [[ "$(mail_body)" == *"Could not determine the running Shopware version"* ]]
 }
 
 @test "a multi-line check message cannot become extra checks" {

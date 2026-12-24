@@ -41,6 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `tests/storefront/layout.spec.ts`: a page may take 2 minutes to load, because the Gallery is 11 MB large
 - `docs/shopware/TODO.md`: item 5.4 points to items 5.3 and 10
 - `docs/shopware/shop-config.md`: the active payment and shipping methods
 - `docs/dns.md`: the DNSSEC entry is at the registry, and how to compare it there

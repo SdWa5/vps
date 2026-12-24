@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `README.md`: how to run the storefront suite over a slow line
+- `docs/shopware/TODO.md`: item 14 gets the load time of the Gallery over a slow line
 - `TODO.md`: item 68 proposes faster tests and a check of relative links
 - `docs/docs-site.md`: how to tell a clean link scan from one that did not reach the site
 - `docs/dolibarr.md`: a change to existing tickets gets a small spec of its own

@@ -305,6 +305,10 @@ places a guest order with invented data and runs only against `localhost`. The s
 not part of `tests/run.sh` or CI. Run it after a theme or policy deploy, or against the mirror before
 one.
 
+On a slow line, pass `--workers=1 --timeout=120000`, because the Gallery is 11 MB large. Start and stop no
+container during a run. Chromium then aborts open requests with `ERR_NETWORK_CHANGED`, and a page without its
+stylesheet fails its test.
+
 ## Licence
 
 Two licences, because this repository is part tooling and part writing.

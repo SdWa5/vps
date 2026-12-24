@@ -115,4 +115,5 @@
 14. (proposal) **Small versions of the large pictures**. `/Gallery/` transfers 11.0 MB, 10.7 MB of it in 13 pictures of up
     to 2.9 MB, at 1280 px as well as at 390 px width, measured on the mirror on 2026-12-24. All nine media files over
     1 MB have no thumbnail at all, so a phone loads the original. Find out why, presumably a media folder without
-    thumbnail sizes, then run `media:generate-thumbnails` on the mirror and measure again
+    thumbnail sizes, then run `media:generate-thumbnails` on the mirror and measure again. Over a slow line the live
+    page took 18 to 34 s on 2026-12-24, longer than the 30 s that a test of `tests/storefront` has

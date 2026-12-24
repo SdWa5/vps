@@ -60,6 +60,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.117.1] - 2026-12-24
+
+### Changed
+
+- `docs/shopware/content-cms.md`: the footer links docs.sdwa5.org. Its TODO item is gone
+- `docs/shopware/admin-api.md`: one integration per machine, and where the scripts read the key
+
+### Fixed
+
+- `tools/shopware/footer-link.sh`: a new link comes last in a column whose links have no stored order
+
 ## [1.117.0] - 2026-12-23
 
 ### Added

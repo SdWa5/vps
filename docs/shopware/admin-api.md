@@ -17,7 +17,14 @@ curl -s https://sdwa5.org/api/product \
 ## Integration (client credentials grant)
 
 Integration "Claude MCP" (admin=true) registered in `~/.claude.json` (project scope) as `shopware-admin-mcp`
-MCP server.
+MCP server. Each machine gets an integration of its own, so one key can be withdrawn alone. A machine without the
+MCP server keeps the same structure in a file of mode 600 and names it for the scripts of `tools/shopware/`:
+
+```bash
+export SHOPWARE_MCP_CONFIG=~/.config/sdwa5-shopware-api.json
+```
+
+A new integration is created in the admin under Settings, Integrations. Its secret is shown only until it is saved.
 
 ```bash
 TOKEN=$(curl -s -X POST https://sdwa5.org/api/oauth/token \

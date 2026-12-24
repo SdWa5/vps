@@ -61,6 +61,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.120.0] - 2026-12-24
+
+### Added
+
+- `tools/sandbox/sandbox.sh create` ties the account's user manager to `sdwa5-firewall` and reserves the ports of
+  Caddy's upstreams
+
+### Changed
+
+- `tools/sandbox/sandbox.sh create` restarts the firewall before it enables linger
+- `Caddyfile`: every upstream is named `127.0.0.1`
+- `docs/maintenance.md`: the firewall restart after a Docker upgrade also restarts the sandbox daemons
+
 ## [1.119.2] - 2026-12-24
 
 ### Fixed

@@ -14,6 +14,7 @@ uid 165568, and restic's snapshot holds the home without the image store. The to
 | Home | `/opt/docker/sandbox/<name>`, mode 0700; `/opt/docker/sandbox` is 0711 and git-ignored |
 | Daemon | Docker's rootless `dockerd` as the account's systemd user unit `docker.service`, with Docker's defaults (slirp4netns, `--disable-host-loopback`, builtin port driver); linger keeps it running without a login |
 | Limits | `/etc/systemd/system/user-<uid>.slice.d/50-sandbox.conf`: `MemoryMax`, `TasksMax`, `CPUQuota` |
+| Start and ports | `/etc/systemd/system/user@<uid>.service.d/50-sandbox.conf`: the account's user manager requires `sdwa5-firewall` and starts after it, and nothing below it, containers included, may bind the ports of Caddy's upstreams in the root daemon (`SocketBindDeny=`) |
 | Compose file | tracked at `projects/<name>/docker-compose.yml`; the home is its project directory, so relative bind mounts land in the home |
 | Data | bind mounts in the home, owned by the account's subuids (container uid n is host uid `subuid_start + n - 1`, container root is the account) |
 
@@ -38,6 +39,11 @@ network namespace, and locally originated traffic never passes `DOCKER-USER`. So
 (`hardening/firewall/sdwa5-firewall.sh`) sends every packet of a sandbox account's uid and subuid
 range through `SANDBOX-OUT` and `SANDBOX-POLICY` in `OUTPUT`. The subuid range is matched too,
 because the account can give its own processes a subuid through `newuidmap`.
+
+**A firewall restart restarts every sandbox.** systemd stops the account's user manager with its containers, at
+most 2 minutes, runs the firewall script and starts the user manager again. If the script fails, the sandboxes stay
+off, and after the repair `systemctl start user@<uid>` brings each back. Commands through `sandbox.sh run` are
+root's own and run outside that unit.
 
 `prepare-host` closed every git-ignored path and `.git` of `/opt/docker` to "other" (`chmod o-rwx`,
 not recursive). Bind mounts resolve as root, so no container noticed. Tracked files stay readable,
@@ -105,11 +111,11 @@ A command that reads stdin (`ssh`, `docker exec`) inside a heredoc script needs 
 swallows the rest of the script.
 
 **A Docker engine upgrade** upgrades `docker-ce-rootless-extras` to the same version
-([maintenance.md](maintenance.md)) and then restarts each sandbox daemon:
-`systemctl --user --machine=<name>@ restart docker`.
+([maintenance.md](maintenance.md)). The firewall restart that follows it restarts each sandbox daemon too.
 
 **Removing a sandbox** is done by hand: stop its containers,
 `systemctl --user --machine=<name>@ disable --now docker`, `loginctl disable-linger <name>`,
-`userdel <name>`, delete `/etc/systemd/system/user-<uid>.slice.d/50-sandbox.conf`, `systemctl
-daemon-reload`, `systemctl restart sdwa5-firewall`, and remove the home from inside the daemon's
-namespace before the daemon stops, or as root after looking at it.
+`userdel <name>`, delete `50-sandbox.conf` in `/etc/systemd/system/user-<uid>.slice.d` and
+`/etc/systemd/system/user@<uid>.service.d`, `systemctl daemon-reload`, `systemctl restart
+sdwa5-firewall`, and remove the home from inside the daemon's namespace before the daemon stops, or as
+root after looking at it.

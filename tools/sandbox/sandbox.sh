@@ -18,9 +18,10 @@
 #                 /opt/docker/sandbox (0711), and closes every git-ignored path
 #                 and .git of /opt/docker to "other" (chmod o-rwx, not recursive).
 #   create        adds the account NAME with home /opt/docker/sandbox/NAME (0700)
-#                 and its own subuid range, limits its user slice, enables linger,
-#                 installs Docker's rootless daemon as its user unit with Docker's
-#                 defaults and reloads the firewall, which then filters its uids.
+#                 and its own subuid range, limits its user slice, ties its user
+#                 manager to the firewall unit, restarts the firewall, which then
+#                 filters its uids, enables linger and installs Docker's rootless
+#                 daemon as its user unit with Docker's defaults.
 #   run           runs COMMAND as the account, in its home, with its DOCKER_HOST.
 #   compose       docker compose for projects/NAME/docker-compose.yml, with the
 #                 home as project directory, so relative volumes land there.
@@ -169,15 +170,27 @@ MemoryMax=$memory
 TasksMax=$tasks
 CPUQuota=$((cpus * 100))%
 "
+    # The account runs only behind a loaded firewall: it starts after it, stays
+    # off when it fails, and stops while a restart rebuilds the chains. The ports
+    # are those of Caddy's upstreams in the root daemon, see tests/caddyfile.bats.
+    write_root_file "$SYSTEMD_DIR/user@$uid.service.d/50-sandbox.conf" "# Written by tools/sandbox/sandbox.sh, see docs/sandbox.md.
+[Unit]
+Requires=sdwa5-firewall.service
+After=sdwa5-firewall.service
+
+[Service]
+SocketBindDeny=tcp:8000-8002
+SocketBindDeny=tcp:8006-8007
+"
     run_step systemctl daemon-reload
+    # The firewall reads the group on start, so the new uid and range get filtered.
+    run_step systemctl restart sdwa5-firewall
     run_step loginctl enable-linger "$name"
     if (( ! DRY_RUN )); then
         wait_for_user_bus "$SANDBOX_RUN_DIR/$uid/bus"
     fi
     run_step as_sandbox "$name" env DBUS_SESSION_BUS_ADDRESS="unix:path=$SANDBOX_RUN_DIR/$uid/bus" \
         dockerd-rootless-setuptool.sh install
-    # The firewall reads the group on start, so the new uid and range get filtered.
-    run_step systemctl restart sdwa5-firewall
 
     if (( ! DRY_RUN )); then
         security_options="$(as_sandbox "$name" docker info --format '{{json .SecurityOptions}}')"

@@ -76,6 +76,44 @@ site_block() {
     ! grep -qE '8443|tls_insecure_skip_verify' <<<"$block" || false
 }
 
+# The ports of the upstreams in use, one per line.
+upstream_ports() {
+    grep -oE '^[^#]*(reverse_proxy|import paperless) [^ ]+:[0-9]+' "$REPO_ROOT/Caddyfile" | grep -oE '[0-9]+$'
+}
+
+# The ports a sandbox project publishes itself, one per line.
+sandbox_ports() {
+    grep -hoE '"127\.0\.0\.1:[0-9]+:' "$REPO_ROOT"/projects/*/docker-compose.yml | cut -d: -f2
+}
+
+# Succeeds when a sandbox account may not bind the port.
+is_reserved() {
+    local range
+    for range in $(sed -n 's/^SocketBindDeny=tcp://p' "$REPO_ROOT/tools/sandbox/sandbox.sh"); do
+        if (( $1 >= ${range%-*} && $1 <= ${range#*-} )); then
+            return 0
+        fi
+    done
+    return 1
+}
+
+@test "every upstream is named by its IPv4 loopback address" {
+    [ "$(upstream_ports | wc -l)" -ge 5 ]
+    ! grep -E '^[^#]*(reverse_proxy|import paperless) .*localhost' "$REPO_ROOT/Caddyfile" || false
+}
+
+@test "the upstream ports are reserved in a sandbox, and a sandbox's own ports are not" {
+    local port own
+    own="$(sandbox_ports)"
+    [ -n "$own" ]
+    for port in $(upstream_ports); do
+        grep -qx "$port" <<<"$own" || is_reserved "$port" || { echo "$port is not reserved"; return 1; }
+    done
+    for port in $own; do
+        ! is_reserved "$port" || { echo "$port is reserved but published by a sandbox"; return 1; }
+    done
+}
+
 @test "docs.sdwa5.org tells crawlers not to index or follow its pages" {
     local block
     block="$(site_block docs.sdwa5.org)"

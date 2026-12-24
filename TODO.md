@@ -636,3 +636,6 @@ Items marked `(internal)` are tracked outside this repository.
        UI meanwhile is not overwritten
     3. tests for both in `tests/dolibarr-sync-pm.bats`
     4. delete the full `pm-spec.json` in the working tree that still holds one, since small specs replace it
+66. (proposal) **Dependabot names an assignee for every proposal**, through `assignees` in all five entries of
+    [.github/dependabot.yml](.github/dependabot.yml). GitHub notifies those who watch the repository or take part in
+    a pull request, and an assignee takes part

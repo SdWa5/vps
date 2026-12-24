@@ -1,0 +1,92 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "Hardware, introduction, who built the enclosures, en",
+      "slot": "019f14287889719aaa533225b8a2d1f9",
+      "lang": "en",
+      "old": "All enclosures are DIY or custom-commissioned.",
+      "new": "All enclosures are self-built except two original Tecnare tops."
+    },
+    {
+      "label": "Hardware, introduction, who built the enclosures, de",
+      "slot": "019f14287889719aaa533225b8a2d1f9",
+      "lang": "de",
+      "old": "Alle Gehäuse sind DIY oder in Auftrag gefertigt.",
+      "new": "Bis auf zwei originale Tecnare-Tops sind alle Gehäuse Eigenbau."
+    },
+    {
+      "label": "Hardware, Folded Horn Hybrid row, quantity, en",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "en",
+      "old": "<td>MrFlexy SMPS</td><td>14</td>",
+      "new": "<td>MrFlexy SMPS</td><td>12 (self-built)</td>"
+    },
+    {
+      "label": "Hardware, Folded Horn Hybrid row, quantity, de",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "de",
+      "old": "<td>MrFlexy SMPS</td><td>14</td>",
+      "new": "<td>MrFlexy SMPS</td><td>12 (Eigenbau)</td>"
+    },
+    {
+      "label": "Hardware, Folded Horn Hybrid row, drivers, en",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "en",
+      "old": "<td>18Sound 18NLW9601 ×6 + 18NLW9600 ×8</td>",
+      "new": "<td>18Sound 18NLW9601 ×4 + 18NLW9600 ×8</td>"
+    },
+    {
+      "label": "Hardware, Folded Horn Hybrid row, drivers, de",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "de",
+      "old": "<td>18Sound 18NLW9601 ×6 + 18NLW9600 ×8</td>",
+      "new": "<td>18Sound 18NLW9601 ×4 + 18NLW9600 ×8</td>"
+    },
+    {
+      "label": "Hardware, 2-way 15-inch row, quantity, en",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "en",
+      "old": "<td>18Sound</td><td>2</td>",
+      "new": "<td>18Sound</td><td>2 (self-built)</td>"
+    },
+    {
+      "label": "Hardware, 2-way 15-inch row, quantity, de",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "de",
+      "old": "<td>18Sound</td><td>2</td>",
+      "new": "<td>18Sound</td><td>2 (Eigenbau)</td>"
+    },
+    {
+      "label": "Hardware, Achenbach row, quantity, en",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "en",
+      "old": "<td>Achenbach</td><td>4</td>",
+      "new": "<td>Achenbach</td><td>6 (self-built)</td>"
+    },
+    {
+      "label": "Hardware, Achenbach row, quantity, de",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "de",
+      "old": "<td>Achenbach</td><td>4</td>",
+      "new": "<td>Achenbach</td><td>6 (Eigenbau)</td>"
+    },
+    {
+      "label": "Hardware, SKRAM row, quantity, en",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "en",
+      "old": "<td>2 (2 more in production, 6 planned)</td>",
+      "new": "<td>2 (self-built; 2 more in production, 6 planned)</td>"
+    },
+    {
+      "label": "Hardware, SKRAM row, quantity, de",
+      "slot": "019f1428799a725d97adfa374688c8d5",
+      "lang": "de",
+      "old": "<td>2 (2 weitere in Produktion, geplant 6)</td>",
+      "new": "<td>2 (Eigenbau; 2 weitere in Produktion, geplant 6)</td>"
+    }
+  ]
+}

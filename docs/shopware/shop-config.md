@@ -11,7 +11,8 @@
   seat moves: the registered Sitz is still Ostermiething and only the postal address changed.
   See the parent repo's
   [`docs/organization.md`](https://github.com/SdWa5/docs/blob/main/docs/organization.md).
-- Email: shop@sdwa5.org
+- Email: info@sdwa5.org is the main contact on every page. shop@sdwa5.org is only for orders: the order mails come
+  from it and the Widerrufsrecht page names it
 - Language: English primary, German enabled in storefront SC
 - Single domain sdwa5.org with language switcher (no separate de.sdwa5.org)
 

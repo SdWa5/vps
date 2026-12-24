@@ -195,7 +195,7 @@ The payment and shipping page has no address of its own and no entry in the navi
   Instagram, YouTube), **Admin** (Vault vault.sdwa5.org, Docs docs.sdwa5.org, ERP erp.sdwa5.org)
 - **Footer service navigation** (`serviceCategoryId`, rendered as a flat bottom-bar link row):
   Rechtliches — Impressum, Datenschutz, AGB, Widerrufsrecht
-- **Contact column**: shop@sdwa5.org + link to /Requests-Contact/, in German to /de/Booking-Kontakt/ (via
+- **Contact column**: info@sdwa5.org + link to /Requests-Contact/, in German to /de/Booking-Kontakt/ (via
   `footer.serviceHotline*` snippets — default "Service hotline" block repurposed)
 
 `tools/shopware/footer-link.sh` adds an external link to the end of a column. It shows what it would do until it gets

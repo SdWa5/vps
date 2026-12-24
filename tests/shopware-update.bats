@@ -92,7 +92,10 @@ case "$*" in
     'buildx imagetools inspect '*) printf '%s\n' "$DIGEST" ;;
     *'.RootFS.Layers'*)
         if [[ -e "$BATS_TEST_TMPDIR/built-from-commit" ]]; then echo "${LAYERS_AFTER_COMMIT:-layers}"; else echo layers; fi ;;
-    'image ls '*) printf 'localhost/sdwa5-shopware:%s\n' 6.7.17.1-1 6.7.9.0-1 6.7.18.0-1 6.7.10.0-2 ;;
+    'image ls --digests '*' registry.test/cli')
+        printf '%s registry.test/cli@%s\n' '<none>' "$DIGEST" '<none>' sha256:old latest sha256:tagged ;;
+    'image ls '*' localhost/sdwa5-shopware')
+        printf 'localhost/sdwa5-shopware:%s\n' 6.7.17.1-1 6.7.9.0-1 6.7.18.0-1 6.7.10.0-2 ;;
 esac
 STUB
     cat > "$BATS_TEST_TMPDIR/bin/ssh" << 'STUB'
@@ -283,6 +286,14 @@ sdwa5/test 1.3.0
     prepared
     run update live
     grep -qx 'docker image rm localhost/sdwa5-shopware:6.7.9.0-1 localhost/sdwa5-shopware:6.7.10.0-2' "$CALLS"
+}
+
+@test "live removes the untagged base images of earlier builds" {
+    prepared
+    run update live
+    [ "$status" -eq 0 ]
+    [ "$(grep -c '^docker image rm registry.test' "$CALLS")" -eq 1 ]
+    grep -qx 'docker image rm registry.test/cli@sha256:old' "$CALLS"
 }
 
 @test "live stops before the merge when the commit builds another image" {

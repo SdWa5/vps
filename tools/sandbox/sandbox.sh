@@ -191,6 +191,9 @@ SocketBindDeny=tcp:8006-8007
     fi
     run_step as_sandbox "$name" env DBUS_SESSION_BUS_ADDRESS="unix:path=$SANDBOX_RUN_DIR/$uid/bus" \
         dockerd-rootless-setuptool.sh install
+    # On an existing sandbox the firewall restart has restarted the daemon, and the
+    # setup tool leaves a starting one alone. The unit is Type=notify, so this waits.
+    run_step as_sandbox "$name" systemctl --user start docker.service
 
     if (( ! DRY_RUN )); then
         security_options="$(as_sandbox "$name" docker info --format '{{json .SecurityOptions}}')"

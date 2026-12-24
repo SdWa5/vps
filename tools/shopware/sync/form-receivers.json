@@ -1,0 +1,90 @@
+[
+    {
+        "entity": "cms_slot",
+        "action": "upsert",
+        "payload": [
+            {
+                "id": "019f14397f6670dc90505fdaab4e46f9",
+                "translations": {
+                    "en-GB": {
+                        "config": {
+                            "type": {
+                                "value": "contact",
+                                "source": "static"
+                            },
+                            "mailReceiver": {
+                                "value": [
+                                    "info@sdwa5.org"
+                                ],
+                                "source": "static"
+                            },
+                            "confirmationText": {
+                                "value": "Thanks — we'll be in touch soon.",
+                                "source": "static"
+                            }
+                        }
+                    },
+                    "de-DE": {
+                        "config": {
+                            "type": {
+                                "value": "contact",
+                                "source": "static"
+                            },
+                            "mailReceiver": {
+                                "value": [
+                                    "info@sdwa5.org"
+                                ],
+                                "source": "static"
+                            },
+                            "confirmationText": {
+                                "value": "Danke — wir melden uns bald.",
+                                "source": "static"
+                            }
+                        }
+                    }
+                }
+            },
+            {
+                "id": "019f143986847231943ca68363300073",
+                "translations": {
+                    "en-GB": {
+                        "config": {
+                            "type": {
+                                "value": "contact",
+                                "source": "static"
+                            },
+                            "mailReceiver": {
+                                "value": [
+                                    "info@sdwa5.org"
+                                ],
+                                "source": "static"
+                            },
+                            "confirmationText": {
+                                "value": "Thanks for your interest — we'll get back to you.",
+                                "source": "static"
+                            }
+                        }
+                    },
+                    "de-DE": {
+                        "config": {
+                            "type": {
+                                "value": "contact",
+                                "source": "static"
+                            },
+                            "mailReceiver": {
+                                "value": [
+                                    "info@sdwa5.org"
+                                ],
+                                "source": "static"
+                            },
+                            "confirmationText": {
+                                "value": "Danke für dein Interesse — wir melden uns.",
+                                "source": "static"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+]

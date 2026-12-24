@@ -98,6 +98,12 @@ sandbox() {
     [ "$firewall_line" -lt "$linger_line" ]
 }
 
+@test "create waits for the daemon after the setup tool" {
+    sandbox create chimodiazz --dry-run
+    [ "$status" -eq 0 ]
+    [[ "$output" == *$'dockerd-rootless-setuptool.sh install\nwould run: as_sandbox chimodiazz systemctl --user start docker.service'* ]]
+}
+
 @test "create refuses an account without a subordinate id range" {
     : > "$SUBGID_FILE"
     sandbox create chimodiazz --dry-run

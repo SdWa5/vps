@@ -45,6 +45,7 @@ docker run --rm -v "$REPO_ROOT:/mnt" -w /mnt "$CI_SHELLCHECK_IMAGE" -x \
     monitoring/account-check.sh \
     monitoring/shopware-worker.sh \
     monitoring/chimodiazz-deploy.sh \
+    monitoring/docs-deploy.sh \
     restic/entrypoint.sh \
     restic/backup.sh \
     hardening/firewall/sdwa5-firewall.sh \

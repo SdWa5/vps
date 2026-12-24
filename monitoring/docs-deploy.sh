@@ -19,7 +19,7 @@ export GIT_TERMINAL_PROMPT=0
 # The checkout under docs-src/, its repository and branch, and the one folder it needs.
 SOURCES=(
     "dsp SdWa5/dsp main docs"
-    "docs SdWa5/docs site sound-reinforcement"
+    "web SdWa5/docs web public"
 )
 SRC_ROOT="${DOCS_SRC_ROOT:-/opt/docker/docs-src}"
 LOCK_FILE="${DOCS_DEPLOY_LOCK:-/run/lock/docs-deploy.lock}"

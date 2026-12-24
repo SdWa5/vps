@@ -241,7 +241,6 @@ docs.sdwa5.org {
     import hide_server_headers
     import access_log docs.sdwa5.org
     header Strict-Transport-Security "max-age=31536000"
-    header X-Robots-Tag "noindex, nofollow"
     encode zstd gzip
 
     redir /dsp /dsp/ 308
@@ -252,6 +251,10 @@ docs.sdwa5.org {
     @repository path /files/* /tools/*
     redir @repository https://github.com/SdWa5/dsp/blob/main{path} 302
 
+    # These two have a page here.
+    redir /dsp/automation.md /software/dsp-editor/auto-eq/ 301
+    redir /dsp/protocol.md /software/dsp-editor/protocol/ 301
+
     handle_path /dsp/* {
         @markdown path *.md
         redir @markdown https://github.com/SdWa5/dsp/blob/main/docs{path} 302
@@ -259,16 +262,17 @@ docs.sdwa5.org {
         file_server
     }
 
-    redir /sound-reinforcement /sound-reinforcement/ 308
-    handle_path /sound-reinforcement/* {
-        # CI builds these pages with npm packages and nobody reads them before they are online. They need no script.
-        header Content-Security-Policy "script-src 'none'"
-        root * /opt/docker/docs-src/docs/sound-reinforcement
+    handle {
+        # CI builds these pages with npm packages and nobody reads them before they are online. So they load nothing
+        # from elsewhere and run no inline script. The search is WebAssembly.
+        header Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+        root * /opt/docker/docs-src/web/public
         file_server
     }
 
-    handle {
-        root * /opt/docker/docs-site
+    handle_errors {
+        root * /opt/docker/docs-src/web/public
+        rewrite * /404.html
         file_server
     }
 }

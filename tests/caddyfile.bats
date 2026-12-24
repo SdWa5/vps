@@ -114,10 +114,11 @@ is_reserved() {
     done
 }
 
-@test "docs.sdwa5.org tells crawlers not to index or follow its pages" {
+@test "docs.sdwa5.org leaves it to its pages which of them search engines may list" {
     local block
     block="$(site_block docs.sdwa5.org)"
-    grep -qF 'header X-Robots-Tag "noindex, nofollow"' <<<"$block"
+    [ -n "$block" ]
+    ! grep -qi 'X-Robots-Tag' <<<"$block" || false
 }
 
 @test "docs.sdwa5.org sends /dsp/ to the first page of SdWa5/dsp, which has no index page" {
@@ -126,18 +127,25 @@ is_reserved() {
     grep -qF 'redir /dsp/ /dsp/overview.html 302' <<<"$block"
 }
 
-@test "docs.sdwa5.org serves the handbook from its own folder and lets it run no script" {
+@test "docs.sdwa5.org serves the built pages, lets them load nothing from elsewhere and answers errors with the 404 page" {
     local block
-    block="$(site_block docs.sdwa5.org | sed -n '/handle_path \/sound-reinforcement\/\* {/,/^    }/p')"
-    grep -qF "header Content-Security-Policy \"script-src 'none'\"" <<<"$block"
-    grep -qE '^\s+root \* /opt/docker/docs-src/docs/sound-reinforcement$' <<<"$block"
+    block="$(site_block docs.sdwa5.org | sed -n '/^    handle {/,/^    }/p')"
+    grep -qF "header Content-Security-Policy \"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; " <<<"$block"
+    ! grep -q 'https\?:' <<<"$block" || false
+    grep -qE '^\s+root \* /opt/docker/docs-src/web/public$' <<<"$block"
+
+    block="$(site_block docs.sdwa5.org | sed -n '/^    handle_errors {/,/^    }/p')"
+    grep -qE '^\s+root \* /opt/docker/docs-src/web/public$' <<<"$block"
+    grep -qF 'rewrite * /404.html' <<<"$block"
 }
 
-@test "docs.sdwa5.org sends Markdown and links that leave docs/ to GitHub" {
+@test "docs.sdwa5.org sends Markdown and links that leave docs/ to GitHub, and two manuals to their pages" {
     local block
     block="$(site_block docs.sdwa5.org)"
     grep -qF '@repository path /files/* /tools/*' <<<"$block"
     grep -qF 'redir @repository https://github.com/SdWa5/dsp/blob/main{path} 302' <<<"$block"
     grep -qF '@markdown path *.md' <<<"$block"
     grep -qF 'redir @markdown https://github.com/SdWa5/dsp/blob/main/docs{path} 302' <<<"$block"
+    grep -qF 'redir /dsp/automation.md /software/dsp-editor/auto-eq/ 301' <<<"$block"
+    grep -qF 'redir /dsp/protocol.md /software/dsp-editor/protocol/ 301' <<<"$block"
 }

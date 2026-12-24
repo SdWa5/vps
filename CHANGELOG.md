@@ -63,6 +63,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.123.0] - 2026-12-24
+
+### Added
+
+- `Caddyfile`: docs.sdwa5.org answers unknown addresses with its own 404 page, and the two manuals that rig pages
+  link lead to their pages
+- `monitoring/vps-health.sh`: watches the index of docs.sdwa5.org besides the sound system pages
+- `tests/run.sh`: shellcheck covers `monitoring/docs-deploy.sh`
+
+### Changed
+
+- docs.sdwa5.org shows the site that `SdWa5/docs` builds on its branch `web`: index, search, handbook, build plans,
+  software manuals and statutes ([docs/docs-site.md](docs/docs-site.md))
+- `Caddyfile`: search engines may list docs.sdwa5.org, except the pages with a `noindex` of their own
+- `Caddyfile`: one content policy for all built pages of docs.sdwa5.org, which lets them load nothing from elsewhere
+
+### Removed
+
+- `docs-site/index.html`
+- `TODO.md`: item 63
+
 ## [1.122.0] - 2026-12-24
 
 ### Added

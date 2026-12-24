@@ -58,7 +58,7 @@ apt-get install --allow-downgrades -o Dpkg::Options::=--force-confold ./caddy_2.
 | paper.sdwa5.org           | http://127.0.0.1:8006 | `paperless` snippet: `/admin` 404, basic auth 403, HSTS |
 | paper.ripper.sdwa5.org    | http://127.0.0.1:8007 | same snippet as paper.sdwa5.org |
 | chimodiazz.sdwa5.org      | https://127.0.0.1:8444 | TLS skip verify, same shape as sdwa5.org |
-| docs.sdwa5.org            | static files          | HSTS, no search engines, see [docs-site.md](docs-site.md) |
+| docs.sdwa5.org            | static files          | HSTS, CSP, see [docs-site.md](docs-site.md) |
 
 ## Caddyfile
 

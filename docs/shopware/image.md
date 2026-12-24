@@ -250,8 +250,8 @@ tools/shopware/dev-instance.sh console ARGS
 tools/shopware/dev-instance.sh purge      # remove volumes and fetched copies
 ```
 
-`restore` unpacks the data into five volumes, starts the database on an internal network, imports the archive,
-runs the same helper call as `deploy.sh` with `SHOPWARE_DEPLOYMENT_STAGING=1`, asserts the result in the database,
+`restore` unpacks the data into five volumes, starts the database on an internal network, imports the archive, ends
+a maintenance that the archive carries from a core update, runs the same helper call as `deploy.sh` with `SHOPWARE_DEPLOYMENT_STAGING=1`, asserts the result in the database,
 starts the application, runs `system:check --context=pre_rollout` and only then starts the proxy on
 `127.0.0.1:8090`.
 
@@ -288,7 +288,8 @@ The defaults read `/opt/docker/shopware-data` and `shopware_db.tar.gz`, which ex
 - **After a deploy**, the previous tag in `docker-compose.yml` and `docker compose up -d shopware` restore the
   previous image, which stays on the host. When the deploy ran migrations, the database comes back from the
   pre-deploy archive that `deploy.sh` wrote (`database-backup/shopware_db.tar.gz`, see [../backup.md](../backup.md)).
-  When `deploy.sh` died at or after the switch of a core update, maintenance is still on, and
+  Maintenance is on when `deploy.sh` died at or after the switch of a core update, and also after such a restore,
+  because the archive of a core update is written under maintenance. In both cases
   `docker exec shopware php bin/console sales-channel:maintenance:disable --all` followed by `cache:clear` ends it
   once the shop serves again. Then revert the update's merge on `main` and pull on the host after
   `git checkout docker-compose.yml`. On the workstation `git worktree remove --force ~/.cache/sdwa5-shopware-update`

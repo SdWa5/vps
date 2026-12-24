@@ -37,9 +37,11 @@ and were read on 2026-09-14, the Widerrufsrecht slot on 2026-12-24; rebuilding a
 re-reading them.
 
 The **place of jurisdiction** is deliberately untouched. It follows the Sitz, not the postal
-address, and the registered Sitz is still Ostermiething. For the same reason the Impressum labels
-the address Zustellanschrift, not Vereinssitz
-([`impressum-address-label.json`](../../tools/shopware/slot-edits/impressum-address-label.json)).
+address, and the registered Sitz is still Ostermiething. The Impressum gives the Sitz and the
+Zustellanschrift in lines of their own
+([`impressum-address-label.json`](../../tools/shopware/slot-edits/impressum-address-label.json)),
+because § 25 of the Mediengesetz asks for the Sitz. When the Sitz moves, that line and the
+jurisdiction clause have to follow.
 
 Measured on 2026-09-14, before the first run: all four document templates still carried Shopware's
 stock `companyName: "Example Company"` with an empty `companyAddress`. The shop has **zero orders and

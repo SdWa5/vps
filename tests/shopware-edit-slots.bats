@@ -216,6 +216,32 @@ mail_setup() {
     [ "$(jq -r '[.edits[].field] | sort | join(" ")' "$f")" = "contentHtml contentHtml contentPlain contentPlain" ]
 }
 
+@test "the Impressum edits give the Sitz and the postal address in lines of their own" {
+    f="$REPO_ROOT/tools/shopware/slot-edits/impressum-address-label.json"
+    slot="$(jq -r '.edits[0].slot' "$f")"
+    address="<br>Testweg 1<br>1234 Testort</p>"
+    jq -n --arg slot "$slot" --arg lang "$(jq -r .languages.en "$f")" \
+        --arg value "<p><strong>Vereinssitz:</strong>$address" \
+        '{total: 1, data: [{cmsSlotId: $slot, languageId: $lang,
+            config: {content: {source: "static", value: $value}}}]}' \
+        > "$STUB_SW_DIR/_api_search_cms-slot-translation"
+    edit_slots "$f" --apply
+    [ "$status" -eq 0 ]
+    [ "$(count '^PATCH ')" -eq 1 ]
+    value="$(patch_body "$slot" | jq -r .config.content.value)"
+    [ "$value" = "$(printf '<p><strong>Sitz:</strong> Ostermiething</p>\n<p><strong>Zustellanschrift:</strong>%s' "$address")" ]
+
+    # A second run finds both edits in place.
+    jq --arg value "$value" '.data[0].config.content.value = $value' \
+        "$STUB_SW_DIR/_api_search_cms-slot-translation" > "$STUB_SW_DIR/s"
+    mv "$STUB_SW_DIR/s" "$STUB_SW_DIR/_api_search_cms-slot-translation"
+    : > "$STUB_SW_LOG"
+    edit_slots "$f" --apply
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"0 changed, 2 already current."* ]]
+    [ "$(count '^PATCH ')" -eq 0 ]
+}
+
 @test "mail subjects and senders are edited together without changing either body" {
     mail_setup
     jq '.data[0] += {subject: "New document", senderName: "Storefront"}' \

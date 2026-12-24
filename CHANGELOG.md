@@ -67,6 +67,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.124.2] - 2026-12-24
+
+### Changed
+
+- `tools/shopware/slot-edits/impressum-address-label.json`: the Impressum gives the Sitz in a line of
+  its own
+
 ## [1.124.1] - 2026-12-24
 
 ### Added

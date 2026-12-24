@@ -87,7 +87,8 @@ deploy() {
     flock -w "${SHOPWARE_DEPLOY_LOCK_WAIT:-120}" 9 || die "the worker still holds $lock."
 
     docker compose up -d --no-deps shopware_db
-    docker exec shopware_db mysqladmin --no-defaults -h 127.0.0.1 --wait=24 --connect-timeout=5 ping >/dev/null \
+    # It pings without a password. Any answer counts, also the refusal it prints.
+    docker exec shopware_db mysqladmin --no-defaults -h 127.0.0.1 --wait=24 --connect-timeout=5 ping >/dev/null 2>&1 \
         || die "shopware_db does not answer."
     one_off vendor/bin/shopware-deployment-helper is-installed >/dev/null \
         || die "shopware_db holds no installed shop or does not answer. deploy.sh never installs one."
@@ -134,6 +135,7 @@ deploy() {
             || die "system:check failed on the new container. See docs/shopware/image.md#rollback."
     fi
     printf 'Deployed %s.\n' "$image"
+    prune_shop_images || printf 'Older shop images are still on this host.\n'
 }
 
 case "${1:-}" in

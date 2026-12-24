@@ -10,17 +10,20 @@
 # Caddyfile, enforced, and fails on any Content-Security-Policy violation.
 # theme-colours.spec.ts fails when the core CSS sets a brand colour as text
 # colour and the theme has no readable override for that selector.
+# checkout.spec.ts places one guest order with invented data, on the local
+# mirror only.
 #
 # It needs a running Shopware, so it is not part of tests/run.sh and CI. A push
 # would otherwise be judged by what is deployed rather than by what was pushed.
-# Run it after a theme deploy, or against the local mirror before one. The
-# requests are plain page loads, the same as any visitor makes.
+# Run it after a theme deploy, or against the local mirror before one. Against
+# the live shop the requests are plain page loads, the same as any visitor makes.
 #
 # Usage:
 #   tests/storefront/run.sh                       all projects against sdwa5.org
 #   tests/storefront/run.sh --update-snapshots    rewrite the baselines after an intended design change
 #   tests/storefront/run.sh --project csp         only the Content-Security-Policy check
 #   tests/storefront/run.sh --project theme-colours   only the brand-colour override check
+#   tests/storefront/run.sh --project checkout    only the test order, on the mirror
 #   tests/storefront/run.sh --project phone-dark  any other playwright test argument
 #
 # Environment:

@@ -28,9 +28,9 @@ updates:
       - dependency-name: ghcr.io/savoirfairelinux/opendht/dhtnode
         versions: [">= 4.4.99, < 4.5.0"]
 
-  # The shop image's base and build images, pinned by digest. A new digest arrives as a pull
-  # request, and merging it deploys nothing until the image is rebuilt and shipped
-  # (docs/shopware/image.md#tags).
+  # The shop image's base and build images, pinned by digest. A pull request with a new digest is
+  # the signal to run tools/shopware/update.sh, which takes the digest itself and replaces the pull
+  # request. A new PHP version arrives only here (docs/shopware/image.md#tags).
   - package-ecosystem: docker
     directory: /shopware
     schedule:

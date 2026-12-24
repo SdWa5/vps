@@ -1,5 +1,5 @@
-import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
-import { gunzipSync } from 'node:zlib';
+import { test, expect, type Page } from '@playwright/test';
+import { sitemapPages } from './sitemap';
 
 // The storefront's Content-Security-Policy is the `header @storefront` line of
 // the Caddyfile (docs/caddy.md#hardening), which run.sh passes in. Each test
@@ -10,7 +10,6 @@ import { gunzipSync } from 'node:zlib';
 // left out, so a failing run sends no report to the site.
 const POLICY = (process.env.SDWA5_CSP_POLICY ?? '').replace(/;\s*report-uri [^;]*/, '');
 
-const SITEMAPS = ['/sitemap.xml', '/de/sitemap.xml'];
 const UNLISTED = ['/checkout/cart', '/account/login', '/account/register', '/search?search=sticker'];
 const SOUNDCLOUD = 'https://w.soundcloud.com/player/';
 
@@ -52,30 +51,6 @@ async function enforcePolicy(page: Page, baseURL: string): Promise<void> {
 async function violations(page: Page, path: string): Promise<string[]> {
   const found = await page.evaluate(() => window.cspViolations);
   return found.map((v) => `${path}: ${v.directive} ${v.blocked} (${v.disposition})`);
-}
-
-// The mirror of tools/shopware/dev-instance.sh serves production's sitemap
-// files, whose entries name sdwa5.org, so only their paths count.
-function locations(xml: string): string[] {
-  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => {
-    const url = new URL(match[1].replace(/&amp;/g, '&'));
-    return url.pathname + url.search;
-  });
-}
-
-async function sitemapPages(request: APIRequestContext): Promise<string[]> {
-  const pages: string[] = [];
-  for (const index of SITEMAPS) {
-    const response = await request.get(index);
-    expect(response.ok(), `${index} answers ${response.status()}`).toBe(true);
-    for (const part of locations(await response.text())) {
-      const body = await (await request.get(part)).body();
-      // Shopware serves the parts as application/x-gzip without a Content-Encoding.
-      const xml = body[0] === 0x1f && body[1] === 0x8b ? gunzipSync(body) : body;
-      pages.push(...locations(xml.toString('utf8')));
-    }
-  }
-  return pages;
 }
 
 test('no storefront page raises a CSP violation', async ({ page, request, baseURL }) => {

@@ -15,7 +15,7 @@
   needs. Everything else in `shopware-html-data/` is the dockware docroot of the rollback window and stays
   gitignored.
 - **Twelve plugins are installed and active.** Which ones exist, where each comes from and what
-  records it lives in [plugins.md](plugins.md). All twelve are exact `composer.json` requires, and the deployment
+  records it lives in [plugins.md](plugins.md). All twelve are `composer.json` requires, and the deployment
   helper installs and activates what the image carries. The only plugin source tracked here is the shop's own
   theme in `custom/static-plugins/SdWa5Theme/`, see [theme.md](theme.md).
 
@@ -165,11 +165,15 @@ deployment-helper 0.1.13 and a new docker-base digest with PHP 8.5.14, as image 
 with the base images pulled, the fetch 27 s and the restore 30 s. The storefront suite passed on the mirror with 67 tests in
 54 s, among them `theme-colours`.
 
-The suite covers neither the checkout nor the administration, so a browser script did there what no test does yet. It
-placed a guest order and opened the order, product, customer, extension, theme, layout, mail archive and system status
-pages without a script error. `scheduled-task:run` and `messenger:consume` left no failed message.
+The suite covered neither the checkout nor the administration then, so a browser script placed a guest order and opened
+the order, product, customer, extension, theme, layout, mail archive and system status pages without a script error.
+The guest order is part of the suite since 1.119.0. `scheduled-task:run` and `messenger:consume` left no failed message.
 
 The rehearsal found one change that the deploy scripts had to follow. 6.7.17.0 added the check `AppUrlVerification`,
 which does not run in the context `pre_rollout`, and `system:check` exits 1 for the check it skips. The correction is
 planned for 6.7.18.0 ([shopware/shopware#24127](https://github.com/shopware/shopware/pull/24127)). It counts only a
 check that reports `false`, while one that crashed reports `null`, so `system_check` keeps its own rule.
+
+Live the run started at 01:57:04 and waited 48 s for the worker's lock with the shop open. The shop was in maintenance
+from 01:58:02 to 01:59:07, so 65 s, and the run ended at 01:59:10. `image.sh ship` had reported a failure for an upload
+that arrived complete, because it compared image IDs, see [image.md#build](image.md#build).

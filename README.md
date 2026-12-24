@@ -172,12 +172,17 @@ tools/dolibarr/dev-instance.sh fetch && tools/dolibarr/dev-instance.sh restore
 # Give the mirror's admin a local API key for sync-pm.sh and the REST API
 tools/dolibarr/dev-instance.sh api-key
 
+# Update the shop: Shopware, its plugins and the base images. prepare rehearses what is new on the mirror,
+# live merges and deploys it (see docs/shopware/image.md#updates)
+tools/shopware/update.sh prepare
+tools/shopware/update.sh live
+
 # Rebuild the local Shopware mirror from the live shop files and the newest archive, without egress
-# (see docs/shopware/infrastructure.md)
+# (see docs/shopware/image.md#mirror)
 tools/shopware/dev-instance.sh fetch && tools/shopware/dev-instance.sh restore
-# Run Composer or bin/console on the mirror, for example to make the lock of a Shopware update
-tools/shopware/dev-instance.sh composer audit --locked
+# Run bin/console on the mirror, and Composer on the shop's lock
 tools/shopware/dev-instance.sh console plugin:list
+tools/shopware/image.sh composer audit --locked
 
 # Preview the isolated Dolibarr migration rehearsal without changing anything.
 bash tools/dolibarr/rehearse-upgrade.sh
@@ -285,6 +290,7 @@ tests/storefront/run.sh                       # against https://sdwa5.org
 SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh   # against the dev mirror
 tests/storefront/run.sh --project csp         # only the Content-Security-Policy check
 tests/storefront/run.sh --project theme-colours   # only the brand-colour override check
+tests/storefront/run.sh --project checkout    # only the guest order, on the dev mirror
 tests/storefront/run.sh --update-snapshots    # after an intended design change
 ```
 
@@ -294,7 +300,8 @@ screenshots against the baselines in `tests/storefront/layout.spec.ts-snapshots/
 light and dark mode. The CSP spec enforces the storefront policy of the `Caddyfile` on every page of
 both sitemaps, the cart, the account pages, a search and the SoundCloud player, and fails on any
 violation, so it checks a policy change before its deploy. The theme-colours spec fails when the core CSS
-sets the brand green or red as text colour for a selector that the theme does not override. The suite needs a running Shopware, so it is
+sets the brand green or red as text colour for a selector that the theme does not override. The checkout spec
+places a guest order with invented data and runs only against `localhost`. The suite needs a running Shopware, so it is
 not part of `tests/run.sh` or CI. Run it after a theme or policy deploy, or against the mirror before
 one.
 

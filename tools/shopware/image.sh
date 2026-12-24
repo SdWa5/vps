@@ -41,6 +41,12 @@ AUTH="${SDWA5_SHOPWARE_AUTH:-$HOME/.config/sdwa5/shopware-auth.json}"
 HOST="${SDWA5_SHOPWARE_SSH:-root@sdwa5.org}"
 DOCKERFILE="$REPO_ROOT/shopware/Dockerfile"
 
+# What makes an image the same on two machines: its layers and its labels, which
+# name the revision it was built from. The image ID does not, because the classic
+# image store takes it from the configuration and the containerd store, Docker's
+# default for a new installation since version 29, from the manifest.
+CONTENT='{{json .RootFS.Layers}} {{json .Config.Labels}}'
+
 image() {
     local image="${SDWA5_SHOPWARE_IMAGE:-$(compose_image shopware)}"
     [[ "$image" == localhost/sdwa5-shopware:?* ]] \
@@ -90,26 +96,31 @@ build() {
     docker image inspect -f '{{.Id}}' "$image"
 }
 
+host_content() {
+    # shellcheck disable=SC2029 # both are meant to expand here
+    ssh -o BatchMode=yes "$HOST" "docker image inspect -f '$CONTENT' '$1'"
+}
+
 ship() {
-    local image local_id remote_id rev rc
+    local image content remote rev rc
     image="$(image)"
-    local_id="$(docker image inspect -f '{{.Id}}' "$image" 2>/dev/null)" || die "$image is not built here."
+    content="$(docker image inspect -f "$CONTENT" "$image" 2>/dev/null)" || die "$image is not built here."
     rev="$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")"
     [[ "$rev" != *-dirty ]] || die "$image was built from uncommitted files ($rev); commit and build again."
     # docker exits 1 for an unknown image, ssh 255 when the host is out of reach.
     rc=0
-    remote_id="$(ssh -o BatchMode=yes "$HOST" docker image inspect -f '{{.Id}}' "$image" 2>/dev/null)" || rc=$?
+    remote="$(host_content "$image" 2>/dev/null)" || rc=$?
     (( rc != 255 )) || die "cannot reach $HOST."
-    if [[ "$remote_id" == "$local_id" ]]; then
+    if [[ "$remote" == "$content" ]]; then
         printf '%s is already on the host.\n' "$image"
         return 0
     fi
-    [[ -z "$remote_id" ]] \
+    [[ -z "$remote" ]] \
         || die "the host holds $image as another image; raise the build number in docker-compose.yml."
     docker save "$image" | gzip -1 | ssh -o BatchMode=yes "$HOST" 'gunzip | docker load'
-    remote_id="$(ssh -o BatchMode=yes "$HOST" docker image inspect -f '{{.Id}}' "$image")"
-    [[ "$remote_id" == "$local_id" ]] || die "the host loaded $image as $remote_id, not $local_id."
-    printf 'Shipped %s (%s).\n' "$image" "$local_id"
+    [[ "$(host_content "$image")" == "$content" ]] \
+        || die "the layers or labels of $image on the host differ from the image here."
+    printf 'Shipped %s (%s).\n' "$image" "$rev"
 }
 
 run_composer() {

@@ -33,6 +33,13 @@ projects.push({
   use: { browserName: 'chromium' as const },
 });
 
+// The guest order runs once, and only on the local mirror.
+projects.push({
+  name: 'checkout',
+  testMatch: 'checkout.spec.ts',
+  use: { browserName: 'chromium' as const, ...viewports.desktop },
+});
+
 export default defineConfig({
   testDir: '.',
   forbidOnly: true,

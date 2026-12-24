@@ -268,9 +268,9 @@ theme overrides neither of its snippets, and only its look changed.
 The theme is a composer path package. `shopware-html-data/composer.json` requires
 `sdwa5/sdwa5-theme` at its exact version, and `composer install` symlinks it into `vendor/` from
 `custom/static-plugins/SdWa5Theme`, see [plugins.md](plugins.md). Since SEC-31 the theme ships inside
-the shop image, and a change follows [image.md#updates](image.md#updates): a version bump in the places
-the tests compare, a build, the mirror as preview, then ship and `tools/shopware/deploy.sh`. The
-deployment helper runs `plugin:update` for the raised version and compiles the theme synchronously, so
+the shop image. A change needs a version bump in the places the tests compare. Once it is on `main`,
+`tools/shopware/update.sh prepare --rebuild` builds it and shows it on the mirror, and `live` deploys it,
+see [image.md#updates](image.md#updates). The deployment helper runs `plugin:update` for the raised version and compiles the theme synchronously, so
 no manual `theme:compile` or FPM reload is left. The deploy marker `<meta name="sdwa5:theme" content="…">`
 in every page head shows which version is live. Afterwards `tests/storefront/run.sh` checks the
 rendered header, offcanvas and tile layout against the live shop, see the Tests section of the

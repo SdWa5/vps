@@ -367,5 +367,5 @@ docker exec shopware php bin/console cache:clear
   `minecraft-data/` persists the world.
 - `shopware-html-data/` and `minecraft-data/` are no longer fully gitignored — see the tree above for which
   subpaths are tracked. No plugin source is among them. Since 2026-10-01 all eleven plugins on `sdwa5.org`
-  are exact requires in `composer.json` and install into `vendor/`. The three from the Shopware Store need
+  are requires in `composer.json` and install into `vendor/`. The three from the Shopware Store need
   the token in `shopware-html-data/auth.json`. The inventory is [shopware/plugins.md](shopware/plugins.md).

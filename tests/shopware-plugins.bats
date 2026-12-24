@@ -46,17 +46,22 @@ setup() {
     [ "$(echo "$output" | wc -l)" -eq 12 ]
 }
 
-@test "every locked plugin is a direct require with an exact version" {
-    # A floating constraint would turn the next composer update into an
-    # unplanned plugin upgrade on a live shop.
+@test "every locked plugin is a direct require that stays in its major version" {
+    # composer.lock pins the exact version. The range decides what
+    # tools/shopware/update.sh may take, and a new major version needs a person.
     for name in $(jq -r '(.packages + ."packages-dev")[]
             | select(.type == "shopware-platform-plugin") | .name' "$COMPOSER_LOCK"); do
         constraint="$(jq -r --arg n "$name" '.require[$n] // "missing"' "$COMPOSER_JSON")"
-        [[ "$constraint" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+        [[ "$constraint" =~ ^\^?[0-9]+(\.[0-9]+)+$ ]] || {
             echo "$name has constraint $constraint"
             return 1
         }
     done
+}
+
+@test "Shopware stays in its major version" {
+    # The second number is the major one, such as 6.7 to 6.8.
+    [[ "$(jq -r '.require["shopware/core"]' "$COMPOSER_JSON")" =~ ^~6\.[0-9]+\.0$ ]]
 }
 
 @test "packages.shopware.com is a composer repository" {

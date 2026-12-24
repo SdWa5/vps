@@ -1,16 +1,16 @@
 # Shopware plugins on sdwa5.org
 
 Which plugins the live shop runs, where each one comes from, and what in this repository records it.
-The versions live only in the exact pins of
-[`composer.json`](../../shopware-html-data/composer.json), and `console plugin:list` shows the ones that
+The exact versions live only in
+[`composer.lock`](../../shopware-html-data/composer.lock), and `console plugin:list` shows the ones that
 run. The inventory was first measured on 2026-10-01, right after the migration to composer, with
 `plugin:list`, the `plugin` table and `composer.lock`.
 
 ## The inventory
 
-Twelve plugins are installed and active. **All twelve are exact requires in
-[`composer.json`](../../shopware-html-data/composer.json)**, so `composer install` on a fresh checkout
-reproduces the whole set. Eleven are locked as zip downloads in `composer.lock`. The twelfth is the
+Twelve plugins are installed and active. **All twelve are requires in
+[`composer.json`](../../shopware-html-data/composer.json)** and locked, so `composer install` on a fresh
+checkout reproduces the whole set. Eleven are locked as zip downloads in `composer.lock`. The twelfth is the
 shop's own theme `SdWa5Theme`, which lives in this repository and is locked as a path, see
 [The one path lock](#the-one-path-lock). `tests/shopware-plugins.bats` keeps it that way.
 
@@ -29,17 +29,16 @@ shop's own theme `SdWa5Theme`, which lives in this repository and is locked as a
 | `SdWa5Theme` | `sdwa5/sdwa5-theme` | this repository, [theme.md](theme.md) |
 | `TcinnCopyrightCustom` | `store.shopware.com/tcinncopyrightcustom` | Shopware Store |
 
-Every require is pinned to the exact version, because a floating constraint would turn the next
-`composer update` into an unplanned plugin upgrade on a live shop. An upgrade is a deliberate change of
-the pin.
+Every require names a range inside the plugin's major version. Only `composer update` moves the lock, and
+[`update.sh`](image.md#updates) runs it before a rehearsal. A new major version needs a new range. The theme
+keeps an exact version, because it comes from this repository.
 
 `FroshTools` keeps the role of the Shopmon integration up to date on every install and update since
 3.17.2, see [monitoring.md#shopmon](../monitoring.md#shopmon). `FroshShopmon` is deprecated in favour of
 it. Its uninstall deletes that shared integration, so it may only be uninstalled with
 `plugin:uninstall FroshShopmon --keep-user-data`.
 
-Since SEC-31 an update changes the pin with `tools/shopware/image.sh composer require … --no-install
---no-scripts --no-plugins`, builds a new image and deploys it, see [image.md#updates](image.md#updates).
+An update is one run of `tools/shopware/update.sh`, see [image.md#updates](image.md#updates).
 The deployment helper runs `plugin:update` for every plugin whose version rose. On dockware the run of
 `SwagPlatformSecurity` from 4.0.11 to 4.0.16 on 2026-10-01 took two minutes of maintenance mode with
 `composer require`, `plugin:update`, `cache:clear` and an FPM reload inside the container.

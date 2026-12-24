@@ -49,21 +49,21 @@ docs_deploy() {
 }
 
 existing_checkouts() {
-    mkdir -p "$DOCS_SRC_ROOT/dsp/.git" "$DOCS_SRC_ROOT/docs/.git"
+    mkdir -p "$DOCS_SRC_ROOT/dsp/.git" "$DOCS_SRC_ROOT/web/.git"
 }
 
 @test "missing checkouts clone one public branch each and select its folder" {
     docs_deploy
     [ "$status" -eq 0 ]
-    local name branch folder
-    while read -r name branch folder; do
+    local name repository branch folder
+    while read -r name repository branch folder; do
         [ -d "$DOCS_SRC_ROOT/$name/.git" ]
-        grep -q "^clone --quiet --filter=blob:none --single-branch --branch $branch --no-checkout https://github.com/SdWa5/$name.git " "$STUB_GIT_LOG"
+        grep -q "^clone --quiet --filter=blob:none --single-branch --branch $branch --no-checkout https://github.com/SdWa5/$repository.git " "$STUB_GIT_LOG"
         grep -q "/\.$name\..*/checkout sparse-checkout set --no-cone /$folder/$" "$STUB_GIT_LOG"
         grep -q "/\.$name\..*/checkout checkout --quiet $branch$" "$STUB_GIT_LOG"
     done <<'SOURCES'
-dsp main docs
-docs site sound-reinforcement
+dsp dsp main docs
+web docs web public
 SOURCES
     [ "$(mail_count)" -eq 0 ]
 }
@@ -74,7 +74,7 @@ SOURCES
     [ "$status" -eq 0 ]
     [ -z "$output" ]
     grep -q '/dsp fetch --quiet --prune origin main$' "$STUB_GIT_LOG"
-    grep -q '/docs fetch --quiet --prune origin site$' "$STUB_GIT_LOG"
+    grep -q '/web fetch --quiet --prune origin web$' "$STUB_GIT_LOG"
     ! grep -q 'reset --hard' "$STUB_GIT_LOG" || false
     [ "$(mail_count)" -eq 0 ]
 }
@@ -85,7 +85,7 @@ SOURCES
     docs_deploy
     [ "$status" -eq 0 ]
     grep -q "/dsp reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
-    grep -q "/docs reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
+    grep -q "/web reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
     [ "$(mail_count)" -eq 0 ]
 }
 
@@ -94,7 +94,7 @@ SOURCES
     export STUB_GIT_REMOTE=2222222222222222222222222222222222222222
     STUB_GIT_RESET_RC=1 docs_deploy
     [ "$status" -eq 1 ]
-    grep -q "/docs reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
+    grep -q "/web reset --hard $STUB_GIT_REMOTE$" "$STUB_GIT_LOG"
     [[ "$output" == *"Updated SdWa5/docs"* ]]
     [ "$(mail_count)" -eq 1 ]
     [[ "$(mail_body)" == *"Docs deploy of SdWa5/dsp: reset failed"* ]]
@@ -137,7 +137,7 @@ SOURCES
 @test "an unreachable remote leaves no partial checkout and clone can retry" {
     FAKE_NOW=1000000 STUB_CLONE_FAIL=1 docs_deploy
     [ "$status" -eq 1 ]
-    [ "$(ls -A "$DOCS_SRC_ROOT")" = docs ]
+    [ "$(ls -A "$DOCS_SRC_ROOT")" = web ]
     [ "$(mail_count)" -eq 0 ]
     FAKE_NOW=1000900 STUB_CLONE_FAIL=1 docs_deploy
     [ "$status" -eq 1 ]

@@ -623,9 +623,6 @@ Items marked `(internal)` are tracked outside this repository.
        and when the test host stops sending its heartbeat.
        Keep the existing monitoring active during the trial.
 
-63. (decision) **Search engines at `docs.sdwa5.org`**. The site keeps them out until the owner decides whether they
-    may list the pages ([docs/docs-site.md](docs/docs-site.md))
-
 64. (internal)
 65. (proposal) **`sync-pm.sh --pull REF…` writes the live tickets into a small spec**
     ([docs/dolibarr.md](docs/dolibarr.md#projects-tasks-and-tickets)). On 2026-12-23 seven tickets were changed

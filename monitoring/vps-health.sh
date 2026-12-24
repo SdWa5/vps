@@ -42,7 +42,7 @@ load_env
 DISK_WARN="${DISK_WARN:-85}"
 DISK_CRIT="${DISK_CRIT:-92}"
 EXPECTED_CONTAINERS="${EXPECTED_CONTAINERS:-vaultwarden shopware shopware_db dolibarr dolibarr_db dolibarr_cron restic paperless_sdwa5 paperless_sdwa5_db paperless_sdwa5_broker paperless_home paperless_home_db paperless_home_broker jami_web dhtnode}"
-HEALTH_URLS="${HEALTH_URLS:-vaultwarden=https://vault.sdwa5.org/alive shopware=https://sdwa5.org/ dolibarr=https://erp.sdwa5.org/ chimodiazz=https://chimodiazz.sdwa5.org/ docs=https://docs.sdwa5.org/dsp/overview.html paperless=https://paper.sdwa5.org/accounts/login/ paperless-home=https://paper.ripper.sdwa5.org/accounts/login/}"
+HEALTH_URLS="${HEALTH_URLS:-vaultwarden=https://vault.sdwa5.org/alive shopware=https://sdwa5.org/ dolibarr=https://erp.sdwa5.org/ chimodiazz=https://chimodiazz.sdwa5.org/ docs=https://docs.sdwa5.org/ docs-dsp=https://docs.sdwa5.org/dsp/overview.html paperless=https://paper.sdwa5.org/accounts/login/ paperless-home=https://paper.ripper.sdwa5.org/accounts/login/}"
 # One name is enough, because all of them are in one zone and share its keys.
 DNSSEC_NAME="${DNSSEC_NAME:-sdwa5.org}"
 DNSSEC_RESOLVERS="${DNSSEC_RESOLVERS:-https://1.1.1.1/dns-query https://8.8.8.8/resolve}"

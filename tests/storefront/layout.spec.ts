@@ -79,9 +79,11 @@ test('header logo has as much visible space above as below', async ({ page }) =>
 });
 
 // One page per CMS layout in use. The Gallery is a full-width section, whose
-// block row stuck out 20 px on each side before SdWa5Theme 1.2.6.
+// block row stuck out 20 px on each side before SdWa5Theme 1.2.6. It is 11 MB
+// large, and six projects that load it at once need longer than the default 30 s.
 for (const path of ['/', '/Gallery/', '/About-SdWa5', '/Hardware/']) {
   test(`${path} does not scroll sideways`, async ({ page }) => {
+    test.setTimeout(2 * 60_000);
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const { scroll, client } = await page.evaluate(() => ({

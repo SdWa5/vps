@@ -1,0 +1,64 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "Requests & Contact, address, en",
+      "slot": "4fa2feea17eb49fc9de6323a09841830",
+      "lang": "en",
+      "old": "<a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a>",
+      "new": "<a href=\"mailto:info@sdwa5.org\">info@sdwa5.org</a>"
+    },
+    {
+      "label": "Requests & Contact, address, de",
+      "slot": "4fa2feea17eb49fc9de6323a09841830",
+      "lang": "de",
+      "old": "<a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a>",
+      "new": "<a href=\"mailto:info@sdwa5.org\">info@sdwa5.org</a>"
+    },
+    {
+      "label": "About, address, en",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "en",
+      "old": "<a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a>",
+      "new": "<a href=\"mailto:info@sdwa5.org\">info@sdwa5.org</a>"
+    },
+    {
+      "label": "About, address, de",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "de",
+      "old": "<a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a>",
+      "new": "<a href=\"mailto:info@sdwa5.org\">info@sdwa5.org</a>"
+    },
+    {
+      "label": "Impressum, address",
+      "slot": "c75f2dbf219844f78ee363fd43d56ef3",
+      "lang": "en",
+      "old": "<a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a>",
+      "new": "<a href=\"mailto:info@sdwa5.org\">info@sdwa5.org</a>"
+    },
+    {
+      "label": "Datenschutz, address of the controller",
+      "slot": "02bbb49aaa0145e8b1276b2c90404d30",
+      "lang": "en",
+      "old": "E-Mail: <a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a>",
+      "new": "E-Mail: <a href=\"mailto:info@sdwa5.org\">info@sdwa5.org</a>"
+    },
+    {
+      "label": "Datenschutz, address for the rights of the data subject",
+      "slot": "02bbb49aaa0145e8b1276b2c90404d30",
+      "lang": "en",
+      "old": "bitte an: <a href=\"mailto:shop@sdwa5.org\">shop@sdwa5.org</a>",
+      "new": "bitte an: <a href=\"mailto:info@sdwa5.org\">info@sdwa5.org</a>"
+    },
+    {
+      "label": "Datenschutz, date of the text",
+      "slot": "02bbb49aaa0145e8b1276b2c90404d30",
+      "lang": "en",
+      "old": "<p>Stand: Juni 2026</p>",
+      "new": "<p>Stand: Dezember 2026</p>"
+    }
+  ]
+}

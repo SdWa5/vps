@@ -155,3 +155,21 @@ went from 17 advisories to none. The build took 51 s with a warm cache, the fetc
 storefront suite passed on the mirror, and `theme-colours` found no new core rule with a brand colour as text
 colour. It was the first core update in which `deploy.sh` switched maintenance itself, live from 22:29:05 to
 22:29:58, so 53 s, and the whole run took 1 min 13 s.
+
+### Updating Shopware in the image (2026-12-24)
+
+From 6.7.16.0 to the security release 6.7.17.1 with FroshTools 3.18.0, FroshPlatformMailArchive 3.10.0,
+SwagLanguagePack 5.84.0, SwagExtensionStore 7.0.2, SwagPlatformSecurity 4.0.21, shopware-cli 0.23.0,
+deployment-helper 0.1.13 and a new docker-base digest with PHP 8.5.14, as image tag 6.7.17.1-1. One `composer update
+--with-all-dependencies` changed 119 packages, and the audit of the new lock reports no advisory. The build took 64 s
+with the base images pulled, the fetch 27 s and the restore 30 s. The storefront suite passed on the mirror with 67 tests in
+54 s, among them `theme-colours`.
+
+The suite covers neither the checkout nor the administration, so a browser script did there what no test does yet. It
+placed a guest order and opened the order, product, customer, extension, theme, layout, mail archive and system status
+pages without a script error. `scheduled-task:run` and `messenger:consume` left no failed message.
+
+The rehearsal found one change that the deploy scripts had to follow. 6.7.17.0 added the check `AppUrlVerification`,
+which does not run in the context `pre_rollout`, and `system:check` exits 1 for the check it skips. The correction is
+planned for 6.7.18.0 ([shopware/shopware#24127](https://github.com/shopware/shopware/pull/24127)). It counts only a
+check that reports `false`, while one that crashed reports `null`, so `system_check` keeps its own rule.

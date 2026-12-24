@@ -117,7 +117,7 @@ deploy() {
         || die "the deployment helper failed. The old container still serves; see docs/shopware/image.md#rollback."
 
     if ((maintenance == 0)) && [[ "$(db_query 'SELECT COUNT(*) FROM sales_channel WHERE maintenance = 1')" == 0 ]]; then
-        one_off php bin/console system:check --context=pre_rollout --no-interaction \
+        system_check one_off \
             || die "system:check failed. The old container still serves; see docs/shopware/image.md#rollback."
     else
         printf 'Skipping system:check: a sales channel is in maintenance mode.\n'
@@ -130,7 +130,7 @@ deploy() {
         || die "the new container did not become healthy.$( ((maintenance)) && printf ' Maintenance stays on.') See docs/shopware/image.md#rollback."
     if ((maintenance)); then
         maintenance_off
-        serving_console system:check --context=pre_rollout \
+        system_check docker exec shopware \
             || die "system:check failed on the new container. See docs/shopware/image.md#rollback."
     fi
     printf 'Deployed %s.\n' "$image"

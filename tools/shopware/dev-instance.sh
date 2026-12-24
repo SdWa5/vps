@@ -75,7 +75,7 @@ MYSQL_VOLUME="$PREFIX-mysql"
 PROXY_IMAGE="alpine/socat:1.8.1.1"
 LOCAL_URL="http://localhost:$DEV_PORT"
 
-# compose_image and deployment_helper come from the lib. die() below replaces the lib's.
+# compose_image, deployment_helper and system_check come from the lib. die() below replaces the lib's.
 # shellcheck source=tools/shopware/lib.sh
 source "$REPO_ROOT/tools/shopware/lib.sh"
 
@@ -295,7 +295,7 @@ cmd_restore() {
     assert_neutralised
     start_application
     # Renders the copy's storefront in-process on its rewritten domain.
-    console system:check --context=pre_rollout || die "system:check failed in the copy."
+    system_check docker exec "$APP" || die "system:check failed in the copy."
     start_proxy
     wait_for_application
     cmd_status

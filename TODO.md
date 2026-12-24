@@ -41,8 +41,8 @@ Items marked `(internal)` are tracked outside this repository.
        a decision on what should actually flow between the three, because "if possible" was never
        turned into a list of records (`decision`)
     2. **the write path exists now for person records**, see
-       [tools/dolibarr/set-address.sh](tools/dolibarr/set-address.sh). setup values stay a ui job,
-       because `/setup/company` is `GET` only, measured against the live instance on 2026-09-14
+       [tools/dolibarr/set-address.sh](tools/dolibarr/set-address.sh). the organisation record goes through
+       [tools/dolibarr/company-setup.sh](tools/dolibarr/company-setup.sh), until item 16.1 gives it a route
     3. **the projects, tasks and tickets write path exists too**, see
        [tools/dolibarr/sync-pm.sh](tools/dolibarr/sync-pm.sh) and
        [docs/dolibarr.md](docs/dolibarr.md#projects-tasks-and-tickets). the backlog is a gitignored
@@ -337,9 +337,16 @@ Items marked `(internal)` are tracked outside this repository.
     ([docs/dolibarr.md](docs/dolibarr.md#custom-modules)). The rule is to extend Dolibarr through its
     own module mechanism, never around it, and to migrate each workaround when its area is touched.
     Three remain
-    1. the company address. `/setup/company` is `GET` only, so the address of the Verein itself is a
-       ui job beside [tools/dolibarr/set-address.sh](tools/dolibarr/set-address.sh), which covers
-       person records only. a PmTools route or a small module of its own would write it
+    1. the organisation record. `/setup/company` is `GET` only, in 24.0.2 and in Dolibarr's development
+       version of 2026-12-24. [tools/dolibarr/company-setup.sh](tools/dolibarr/company-setup.sh) writes it
+       through the setup page meanwhile, which takes the admin's password. (proposal) a PmTools route
+       `PUT company` takes the API key instead
+        1. only the fields named in the body change, an unknown field answers 400, and the route has a right
+           of its own, as the ticket dictionaries have
+        2. an MCP tool on the same service method
+        3. [tools/dolibarr/set-address.sh](tools/dolibarr/set-address.sh) then writes the organisation record
+           with the person records in one run, and `company-setup.sh` goes
+        4. offer the route to Dolibarr core, so that PmTools can drop it one day
     2. the `sdwa5-inventur` tools that pipe PHP through `docker exec`, namely the auslagen import, the
        kassenbuch and subscription dumps and the PayPal history. each becomes a module endpoint or a
        BankSync feature

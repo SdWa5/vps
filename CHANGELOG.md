@@ -49,6 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `tools/shopware/sync/docs-and-search.json`: the footer shows info@sdwa5.org in both languages
 - `tests/storefront/layout.spec.ts`: a page may take 2 minutes to load, because the Gallery is 11 MB large
+- `TODO.md`: item 16.1 describes the missing route for the organisation record, item 2.2 names the script
 - `docs/shopware/TODO.md`: item 5.4 points to items 5.3 and 10
 - `docs/shopware/shop-config.md`: the active payment and shipping methods
 - `docs/dns.md`: the DNSSEC entry is at the registry, and how to compare it there

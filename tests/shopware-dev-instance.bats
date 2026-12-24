@@ -243,6 +243,18 @@ compose_service_image() {
     grep -qx 'STDIN CREATE DATABASE shopware;' "$DOCKER_LOG"
 }
 
+@test "restore ends the maintenance of a core update's archive before the helper runs" {
+    fetched_copy
+    fake_docker
+    stub curl "printf 200"
+    run bash "$DEV_SCRIPT" restore
+    [ "$status" -eq 0 ]
+    import="$(line_of 'STDIN CREATE DATABASE shopware;')"
+    open="$(line_of 'UPDATE sales_channel SET maintenance = 0')"
+    helper="$(line_of 'vendor/bin/shopware-deployment-helper run --skip-assets-install')"
+    [ "$import" -lt "$open" ] && [ "$open" -lt "$helper" ]
+}
+
 @test "the app runs restricted with the compose env and the mirror's overrides" {
     fetched_copy
     fake_docker

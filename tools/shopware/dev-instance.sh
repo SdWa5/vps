@@ -286,6 +286,8 @@ cmd_restore() {
     start_database
     printf 'Importing the archive.\n'
     tar -xzOf "$DEV_DIR/archive.tar.gz" dump.sql | database
+    # deploy.sh writes the archive of a core update under maintenance.
+    query 'UPDATE sales_channel SET maintenance = 0'
     app_args
     printf 'Running the deployment helper in staging mode.\n'
     SECONDS=0

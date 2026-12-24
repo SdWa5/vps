@@ -60,6 +60,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.119.1] - 2026-12-24
+
+### Fixed
+
+- `tools/shopware/dev-instance.sh restore` ends the maintenance that the archive of a core update carries, so the
+  rehearsal right after one passes
+- `docs/shopware/image.md`: restoring such an archive leaves the shop in maintenance
+
 ## [1.119.0] - 2026-12-24
 
 ### Added

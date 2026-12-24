@@ -63,13 +63,29 @@ layers() {
     docker image inspect -f '{{json .RootFS.Layers}}' "$(compose_image shopware)"
 }
 
+base_images() {
+    awk 'toupper($1) == "FROM" { print $2 }' shopware/Dockerfile
+}
+
 refresh_base_images() {
     local image images digest
-    mapfile -t images < <(awk 'toupper($1) == "FROM" { print $2 }' shopware/Dockerfile)
+    mapfile -t images < <(base_images)
     for image in "${images[@]}"; do
         digest="$(docker buildx imagetools inspect --format '{{.Manifest.Digest}}' "${image%@*}")"
         [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || die "the registry names no digest for ${image%@*}."
         sed -i "s#$image#${image%@*}@$digest#" shopware/Dockerfile
+    done
+}
+
+# Removes the base images of earlier builds, about 2.5 GB each time. They were
+# pulled by digest and carry no tag, so a tagged one belongs to somebody else.
+prune_base_images() {
+    local image images
+    mapfile -t images < <(base_images)
+    for image in "${images[@]}"; do
+        docker image ls --digests --format '{{.Tag}} {{.Repository}}@{{.Digest}}' "${image%%[:@]*}" \
+            | awk -v current="${image##*@}" '$1 == "<none>" && index($2, current) == 0 { print $2 }' \
+            | xargs -r docker image rm
     done
 }
 
@@ -216,9 +232,10 @@ live() {
     done
 
     tools/shopware/dev-instance.sh purge
+    prune_shop_images
+    prune_base_images
     cd "$SOURCE"
     discard
-    prune_shop_images
     printf '\nLive: %s\n' "$image"
 }
 

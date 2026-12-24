@@ -55,7 +55,7 @@ for a new base digest.
 A shipped tag never changes, because `ship` refuses a tag that the host holds as another image. The previous image
 stays on the host for a rollback, and the prune in [../maintenance.md](../maintenance.md) spares every shop image
 by its label, because no registry could restore it. `deploy.sh` removes all shop images but the two newest, and
-`update.sh` does the same on the workstation.
+`update.sh` does the same on the workstation, where it also removes the base images of earlier builds.
 
 The two `FROM` lines name a moving tag, `latest-php-8.5` and `8.5-frankenphp`, and pin it by digest. `update.sh`
 takes the newest digest. The image is only as patched as its last build, so Dependabot's pull request with a new

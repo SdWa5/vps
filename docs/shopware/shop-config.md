@@ -84,7 +84,13 @@ Two languages on the Storefront Sales Channel, subpath domain structure (set up 
 ## Tax / Payment / Shipping
 
 - Tax: Kleinunternehmer §6 Abs. 1 Z 27 UStG — no VAT on any product or invoice
-- Payment: `Paid in advance` and `Payment on Pickup` are the only active methods
+- Payment: `Payment on Pickup` is the only active method since 2026-12-24. `Paid in advance` is switched off, not
+  deleted
 - Shipping: `Self Pickup at Event` is the only active method since 2026-10-15
+- Price note: the texts `footer.includeVatTextPage` and `general.grossTaxInformation` say that there is no VAT and
+  no shipping cost. They show in the footer, on product and category pages and in the cart
+- Cart: `core.cart.showDeliveryTime` is off, so no line shows a delivery period
+- Payment, price note and cart are set by `tools/shopware/sync/pickup-only.json`, see
+  [content-cms.md](content-cms.md#records-and-fields). They follow when shipping comes back
 - All items distributed as voluntary donations, no commercial sale. The [payment and shipping
   page](content-cms.md#legal-pages) tells visitors the same, so it follows when a method changes

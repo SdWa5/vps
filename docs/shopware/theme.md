@@ -260,8 +260,8 @@ These parts of `ChimodiazzTheme` are Chimo Diazz content rather than design, so 
 - **The vertical rhythm rules** `.cms-section + .cms-section` and `.cms-block + .cms-block`. They would
   break the tiles grid, and sdwa5's CMS blocks carry their own spacing.
 
-The footer VAT line keeps its wording, because that wording is part of the pending legal pass. The
-theme overrides neither of its snippets, and only its look changed.
+The wording of the footer VAT line is a text in the shop's database, see
+[shop-config.md](shop-config.md). The theme overrides neither of its snippets, and only its look changed.
 
 ## Deploy
 

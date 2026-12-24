@@ -35,14 +35,14 @@ setup() {
     [ "$(doli_put_count)" -eq 0 ]
 }
 
-@test "a dry run names all three records and the manual company step" {
+@test "a dry run names all three records and the command for the organisation record" {
     doli_set_address
     [ "$status" -eq 0 ]
     [[ "$output" == *"member Ada Example"* ]]
     [[ "$output" == *"user Ada Example"* ]]
     [[ "$output" == *"thirdparty Example Supplies"* ]]
     [[ "$output" == *"3 to change, 0 already current"* ]]
-    [[ "$output" == *"Home, Setup, Company/Organization"* ]]
+    [[ "$output" == *"company-setup.sh --apply MAIN_INFO_SOCIETE_ADDRESS="* ]]
 }
 
 @test "apply writes all three records" {

@@ -63,6 +63,21 @@ h3, .h3 { font-size: clamp(1.15rem, calc(1.05rem + 0.5vw), 1.375rem); line-heigh
   color: var(--sdwa5-green-text-immutable);
 }
 
+// ---------------------------------------------------------- Close buttons
+//
+// The core draws the cross as a black picture, which the dark background hid.
+.btn-close {
+  --bs-btn-close-filter: var(--sdwa5-close-filter-immutable);
+}
+
+// ---------------------------------------------------------------- Tables
+//
+// The core breaks words anywhere in CMS texts, which cut "Xone:92" in two on a
+// phone. A table keeps its words and scrolls sideways in its frame.
+.cms-element-text .table-responsive {
+  word-break: normal;
+}
+
 // ----------------------------------------------------------------- Links
 //
 // Bootstrap derives the link colour from $primary, and SdWa5 green on a light
@@ -298,6 +313,11 @@ a.line-item-label:hover,
     &:focus-visible {
       background: transparent;
       color: var(--sdwa5-green-text-immutable);
+    }
+
+    // The core gives the cross the text colour of a filled button.
+    .icon {
+      color: inherit;
     }
   }
 }

@@ -63,7 +63,7 @@ EXPECTED_TCP_OPEN="${EXPECTED_TCP_OPEN:-22 80 443}"
 
 # A site with a path is fetched there instead of at /, for an application whose / redirects to
 # its login, as Paperless-ngx does.
-RECHECK_SITES="${RECHECK_SITES:-sdwa5.org chimodiazz.sdwa5.org docs.sdwa5.org vault.sdwa5.org erp.sdwa5.org paper.sdwa5.org/accounts/login/ paper.ripper.sdwa5.org/accounts/login/}"
+RECHECK_SITES="${RECHECK_SITES:-sdwa5.org sdwa5.org/docs/ admin.sdwa5.org/admin chimodiazz.sdwa5.org vault.sdwa5.org erp.sdwa5.org paper.sdwa5.org/accounts/login/ paper.ripper.sdwa5.org/accounts/login/}"
 HSTS_SITES="${HSTS_SITES:-docs.sdwa5.org vault.sdwa5.org erp.sdwa5.org paper.sdwa5.org paper.ripper.sdwa5.org}"
 HSTS_MIN_AGE="${HSTS_MIN_AGE:-31536000}"
 HTTP3_SITE="${HTTP3_SITE:-sdwa5.org}"
@@ -102,7 +102,7 @@ RESTORE_CHECK="${RESTORE_CHECK:-$MONITORING_DIR/database-restore-check.sh}"
 ACCOUNT_CHECK="${ACCOUNT_CHECK:-$MONITORING_DIR/account-check.sh}"
 SANDBOX_CHECK="${SANDBOX_CHECK:-$MONITORING_DIR/sandbox-check.sh}"
 ACCESS_LOG_DIR="${ACCESS_LOG_DIR:-/var/log/caddy}"
-ACCESS_LOG_SITES="${ACCESS_LOG_SITES:-sdwa5.org vault.sdwa5.org erp.sdwa5.org paper.sdwa5.org paper.ripper.sdwa5.org chimodiazz.sdwa5.org docs.sdwa5.org}"
+ACCESS_LOG_SITES="${ACCESS_LOG_SITES:-sdwa5.org admin.sdwa5.org vault.sdwa5.org erp.sdwa5.org paper.sdwa5.org paper.ripper.sdwa5.org chimodiazz.sdwa5.org docs.sdwa5.org}"
 
 PORT_TIMEOUT="${PORT_TIMEOUT:-3}"
 PROBE_TIMEOUT="${PROBE_TIMEOUT:-2}"

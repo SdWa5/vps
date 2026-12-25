@@ -1,0 +1,92 @@
+[
+  {
+    "entity": "cms_slot",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "019f14287889719aaa533225b8a2d1f9",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h1>Sound System Hardware</h1>\n<p>SdWa5 runs a self-built, fully active sound system with 30 kW RMS. All enclosures are self-built except two original Tecnare tops. Signal chain: mixer → DSP 8×8 → amplifiers → speakers.</p>\n<p>How it is set changes with every event. The <a href=\"/docs/dsp/stack.html\">settings</a>, the <a href=\"/docs/dsp/wiring.html\">wiring</a> and the <a href=\"/docs/dsp/measurements.html\">measurements</a> are in our docs. Our <a href=\"/docs/sound-reinforcement/\">handbook</a> explains how live sound works.</p>"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h1>Sound-System-Hardware</h1>\n<p>SdWa5 betreibt ein selbst gebautes, vollaktives Sound System mit 30 kW RMS. Bis auf zwei originale Tecnare-Tops sind alle Gehäuse Eigenbau. Signalkette: Mixer → DSP 8×8 → Verstärker → Lautsprecher.</p>\n<p>Wie es eingestellt ist, ändert sich mit jedem Event. Die <a href=\"/de/docs/dsp/stack.html\">Einstellungen</a>, die <a href=\"/de/docs/dsp/wiring.html\">Verkabelung</a> und die <a href=\"/de/docs/dsp/measurements.html\">Messungen</a> stehen in unserer englischen Doku. Unser <a href=\"/de/docs/sound-reinforcement/\">Handbuch</a> erklärt auf Englisch, wie Live-Sound funktioniert.</p>"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "019f1428799a725d97adfa374688c8d5",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h2>Enclosures</h2>\n<p>Plans, CAD files and 3D models are free to download from our <a href=\"/docs/build-plans/\">build plans</a>.</p>\n<div class=\"row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4\">\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/flexy-folded-horn-hybrid/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Folded horn subwoofer with an open mouth\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/docs/build-plans/flexy-folded-horn-hybrid/\">Flexy folded horn by MrFlexy SMPS</a></h3><p class=\"card-text\">12 × folded horn hybrid sub, self-built<br>38–200 Hz, 1800 W RMS, 8 Ω<br>18Sound 18NLW9601 ×4 and 18NLW9600 ×8</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/self-built-top-2x12/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Horn top with one mid horn above two stacked horns\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/docs/build-plans/self-built-top-2x12/\">SdWa5 2×12″ and Tecnare M2122</a></h3><p class=\"card-text\">3 × 3-way horn top, 2 original M2122 and 1 self-built<br>150–20000 Hz, 1560 W RMS<br>2 × 12″, 1 × 2″ and 2 × 1″ drivers on 2 amp channels</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/achenbach-18/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Subwoofer with a grille across its front\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/docs/build-plans/achenbach-18/\">Achenbach 18″</a></h3><p class=\"card-text\">6 × bass reflex sub, self-built<br>35–1000 Hz, 1000 W RMS, 8 Ω<br>B&amp;C 18TBW100</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/eighteensound-2way-15/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Top with a round horn above a 15 inch woofer and two ports\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/docs/build-plans/eighteensound-2way-15/\">18Sound 15″ 2-way top</a></h3><p class=\"card-text\">2 × 2-way bass reflex top, self-built<br>60–20000 Hz, 550 W RMS, 8 Ω<br>18Sound 15W700 and ND1460 on XT1464</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<div class=\"card-body\"><h3 class=\"card-title h5\">SKRAM by Josh Ricci</h3><p class=\"card-text\">2 × folded horn hybrid sub, self-built, 2 more in production, 6 planned<br>15–120 Hz, 1800 W RMS, 8 Ω<br>18Sound 21NLW9601</p></div></div></div>\n</div>"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h2>Gehäuse</h2>\n<p>Pläne, CAD-Dateien und 3D-Modelle gibt es gratis bei unseren <a href=\"/de/docs/build-plans/\">Bauplänen</a>.</p>\n<div class=\"row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4\">\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/flexy-folded-horn-hybrid/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Folded-Horn-Subwoofer mit offenem Hornmund\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/de/docs/build-plans/flexy-folded-horn-hybrid/\">Flexy folded horn von MrFlexy SMPS</a></h3><p class=\"card-text\">12 × Folded Horn Hybrid Sub, Eigenbau<br>38–200 Hz, 1800 W RMS, 8 Ω<br>18Sound 18NLW9601 ×4 und 18NLW9600 ×8</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/self-built-top-2x12/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Horn-Top mit einem Mittelhorn über zwei gestapelten Hörnern\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/de/docs/build-plans/self-built-top-2x12/\">SdWa5 2×12″ und Tecnare M2122</a></h3><p class=\"card-text\">3 × 3-Wege-Horn-Top, 2 originale M2122 und 1 Eigenbau<br>150–20000 Hz, 1560 W RMS<br>2 × 12″-, 1 × 2″- und 2 × 1″-Treiber an 2 Verstärkerkanälen</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/achenbach-18/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Subwoofer mit einem Gitter über der ganzen Front\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/de/docs/build-plans/achenbach-18/\">Achenbach 18″</a></h3><p class=\"card-text\">6 × Bassreflex-Sub, Eigenbau<br>35–1000 Hz, 1000 W RMS, 8 Ω<br>B&amp;C 18TBW100</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<img class=\"card-img-top\" src=\"/docs/build-plans/eighteensound-2way-15/preview-closed.webp\" width=\"1200\" height=\"900\" loading=\"lazy\" alt=\"Top mit einem runden Horn über einem 15-Zoll-Tieftöner und zwei Ports\">\n<div class=\"card-body pt-3\"><h3 class=\"card-title h5\"><a class=\"stretched-link\" href=\"/de/docs/build-plans/eighteensound-2way-15/\">18Sound 15″ 2-Wege-Top</a></h3><p class=\"card-text\">2 × 2-Wege-Bassreflex-Top, Eigenbau<br>60–20000 Hz, 550 W RMS, 8 Ω<br>18Sound 15W700 und ND1460 auf XT1464</p></div></div></div>\n<div class=\"col\"><div class=\"card h-100\">\n<div class=\"card-body\"><h3 class=\"card-title h5\">SKRAM von Josh Ricci</h3><p class=\"card-text\">2 × Folded Horn Hybrid Sub, Eigenbau, 2 weitere in Produktion, geplant 6<br>15–120 Hz, 1800 W RMS, 8 Ω<br>18Sound 21NLW9601</p></div></div></div>\n</div>"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "019f14287a997317874c5315282317c1",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h2>Amplifiers</h2>\n<div class=\"table-responsive\"><table class=\"table table-bordered table-striped\">\n<thead><tr><th>Model</th><th>Brand</th><th>Qty</th></tr></thead>\n<tbody>\n<tr><td>MM14K</td><td>GISEN</td><td>4</td></tr>\n<tr><td>TIP10000q</td><td>Tulun / Play / Prokustk</td><td>1</td></tr>\n<tr><td>M60D</td><td>GISEN</td><td>1</td></tr>\n<tr><td>EP4000</td><td>Behringer</td><td>1, as a spare</td></tr>\n</tbody></table></div>\n<p>The <a href=\"/docs/dsp/wiring.html\">wiring</a> shows which amplifier drives which speakers.</p>"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h2>Verstärker</h2>\n<div class=\"table-responsive\"><table class=\"table table-bordered table-striped\">\n<thead><tr><th>Modell</th><th>Marke</th><th>Anz.</th></tr></thead>\n<tbody>\n<tr><td>MM14K</td><td>GISEN</td><td>4</td></tr>\n<tr><td>TIP10000q</td><td>Tulun / Play / Prokustk</td><td>1</td></tr>\n<tr><td>M60D</td><td>GISEN</td><td>1</td></tr>\n<tr><td>EP4000</td><td>Behringer</td><td>1 als Reserve</td></tr>\n</tbody></table></div>\n<p>Welcher Verstärker welche Lautsprecher antreibt, zeigt die <a href=\"/de/docs/dsp/wiring.html\">Verkabelung</a>.</p>"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "019f14287bd172b69364d51780220bb9",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h2>Signal Processing (DSP)</h2>\n<p>Two processors sit between the mixer and the amplifiers, an 8×8 Matrix DSP by the t.racks and a DCX2496 by Behringer. Their filters, delays, limiters and routing are in the <a href=\"/docs/dsp/stack.html\">settings</a>.</p>\n<p>We wrote a free <a href=\"/docs/software/dsp-editor/\">editor for the t.racks DSP 8x8</a> that runs on Linux.</p>"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h2>Signalverarbeitung (DSP)</h2>\n<p>Zwischen Mixer und Verstärkern sitzen zwei Prozessoren, ein 8×8-Matrix-DSP von the t.racks und ein DCX2496 von Behringer. Ihre Filter, Delays, Limiter und ihr Routing stehen in den <a href=\"/de/docs/dsp/stack.html\">Einstellungen</a>.</p>\n<p>Für den t.racks DSP 8x8 haben wir einen freien <a href=\"/de/docs/software/dsp-editor/\">Editor für Linux</a> geschrieben.</p>"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+]

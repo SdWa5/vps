@@ -29,20 +29,208 @@
         "parentId": "019c36d7497172cfb7b2e3668d0bef8f",
         "afterCategoryId": "4edaf90711a040c5ba72bfa8ad3346b8",
         "type": "link",
+        "cmsPageId": "019c36d7852973adad5cae98ff60723f",
         "active": true,
         "visible": true,
         "translations": {
           "en-GB": {
             "name": "Docs",
             "linkType": "external",
-            "externalLink": "https://docs.sdwa5.org/",
+            "externalLink": "/docs/",
             "linkNewTab": false
           },
           "de-DE": {
             "name": "Doku",
             "linkType": "external",
-            "externalLink": "https://docs.sdwa5.org/",
+            "externalLink": "/de/docs/",
             "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "bb2ee10abf3b1aa3797bb9b0a8953754",
+        "parentId": "11163699ef604bcc9c8484c416aebc84",
+        "afterCategoryId": null,
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "All docs",
+            "linkType": "external",
+            "externalLink": "/docs/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Alle Dokus",
+            "linkType": "external",
+            "externalLink": "/de/docs/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "390fb6d5906f3c70dc6cb1b35a7e069e",
+        "parentId": "11163699ef604bcc9c8484c416aebc84",
+        "afterCategoryId": "bb2ee10abf3b1aa3797bb9b0a8953754",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Handbook",
+            "linkType": "external",
+            "externalLink": "/docs/sound-reinforcement/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Handbuch",
+            "linkType": "external",
+            "externalLink": "/de/docs/sound-reinforcement/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "2b908f5d7952724febda962a6fb96fdb",
+        "parentId": "11163699ef604bcc9c8484c416aebc84",
+        "afterCategoryId": "390fb6d5906f3c70dc6cb1b35a7e069e",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Build plans",
+            "linkType": "external",
+            "externalLink": "/docs/build-plans/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Baupläne",
+            "linkType": "external",
+            "externalLink": "/de/docs/build-plans/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "83eb9650b639365fed24be740eafe7fa",
+        "parentId": "11163699ef604bcc9c8484c416aebc84",
+        "afterCategoryId": "2b908f5d7952724febda962a6fb96fdb",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Software",
+            "linkType": "external",
+            "externalLink": "/docs/software/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Software",
+            "linkType": "external",
+            "externalLink": "/de/docs/software/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "ead5010f93a34154f2d21e7cc9e4091a",
+        "parentId": "4edaf90711a040c5ba72bfa8ad3346b8",
+        "afterCategoryId": null,
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Settings",
+            "linkType": "external",
+            "externalLink": "/docs/dsp/stack.html",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Einstellungen",
+            "linkType": "external",
+            "externalLink": "/de/docs/dsp/stack.html",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "a4dad050c7f727511b7e47233b04f8ec",
+        "parentId": "4edaf90711a040c5ba72bfa8ad3346b8",
+        "afterCategoryId": "ead5010f93a34154f2d21e7cc9e4091a",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Wiring",
+            "linkType": "external",
+            "externalLink": "/docs/dsp/wiring.html",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Verkabelung",
+            "linkType": "external",
+            "externalLink": "/de/docs/dsp/wiring.html",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "f9bd42dd9038a87016bc013ee6d31ce1",
+        "parentId": "4edaf90711a040c5ba72bfa8ad3346b8",
+        "afterCategoryId": "a4dad050c7f727511b7e47233b04f8ec",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Event runbook",
+            "linkType": "external",
+            "externalLink": "/docs/dsp/event-runbook.html",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Event-Ablauf",
+            "linkType": "external",
+            "externalLink": "/de/docs/dsp/event-runbook.html",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "f723418955f255f9ee43ce7f9ef1bdb0",
+        "parentId": "bbff9a6ffc5a493c840cfee55040fb1a",
+        "afterCategoryId": "35cae268c1b243c4934328334909afac",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Statutes",
+            "linkType": "external",
+            "externalLink": "/docs/association/statutes/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Statuten",
+            "linkType": "external",
+            "externalLink": "/de/docs/association/statutes/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "01a2a56a5b7a73b9a452c8e707e7abe5",
+        "translations": {
+          "en-GB": {
+            "externalLink": "/docs/"
+          },
+          "de-DE": {
+            "externalLink": "/de/docs/"
           }
         }
       },
@@ -199,7 +387,7 @@
           },
           "de-DE": {
             "metaTitle": "Free Tekno Sticker von SdWa5",
-            "metaDescription": "Hier findest du Sticker vom Free Tekno Sound System SdWa5."
+            "metaDescription": "Hier findest du Aufkleber und Sticker vom Free Tekno Sound System SdWa5."
           }
         }
       },
@@ -255,7 +443,7 @@
             "config": {
               "content": {
                 "source": "static",
-                "value": "<h3 align=\"center\"><a href=\"https://docs.sdwa5.org/\">Docs &amp; Build Plans</a></h3><p align=\"center\">Speaker build plans, a handbook on live sound and our software. Free for everyone.</p><p align=\"center\"><a href=\"https://docs.sdwa5.org/\">Read →</a></p>"
+                "value": "<h3 align=\"center\"><a href=\"/docs/\">Docs &amp; Build Plans</a></h3><p align=\"center\">Speaker build plans, a handbook on live sound and our software. Free for everyone.</p><p align=\"center\"><a href=\"/docs/\">Read →</a></p>"
               }
             }
           },
@@ -263,9 +451,48 @@
             "config": {
               "content": {
                 "source": "static",
-                "value": "<h3 align=\"center\"><a href=\"https://docs.sdwa5.org/\">Doku &amp; Baupläne</a></h3><p align=\"center\">Lautsprecher-Baupläne, ein Handbuch für Live-Sound und unsere Software. Auf Englisch und gratis.</p><p align=\"center\"><a href=\"https://docs.sdwa5.org/\">Lesen →</a></p>"
+                "value": "<h3 align=\"center\"><a href=\"/de/docs/\">Doku &amp; Baupläne</a></h3><p align=\"center\">Lautsprecher-Baupläne, ein Handbuch für Live-Sound und unsere Software. Auf Englisch und gratis.</p><p align=\"center\"><a href=\"/de/docs/\">Lesen →</a></p>"
               }
             }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "entity": "product",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "2f4410eb8257459d8bfe0c16cc60a688",
+        "translations": {
+          "de-DE": {
+            "description": "<p>Ein Set aus Maßstabsmodellen unserer PA im Maßstab 1:12: fünf SKRAM-Subwoofer und drei Tops, genug für das Rig im Bild. Nebeneinander messen die Subs etwa 26 cm, und das Set ist aus PLA 3D-gedruckt.</p><p>Der SKRAM ist ein Entwurf von Josh Ricci, und sein Modell ist aus seinem CAD gebaut. Die Tops stammen aus unseren offenen 3D-Modellen der SdWa5-PA, die bei unseren <a href=\"/de/docs/build-plans/\">Bauplänen</a> stehen. Sepp hat sie auf einem Anycubic Kobra 3 Max gedruckt.</p>"
+          },
+          "en-GB": {
+            "description": "<p>A set of scale models of our PA at 1:12: five SKRAM subwoofers and three tops, enough to build the rig in the picture. Side by side the subs measure about 26 cm across, and the set is 3D printed in PLA.</p><p>The SKRAM is a design by Josh Ricci, and its model is built from his CAD. The tops come from our open 3D models of the SdWa5 PA, which are published among our <a href=\"/docs/build-plans/\">build plans</a>. Sepp printed them on an Anycubic Kobra 3 Max.</p>"
+          }
+        }
+      },
+      {
+        "id": "56248103a590451bb5fec7182846226a",
+        "translations": {
+          "de-DE": {
+            "description": "<p>Ein Maßstabsmodell eines der Tops unserer PA im Maßstab 1:12. Es misst etwa 4,1 × 8,0 × 4,3 cm und ist aus schwarzem PLA 3D-gedruckt.</p><p>Die Geometrie stammt aus unseren offenen 3D-Modellen der SdWa5-PA, die bei unseren <a href=\"/de/docs/build-plans/\">Bauplänen</a> stehen. Sepp hat es auf einem Anycubic Kobra 3 Max gedruckt.</p>"
+          },
+          "en-GB": {
+            "description": "<p>A scale model of one of the tops of our PA at 1:12. It measures about 4.1 × 8.0 × 4.3 cm and is 3D printed in black PLA.</p><p>The geometry comes from our open 3D models of the SdWa5 PA, which are published among our <a href=\"/docs/build-plans/\">build plans</a>. Sepp printed it on an Anycubic Kobra 3 Max.</p>"
+          }
+        }
+      },
+      {
+        "id": "cc39abcaebae44069f879a53e54b98b5",
+        "translations": {
+          "de-DE": {
+            "description": "<p>Ein Maßstabsmodell eines unserer selbstgebauten SKRAM-Subwoofer im Maßstab 1:12. Es misst etwa 5,2 × 7,7 × 6,8 cm und ist aus PLA 3D-gedruckt, mit dem Gitter seiner Hornöffnung und dem 21-Zoll-Treiber dahinter.</p><p>Der SKRAM ist ein Entwurf von Josh Ricci, und das Modell ist aus seinem CAD gebaut. Unsere 3D-Modelle der SdWa5-PA stehen bei unseren <a href=\"/de/docs/build-plans/\">Bauplänen</a>.</p>"
+          },
+          "en-GB": {
+            "description": "<p>A scale model of one of our self-built SKRAM subwoofers at 1:12. It measures about 5.2 × 7.7 × 6.8 cm and is 3D printed in PLA, with the vent array of its horn mouth and the 21\" driver behind it.</p><p>The SKRAM is a design by Josh Ricci, and the model is built from his CAD. Our 3D models of the SdWa5 PA are published among our <a href=\"/docs/build-plans/\">build plans</a>.</p>"
           }
         }
       }
@@ -280,28 +507,28 @@
         "setId": "019c36d74a4a73138e8cc658753f3aba",
         "translationKey": "header.searchNoResult",
         "author": "user",
-        "value": "No results found. Our docs and build plans have their own search at <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+        "value": "No results found."
       },
       {
         "id": "8e2b9d34c6f14f7fb1a2d5e07c93ab22",
         "setId": "019c36d74a4a73138e8cc658753b7a9b",
         "translationKey": "header.searchNoResult",
         "author": "user",
-        "value": "Keine Suchergebnisse gefunden. Unsere Doku und Baupläne haben eine eigene Suche auf <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+        "value": "Keine Suchergebnisse gefunden."
       },
       {
         "id": "a17f40e2d9b84c3c8b6e4f925d01cd33",
         "setId": "019c36d74a4a73138e8cc658753f3aba",
         "translationKey": "listing.emptyResultMessage",
         "author": "user",
-        "value": "No products found. Our docs and build plans have their own search at <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+        "value": "No products found."
       },
       {
         "id": "c49a5b7e13d24d6aa7f8096be2f4de44",
         "setId": "019c36d74a4a73138e8cc658753b7a9b",
         "translationKey": "listing.emptyResultMessage",
         "author": "user",
-        "value": "Keine Produkte gefunden. Unsere Doku und Baupläne haben eine eigene Suche auf <a href=\"https://docs.sdwa5.org/\">docs.sdwa5.org</a>."
+        "value": "Keine Produkte gefunden."
       },
       {
         "id": "3fce15a6356642dcaa27aa28b2d3728c",

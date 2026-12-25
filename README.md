@@ -39,7 +39,7 @@ docker compose up -d
 | OpenDHT node (public Jami DHT node) | udp 4222, IPv4, public | docker-compose.yml |
 | Restic backup      | —                             | docker-compose.yml             |
 | Chimo Diazz (switched off) | https://chimodiazz.sdwa5.org (placeholder) | projects/chimodiazz/docker-compose.yml (profile: chimodiazz, own [sandbox](docs/sandbox.md)) |
-| SdWa5 docs         | https://docs.sdwa5.org        | — (Caddy static, [docs/docs-site.md](docs/docs-site.md)) |
+| SdWa5 docs         | https://sdwa5.org/docs/       | — (in the frame of Shopware, [docs/docs-site.md](docs/docs-site.md)) |
 | Minecraft (inactive) | :25565                      | docker-compose.yml (profile: minecraft) |
 
 ## Credentials

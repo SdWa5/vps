@@ -160,7 +160,7 @@ setup() {
     [ "$(recheck_status isolation:dolibarr)" = OK ]
     [ "$(recheck_status accounts:host)" = OK ]
     [ "$(recheck_status sandbox:host)" = OK ]
-    [ "$(grep -cE '^logs:[^[:space:]]+[[:space:]]+OK' <<<"$output")" -eq 7 ]
+    [ "$(grep -cE '^logs:[^[:space:]]+[[:space:]]+OK' <<<"$output")" -eq 8 ]
     [ "$(recheck_status host:complete)" = OK ]
 }
 

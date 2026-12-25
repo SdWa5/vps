@@ -1,0 +1,50 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "About (en)",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "en",
+      "old": "<a href=\"https://docs.sdwa5.org/association/statutes/\">statutes</a>, <a href=\"https://docs.sdwa5.org/\">",
+      "new": "<a href=\"/docs/association/statutes/\">statutes</a>, <a href=\"/docs/\">"
+    },
+    {
+      "label": "About (de)",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "de",
+      "old": "<a href=\"https://docs.sdwa5.org/association/statutes/\">Statuten</a>, <a href=\"https://docs.sdwa5.org/\">",
+      "new": "<a href=\"/de/docs/association/statutes/\">Statuten</a>, <a href=\"/de/docs/\">"
+    },
+    {
+      "label": "Membership (en)",
+      "slot": "019f1439855172bd8f746a24b7e989a2",
+      "lang": "en",
+      "old": "<a href=\"https://docs.sdwa5.org/association/statutes/\">",
+      "new": "<a href=\"/docs/association/statutes/\">"
+    },
+    {
+      "label": "Membership (de)",
+      "slot": "019f1439855172bd8f746a24b7e989a2",
+      "lang": "de",
+      "old": "<a href=\"https://docs.sdwa5.org/association/statutes/\">",
+      "new": "<a href=\"/de/docs/association/statutes/\">"
+    },
+    {
+      "label": "Events (en)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "en",
+      "old": "<p><em>No upcoming events announced — we just show up. Follow the flyers.</em></p>",
+      "new": "<p><em>No upcoming events announced — we just show up. Follow the flyers.</em></p>\n<p>After an event we publish how the rig stood and what we measured, such as at <a href=\"/docs/dsp/krampustek-rig.html\">Krampustek 2026</a>.</p>"
+    },
+    {
+      "label": "Events (de)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "de",
+      "old": "<p><em>Keine angekündigten Events — wir kommen einfach. Follow the flyers.</em></p>",
+      "new": "<p><em>Keine angekündigten Events — wir kommen einfach. Follow the flyers.</em></p>\n<p>Nach einem Event veröffentlichen wir, wie das Rig stand und was wir gemessen haben, zum Beispiel beim <a href=\"/de/docs/dsp/krampustek-rig.html\">Krampustek 2026</a>.</p>"
+    }
+  ]
+}

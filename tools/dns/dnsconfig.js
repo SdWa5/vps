@@ -14,6 +14,7 @@ D("sdwa5.org", REGISTRAR_NONE, DnsProvider(DESEC),
     // Sites on the VPS. Add a name here before its block goes into the Caddyfile, because Caddy retries
     // the certificate of a name without DNS forever.
     A("@", VPS),
+    A("admin", VPS),
     A("chimodiazz", VPS),
     A("docs", VPS),
     A("erp", VPS),

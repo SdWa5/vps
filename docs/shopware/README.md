@@ -1,7 +1,7 @@
 # sdwa5.org Shopware Documentation
 
 **Shopware 6.7** · own FrankenPHP image · https://sdwa5.org
-Admin: https://sdwa5.org/admin · `admin` / see project memory
+Admin: https://admin.sdwa5.org · `admin` / see project memory
 
 - [Admin API](admin-api.md) — auth grants, MCP integration, key API patterns
 - [Image](image.md) — build, ship, deploy with the deployment helper, the local mirror, rollback

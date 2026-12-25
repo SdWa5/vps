@@ -101,11 +101,19 @@ always leads to the English page, so the German texts carry none.
 Everything that is no text in a slot, such as a menu entry, a tile, a snippet or the title of a page for search
 engines, is written with `tools/shopware/sync.sh`. Its file is the body of Shopware's sync API with the ids of the
 records, so a second run changes nothing and a new id creates the record. The files that were run stay in
-`tools/shopware/sync/`.
+`tools/shopware/sync/`. A value stands in only one of them, so a change goes into the file that has it.
 
 ```bash
 tools/shopware/sync.sh tools/shopware/sync/docs-and-search.json            # what would change
 tools/shopware/sync.sh tools/shopware/sync/docs-and-search.json --apply    # write it
+```
+
+`--undo OLD.json` also saves what the shop holds before the write, as a file for the same script that takes the change
+back. Records the change created are deleted by it. It is the only copy of the old values, so it is never overwritten.
+
+```bash
+tools/shopware/sync.sh FILE.json --undo OLD.json --apply    # write it and keep the way back
+tools/shopware/sync.sh OLD.json --apply                     # take it back
 ```
 
 The title and description of a page for search engines are `metaTitle` and `metaDescription` of its category. Those
@@ -131,12 +139,15 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 |--------------------|--------------------------|-----------------------------------------------------------|
 | About SdWa5        | /About-SdWa5/            | About SdWa5                                               |
 | ↳ Membership       | /About-SdWa5/Membership/ | Membership info + contact form (bilingual)                |
+| ↳ Statutes         | /docs/association/statutes/ | none, a link into the docs                             |
 | Events             | /Events/                 | Events                                                    |
 | ↳ Event Inquiry    | /Events/Event-Inquiry/   | Contact form + what-to-include checklist (bilingual)      |
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |
 | Artists & Friends  | /Artists-Friends/        | 🚧 in progress — DJs (MEQ1) + Friends incl. darkbloc 🇹🇷; PSL (IG) + Scheiterhaufen (FB) linked (bilingual) |
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
-| Docs               | https://docs.sdwa5.org/  | none, a link to the [docs site](../docs-site.md)          |
+| ↳ Settings, Wiring, Event runbook | /docs/dsp/… | none, links into the [docs](../docs-site.md)            |
+| Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
+| ↳ All docs, Handbook, Build plans, Software | /docs/… | none, links into the docs                         |
 | Gallery            | /Gallery/                | Galerie (11 Flyer images, image-gallery block)            |
 | Requests & Contact | /Requests-Contact/       | Booking & Contact                                         |
 | Clothing & Merch   | /Clothing-Merch/         | → Clothing, Stickers, Accessories, Buttons (last)         |
@@ -145,8 +156,16 @@ Order set via `afterCategoryId` linked-list chain. CMS page names carry no "page
 → "Music / Mixes", "Booking & Contact page" → "Booking & Contact"). Homepage has link tiles: About, Events, Merch,
 Music / Mixes, Hardware, Docs & Build Plans.
 
-The search box finds products only. When it finds none, the snippets `header.searchNoResult` and
-`listing.emptyResultMessage` name the search of the docs site.
+"Docs" is a category of the type link, which cannot open by itself on a desktop, because the pointer opens its flyout
+and a flyout names its own category only for pages. So "All docs" leads to the index. The links are data in
+[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). "Docs" names a page
+layout although it shows none, because the readiness check of a [deploy](image.md#deploy) opens the first entry of
+the main menu whose layout is a product list, the default of a new category.
+
+**The Hardware page is an overview, and every fact has one home.** It names what the system consists of and how many
+of each there are. Settings, delays, gains, routing and what drives what change with an event, so they stand only in
+the [docs](https://sdwa5.org/docs/dsp/stack.html), which the page links. Its texts are in
+[`tools/shopware/sync/hardware.json`](../../tools/shopware/sync/hardware.json).
 
 **The homepage sections carry the classes the theme styles, and they have to stay.** The hero image section
 (position 0) is `full_width` with the class `sdwa5-hero`, the hero text section (position 1) has
@@ -194,7 +213,7 @@ The payment and shipping page has no address of its own and no entry in the navi
 ## Footer
 
 - **Footer navigation** (`footerCategoryId`, rendered as columns): **Follow Us** (Facebook,
-  Instagram, YouTube), **Admin** (Vault vault.sdwa5.org, Docs docs.sdwa5.org, ERP erp.sdwa5.org)
+  Instagram, YouTube), **Admin** (Vault vault.sdwa5.org, Docs /docs/, ERP erp.sdwa5.org)
 - **Footer service navigation** (`serviceCategoryId`, rendered as a flat bottom-bar link row):
   Rechtliches — Impressum, Datenschutz, AGB, Widerrufsrecht
 - **Contact column**: info@sdwa5.org + link to /Requests-Contact/, in German to /de/Booking-Kontakt/ (via
@@ -204,6 +223,6 @@ The payment and shipping page has no address of its own and no entry in the navi
 `--apply`:
 
 ```bash
-tools/shopware/footer-link.sh Admin Docs https://docs.sdwa5.org            # what would change
-tools/shopware/footer-link.sh Admin Docs https://docs.sdwa5.org --apply    # write it
+tools/shopware/footer-link.sh Admin Docs https://sdwa5.org/docs/            # what would change
+tools/shopware/footer-link.sh Admin Docs https://sdwa5.org/docs/ --apply    # write it
 ```

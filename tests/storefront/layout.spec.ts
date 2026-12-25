@@ -81,7 +81,7 @@ test('header logo has as much visible space above as below', async ({ page }) =>
 // One page per CMS layout in use. The Gallery is a full-width section, whose
 // block row stuck out 20 px on each side before SdWa5Theme 1.2.6. It is 11 MB
 // large, and six projects that load it at once need longer than the default 30 s.
-for (const path of ['/', '/Gallery/', '/About-SdWa5', '/Hardware/']) {
+for (const path of ['/', '/Gallery/', '/About-SdWa5', '/Hardware/', '/docs/', '/docs/dsp/stack.html']) {
   test(`${path} does not scroll sideways`, async ({ page }) => {
     test.setTimeout(2 * 60_000);
     await page.goto(path);
@@ -108,6 +108,7 @@ test.describe('desktop header', () => {
       'language flag': settings.locator('.top-bar-language .dropdown-toggle .language-flag'),
       'language text': settings.locator('.top-bar-language .dropdown-toggle .top-bar-nav-text'),
       'donate button': page.locator('.sdwa5-donate-btn'),
+      'search button': page.locator('.sdwa5-header__search .pf-trigger-btn'),
     });
     await expect(settings).toHaveScreenshot('header-settings.png');
   });
@@ -157,6 +158,12 @@ test.describe('offcanvas menu', () => {
 
     await expectLevel(language, pieces);
     await expect(actions).toHaveScreenshot('offcanvas-actions.png');
+  });
+
+  test('the cross has the colour of its button', async ({ page }) => {
+    const close = (await openOffcanvas(page)).locator('.offcanvas-close');
+
+    await expect(close.locator('svg')).toHaveCSS('fill', await close.evaluate(button => getComputedStyle(button).color));
   });
 
   test('donate heart is level with its text', async ({ page }) => {

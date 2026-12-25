@@ -11,20 +11,30 @@ site_block() {
     awk -v site="$1" '$0 == site " {" { s = 1 } s { print } s && /^}$/ { exit }' "$REPO_ROOT/Caddyfile"
 }
 
-@test "sdwa5.org enforces the storefront CSP and leaves the admin and the APIs out" {
+@test "sdwa5.org enforces the storefront CSP and leaves the APIs out" {
     local block
     block="$(site_block https://sdwa5.org)"
-    grep -q '@storefront not path /admin /admin/\* /api /api/\* /store-api /store-api/\* /csp-report$' <<<"$block"
+    grep -q '@storefront not path /api /api/\* /store-api /store-api/\* /csp-report$' <<<"$block"
     grep -q "header @storefront Content-Security-Policy \"default-src 'self';.*frame-src 'self' https://w.soundcloud.com;.*object-src 'none';.*report-uri /csp-report\"" <<<"$block"
     ! grep -q 'Content-Security-Policy-Report-Only' <<<"$block" || false
 }
 
-@test "only sdwa5.org and the static docs.sdwa5.org carry a CSP, so the other sites keep their upstream behaviour" {
-    local site
-    [ "$(grep -cE '^[[:space:]]*header .*Content-Security-Policy' "$REPO_ROOT/Caddyfile")" -eq 2 ]
-    for site in https://sdwa5.org docs.sdwa5.org; do
-        [ "$(site_block "$site" | grep -cE '^[[:space:]]*header .*Content-Security-Policy')" -eq 1 ]
-    done
+@test "the administration of Shopware answers under its own host name only" {
+    local block
+    block="$(site_block https://sdwa5.org)"
+    grep -qxF '    @admin path /admin /admin/*' <<<"$block"
+    grep -qxF '    redir @admin https://admin.sdwa5.org/admin' <<<"$block"
+
+    block="$(site_block admin.sdwa5.org)"
+    grep -qxF '    redir / /admin' <<<"$block"
+    grep -qxF '    reverse_proxy 127.0.0.1:8001 {' <<<"$block"
+    ! grep -qE 'import docs|file_server' <<<"$block" || false
+}
+
+@test "only sdwa5.org carries a CSP, so the other sites keep their upstream behaviour" {
+    [ "$(grep -cE '^[[:space:]]*header .*Content-Security-Policy' "$REPO_ROOT/Caddyfile")" -eq 1 ]
+    # The search of the docs is WebAssembly.
+    site_block https://sdwa5.org | grep -q "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';"
 }
 
 @test "csp reports are answered by Caddy and logged without the client address" {
@@ -49,7 +59,8 @@ site_block() {
 
 @test "every site imports the access log under its own name" {
     local pair block
-    for pair in https://sdwa5.org:sdwa5.org vault.sdwa5.org:vault.sdwa5.org erp.sdwa5.org:erp.sdwa5.org \
+    for pair in https://sdwa5.org:sdwa5.org admin.sdwa5.org:admin.sdwa5.org \
+        vault.sdwa5.org:vault.sdwa5.org erp.sdwa5.org:erp.sdwa5.org \
         paper.sdwa5.org:paper.sdwa5.org paper.ripper.sdwa5.org:paper.ripper.sdwa5.org \
         chimodiazz.sdwa5.org:chimodiazz.sdwa5.org docs.sdwa5.org:docs.sdwa5.org; do
         block="$(site_block "${pair%:*}")"
@@ -114,38 +125,39 @@ is_reserved() {
     done
 }
 
-@test "docs.sdwa5.org leaves it to its pages which of them search engines may list" {
-    local block
-    block="$(site_block docs.sdwa5.org)"
-    [ -n "$block" ]
-    ! grep -qi 'X-Robots-Tag' <<<"$block" || false
+# The rules of the docs below sdwa5.org/docs/, which the shop's block imports.
+docs_rules() {
+    awk '$0 == "(docs) {" { s = 1 } s { print } s && /^}$/ { exit }' "$REPO_ROOT/Caddyfile"
 }
 
-@test "docs.sdwa5.org sends /dsp/ to the first page of SdWa5/dsp, which has no index page" {
+@test "docs.sdwa5.org sends every address to the same page below sdwa5.org/docs/" {
     local block
     block="$(site_block docs.sdwa5.org)"
-    grep -qF 'redir /dsp/ /dsp/overview.html 302' <<<"$block"
+    grep -qE '^    redir https://sdwa5\.org/docs\{uri\} 301$' <<<"$block"
+    ! grep -qE 'file_server|reverse_proxy' <<<"$block" || false
+    site_block https://sdwa5.org | grep -qx '    import docs'
 }
 
-@test "docs.sdwa5.org serves the built pages, lets them load nothing from elsewhere and answers errors with the 404 page" {
+@test "the docs come from the shop, and from disk while it is away" {
     local block
-    block="$(site_block docs.sdwa5.org | sed -n '/^    handle {/,/^    }/p')"
-    grep -qF "header Content-Security-Policy \"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; " <<<"$block"
-    ! grep -q 'https\?:' <<<"$block" || false
+    block="$(docs_rules | sed -n '/^    handle @docs_page {/,/^    }/p')"
+    grep -qE '^\s+reverse_proxy 127\.0\.0\.1:8001 \{$' <<<"$block"
+    grep -qE '^\s+@docs_away status 3xx 5xx$' <<<"$block"
+    grep -qE '^\s+error 503$' <<<"$block"
+
+    block="$(docs_rules | sed -n '/^    handle_errors 5xx {/,/^    }/p')"
+    grep -qE '^\s+handle @docs_page \{$' <<<"$block"
     grep -qE '^\s+root \* /opt/docker/docs-src/web/public$' <<<"$block"
-
-    block="$(site_block docs.sdwa5.org | sed -n '/^    handle_errors {/,/^    }/p')"
-    grep -qE '^\s+root \* /opt/docker/docs-src/web/public$' <<<"$block"
-    grep -qF 'rewrite * /404.html' <<<"$block"
+    grep -qE '^\s+status 200$' <<<"$block"
 }
 
-@test "docs.sdwa5.org sends Markdown and links that leave docs/ to GitHub, and two manuals to their pages" {
+@test "the docs send Markdown and links that leave docs/ to GitHub, and two manuals to their pages" {
     local block
-    block="$(site_block docs.sdwa5.org)"
-    grep -qF '@repository path /files/* /tools/*' <<<"$block"
-    grep -qF 'redir @repository https://github.com/SdWa5/dsp/blob/main{path} 302' <<<"$block"
-    grep -qF '@markdown path *.md' <<<"$block"
-    grep -qF 'redir @markdown https://github.com/SdWa5/dsp/blob/main/docs{path} 302' <<<"$block"
-    grep -qF 'redir /dsp/automation.md /software/dsp-editor/auto-eq/ 301' <<<"$block"
-    grep -qF 'redir /dsp/protocol.md /software/dsp-editor/protocol/ 301' <<<"$block"
+    block="$(docs_rules)"
+    grep -qF 'redir @docs_dsp {re.1}/overview.html 302' <<<"$block"
+    grep -qF '@docs_repository path /files/* /tools/*' <<<"$block"
+    grep -qF 'redir @docs_repository https://github.com/SdWa5/dsp/blob/main{path} 302' <<<"$block"
+    grep -qF 'redir @docs_text https://github.com/SdWa5/dsp/blob/main/docs/{re.1} 302' <<<"$block"
+    grep -qF 'redir /dsp/automation.md /docs/software/dsp-editor/auto-eq/ 301' <<<"$block"
+    grep -qF 'redir /dsp/protocol.md /docs/software/dsp-editor/protocol/ 301' <<<"$block"
 }

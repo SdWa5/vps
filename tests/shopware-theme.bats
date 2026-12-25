@@ -191,7 +191,7 @@ snippet_keys() {
     for f in $(grep -rl 'sw_extends' "$VIEWS"); do
         blocks="$(grep -cE '\{% block [a-z_]+ %\}' "$f" || true)"
         parents="$(grep -cE 'parent\(\)' "$f" || true)"
-        replaced="$(grep -cE '\{% block (layout_top_bar|layout_header_navigation_toggle|layout_header_logo_image) %\}' "$f" || true)"
+        replaced="$(grep -cE '\{% block (layout_top_bar|layout_header_navigation_toggle|layout_header_logo_image|layout_header_search|layout_header_search_toggle|base_head|base_main_inner) %\}' "$f" || true)"
         [ "$parents" -ge "$(( blocks - replaced ))" ] || { echo "$f: $blocks blocks, $parents parent() calls"; return 1; }
     done
 }

@@ -10,7 +10,10 @@ import { sitemapPages } from './sitemap';
 // left out, so a failing run sends no report to the site.
 const POLICY = (process.env.SDWA5_CSP_POLICY ?? '').replace(/;\s*report-uri [^;]*/, '');
 
-const UNLISTED = ['/checkout/cart', '/account/login', '/account/register', '/search?search=sticker'];
+const UNLISTED = [
+  '/checkout/cart', '/account/login', '/account/register', '/search?search=sticker',
+  '/de/docs/', '/docs/dsp/hall-sessions.html',
+];
 const SOUNDCLOUD = 'https://w.soundcloud.com/player/';
 
 type Violation = { directive: string; blocked: string; disposition: string };

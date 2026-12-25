@@ -48,7 +48,7 @@ flowchart LR
 
     DHT(("Jami peers<br/>OpenDHT · ns.jami.net"))
     GD[("Shared Drive SdWa5 Backup<br/>rclone:sdwa5backup:restic-backups")]
-    U -- " sdwa5.org " --> C
+    U -- " sdwa5.org, admin.sdwa5.org " --> C
     U -- " vault.sdwa5.org " --> C
     U -- " erp.sdwa5.org " --> C
     U -- " chimodiazz.sdwa5.org " --> C

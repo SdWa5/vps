@@ -251,10 +251,15 @@ tools/shopware/dev-instance.sh console ARGS
 tools/shopware/dev-instance.sh purge      # remove volumes and fetched copies
 ```
 
-`restore` unpacks the data into five volumes, starts the database on an internal network, imports the archive, ends
+`restore` unpacks the data and the docs into six volumes, starts the database on an internal network, imports the archive, ends
 a maintenance that the archive carries from a core update, runs the same helper call as `deploy.sh` with `SHOPWARE_DEPLOYMENT_STAGING=1`, asserts the result in the database,
 starts the application, runs `system:check --context=pre_rollout` and only then starts the proxy on
-`127.0.0.1:8090`.
+`127.0.0.1:8090`. The proxy is Caddy with the rules of the [docs](../docs-site.md) from production's `Caddyfile`. This
+shows a build of `SdWa5/docs` from this computer instead of production's:
+
+```bash
+docker cp "$OUT/." sdwa5-shopware-dev:/var/www/docs/web/public/
+```
 
 Shopware's staging mode, configured in
 [`staging.yaml`](../../shopware-html-data/config/packages/staging.yaml), is what Shopware's docs require after

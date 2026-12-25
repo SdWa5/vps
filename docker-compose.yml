@@ -147,6 +147,9 @@ services:
       - ./shopware-data/sitemap:/var/www/html/public/sitemap
       - ./shopware-data/theme:/var/www/html/public/theme
       - ./shopware-data/log:/var/www/html/var/log
+      # The pages below /docs/. Mounted one by one, because docs-src/ itself is closed to other accounts.
+      - ./docs-src/dsp:/var/www/docs/dsp:ro
+      - ./docs-src/web:/var/www/docs/web:ro
       - ./hardening/php/99-php-security-mitigation.ini:/usr/local/etc/php/conf.d/99-php-security-mitigation.ini:ro
     secrets:
       # APP_SECRET, INSTANCE_ID and DATABASE_URL, owner 82 (www-data), see docs/shopware/image.md#secrets.

@@ -1,11 +1,18 @@
 # SdWa5 docs site
 
-Caddy serves [docs.sdwa5.org](https://docs.sdwa5.org/) as static files since 2026-12-23.
+The docs are a part of the shop's website, [sdwa5.org/docs/](https://sdwa5.org/docs/), with its menu, footer and
+light or dark look. Their texts stay in Git.
 
-| Path            | Content                                                                    | Source                         |
-|-----------------|----------------------------------------------------------------------------|--------------------------------|
-| `/dsp/`         | the sound system                                                           | `SdWa5/dsp`, `docs/` on `main` |
-| everything else | index, search, handbook, build plans, software manuals, statutes, 404 page | `SdWa5/docs`, branch `web`     |
+| Path below `/docs/` | Content                                                          | Source                         |
+|---------------------|------------------------------------------------------------------|--------------------------------|
+| `dsp/`              | the sound system                                                 | `SdWa5/dsp`, `docs/` on `main` |
+| everything else     | index, search, handbook, build plans, software manuals, statutes | `SdWa5/docs`, branch `web`     |
+
+`DocsController` of the [SdWa5Theme](shopware/theme.md#docs) reads a page from disk and puts the shop's frame around
+it, in the language of the address: `/docs/` in English, `/de/docs/` in German. The texts are the same in both. Caddy
+serves pictures, downloads and the search index itself, and it answers with the plain page while the shop is away or in
+maintenance, so the settings of the rig stay readable at an event. Its rules are the snippet `docs` of the
+[`Caddyfile`](../Caddyfile). `docs.sdwa5.org`, the address until December 2026, redirects.
 
 The pages of `SdWa5/dsp` are committed there, so a new rig setting is online
 within five minutes. All others are built by
@@ -25,17 +32,26 @@ The pages of `SdWa5/dsp` are also read from a local checkout, so their links sta
 relative. On the site, Caddy redirects the ones that name a Markdown file or
 leave `docs/` to GitHub, except for the two manuals that have a page here. A link
 into a folder besides `files/` and `tools/` needs that folder in the
-`@repository` matcher of the `Caddyfile`.
+`@docs_repository` matcher of the `Caddyfile`.
 
-Nobody reads the built pages before they are online, so their
-`Content-Security-Policy` lets them load nothing from elsewhere and run no inline
-script. The pages below `/dsp/` have inline scripts and get no policy.
+## Search
+
+One search covers the docs, the pages of the shop and its products, from the
+button in the header of every page. `SdWa5/docs` builds its index and reads the
+pages of the shop from the sitemaps, so a new product or a changed text is found
+after the next daily run.
+
+The title and the description of a page weigh most, so they name it in the words
+a visitor types. The docs are English, and the German search finds their main
+pages by the sentences in `german` of `scripts/site/catalog.mjs`.
 
 ## Search engines
 
 Search engines may list every page that does not ask them not to. The hall and
 home pages of `SdWa5/dsp` do, with a `noindex` that `src/Docs/PageHead.php` writes
-there. `robots.txt` names the sitemap, and `SdWa5/docs` builds both.
+there. The shop's `robots.txt` names the sitemap, which `SdWa5/docs` builds. The
+German address of a page names the English one as the original, because the text
+is the same.
 
 An address stays once search engines know it. A page that moves needs a redirect
 in the `Caddyfile`.
@@ -51,8 +67,8 @@ minutes. Manual runs take the same lock as cron.
 
 Treat the checkouts as disposable. Git keeps the files of replaced builds in
 `docs-src/web`, up to 2 MB for each, and `git gc` does not free them. To get the
-space back, delete that folder and run the script at once, because the site is
-gone until it is done.
+space back, delete that folder, run the script and restart the shop at once. The
+docs are gone until then, because the shop's container still holds the old folder.
 
 ```bash
 /opt/docker/monitoring/docs-deploy.sh --dry-run
@@ -71,12 +87,14 @@ does, needs a line in `SOURCES` and a Caddy route.
 
 ## Installation
 
-These steps set the site up on a new host. Its name has to resolve to that host
-first ([DNS records](dns.md#change-a-record)), so Caddy can get a certificate.
+These steps set the docs up on a new host, before the shop's container starts there
+for the first time. Docker would create the folders it mounts and the first pull
+would refuse them.
 
 On the VPS as root, update the checkout, prepare the document root and run
 the first pull of every source. The ignored `docs-src/` directory grants access to the
-`caddy` group while keeping “other” bits clear for the sandbox check.
+`caddy` group while keeping “other” bits clear for the sandbox check. The container
+gets the two folders in it, which everyone may read.
 
 ```bash
 cd /opt/docker
@@ -87,24 +105,18 @@ runuser -u caddy -- test -r /opt/docker/docs-src/dsp/docs/overview.html
 runuser -u caddy -- test -r /opt/docker/docs-src/web/public/index.html
 ```
 
-Validate as the service user so the new access log has the correct owner.
-Install the config before reloading because `/etc/caddy/Caddyfile` is a copy.
-See [Caddy](caddy.md#caddyfile).
+Install the [Caddyfile](caddy.md#caddyfile), and the job that pulls every five minutes:
 
 ```bash
-runuser -u caddy -- caddy validate --adapter caddyfile --config /opt/docker/Caddyfile
-install -m 644 -o root -g root /opt/docker/Caddyfile /etc/caddy/Caddyfile
-systemctl reload caddy
 install -m 644 -o root -g root monitoring/cron.d/docs-deploy /etc/cron.d/docs-deploy
 ```
 
-Check the certificate, the 308 redirect from `/dsp`, the search and that an
-unknown address answers 404 with the site's own page. This command follows every
-link of the site and names the broken ones:
+`tests/storefront/run.sh --project docs` checks the frame, the menu and the search
+([theme.md](shopware/theme.md#what-the-tests-guard)). This command follows every link of the docs and names the broken ones:
 
 ```bash
 cd "$(mktemp -d)"
-LC_ALL=C wget --spider --recursive --level=inf --no-verbose https://docs.sdwa5.org/ 2>&1 | grep -A20 'broken link'
+LC_ALL=C wget --spider --recursive --no-parent --level=inf --no-verbose https://sdwa5.org/docs/ 2>&1 | grep -A20 'broken link'
 ```
 
 `Found no broken links.` counts only with a `Downloaded:` line below it, because `wget` prints it as well

@@ -69,6 +69,64 @@
     }
 }
 
+# The docs below sdwa5.org/docs/, see docs/docs-site.md. The shop puts its frame around the pages. Their files come
+# from disk, and so do the pages while the shop is away, then without its frame.
+(docs) {
+    @docs_folder path_regexp ^(/de)?/docs(/[\w/-]*[\w-])?$
+    redir @docs_folder {path}/ 308
+    # SdWa5/dsp has no index page; its first tab is Overview.
+    @docs_dsp path_regexp ^((/de)?/docs/dsp)/$
+    redir @docs_dsp {re.1}/overview.html 302
+
+    @docs_file {
+        path_regexp ^(/de)?/docs/.*\.\w+$
+        not path *.html
+    }
+    handle @docs_file {
+        route {
+            uri strip_prefix /de
+            uri strip_prefix /docs
+
+            # The rig pages link Markdown files and files outside docs/. Two have a page here, GitHub renders the others.
+            redir /dsp/automation.md /docs/software/dsp-editor/auto-eq/ 301
+            redir /dsp/protocol.md /docs/software/dsp-editor/protocol/ 301
+            @docs_text path_regexp ^/dsp/(.+\.md)$
+            redir @docs_text https://github.com/SdWa5/dsp/blob/main/docs/{re.1} 302
+            @docs_repository path /files/* /tools/*
+            redir @docs_repository https://github.com/SdWa5/dsp/blob/main{path} 302
+
+            encode zstd gzip
+            root * /opt/docker/docs-src/web/public
+            file_server
+        }
+    }
+
+    @docs_page path /docs/* /de/docs/*
+    handle @docs_page {
+        # The shop answers a docs page with 200 or 404. A redirect leads to its maintenance page.
+        reverse_proxy 127.0.0.1:8001 {
+            transport http {
+                response_header_timeout 10s
+            }
+            @docs_away status 3xx 5xx
+            handle_response @docs_away {
+                error 503
+            }
+        }
+    }
+    handle_errors 5xx {
+        handle @docs_page {
+            uri strip_prefix /de
+            uri strip_prefix /docs
+            encode zstd gzip
+            root * /opt/docker/docs-src/web/public
+            file_server {
+                status 200
+            }
+        }
+    }
+}
+
 # Main domain - Shopware
 https://sdwa5.org {
     # First-visit browser-language redirect: German browsers land on /de.
@@ -87,16 +145,19 @@ https://sdwa5.org {
     import block_dockware_tools
     import hide_server_headers
     import access_log sdwa5.org
+    import docs
+
+    @admin path /admin /admin/*
+    redir @admin https://admin.sdwa5.org/admin
 
     # Content-Security-Policy for the storefront, enforced since 2026-10-25 after
     # a week of report-only, see docs/caddy.md. Shopware's storefront template
-    # sends none, while the admin sends Shopware's own policy, so /admin and the
-    # APIs are left alone. The policy allows sdwa5.org itself and the SoundCloud
+    # sends none, and the APIs are left alone. The policy allows sdwa5.org itself and the SoundCloud
     # player that the Music/Mixes page loads after a click; 'unsafe-inline' stays
     # because each page carries inline scripts without a nonce.
     # tests/storefront/csp.spec.ts checks this line against every page.
-    @storefront not path /admin /admin/* /api /api/* /store-api /store-api/* /csp-report
-    header @storefront Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /csp-report"
+    @storefront not path /api /api/* /store-api /store-api/* /csp-report
+    header @storefront Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'self' https://w.soundcloud.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; report-uri /csp-report"
 
     # Browsers POST their violation reports here. Caddy answers them itself and
     # writes them only to their own log, without the client address; they do not
@@ -132,6 +193,18 @@ https://sdwa5.org {
         reverse_proxy 127.0.0.1:8001 {
             lb_try_duration 15s
         }
+    }
+}
+
+# Shopware's administration has a host name of its own, so no script of a page on sdwa5.org can read its login.
+# Shopware knows no shop under this name and answers every page of the storefront with a 400.
+admin.sdwa5.org {
+    import hide_server_headers
+    import access_log admin.sdwa5.org
+    redir / /admin
+
+    reverse_proxy 127.0.0.1:8001 {
+        lb_try_duration 15s
     }
 }
 
@@ -237,42 +310,10 @@ chimodiazz.sdwa5.org {
     }
 }
 
+# The docs moved below sdwa5.org/docs/. Shared and printed addresses keep working.
 docs.sdwa5.org {
     import hide_server_headers
     import access_log docs.sdwa5.org
     header Strict-Transport-Security "max-age=31536000"
-    encode zstd gzip
-
-    redir /dsp /dsp/ 308
-    # SdWa5/dsp has no index page; its first tab is Overview.
-    redir /dsp/ /dsp/overview.html 302
-
-    # The pages also link to Markdown files and to files outside docs/. GitHub renders both.
-    @repository path /files/* /tools/*
-    redir @repository https://github.com/SdWa5/dsp/blob/main{path} 302
-
-    # These two have a page here.
-    redir /dsp/automation.md /software/dsp-editor/auto-eq/ 301
-    redir /dsp/protocol.md /software/dsp-editor/protocol/ 301
-
-    handle_path /dsp/* {
-        @markdown path *.md
-        redir @markdown https://github.com/SdWa5/dsp/blob/main/docs{path} 302
-        root * /opt/docker/docs-src/dsp/docs
-        file_server
-    }
-
-    handle {
-        # CI builds these pages with npm packages and nobody reads them before they are online. So they load nothing
-        # from elsewhere and run no inline script. The search is WebAssembly.
-        header Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
-        root * /opt/docker/docs-src/web/public
-        file_server
-    }
-
-    handle_errors {
-        root * /opt/docker/docs-src/web/public
-        rewrite * /404.html
-        file_server
-    }
+    redir https://sdwa5.org/docs{uri} 301
 }

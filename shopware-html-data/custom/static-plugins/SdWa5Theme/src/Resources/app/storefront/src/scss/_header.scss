@@ -61,11 +61,6 @@
     padding-bottom: 0 !important;
   }
 
-  // Full width below the row on phones, where the core search toggle opens it.
-  > .header-search-col {
-    order: 3;
-  }
-
   > .header-actions-col {
     order: 2;
     flex: 0 0 auto;
@@ -99,33 +94,6 @@
   .header-row .sdwa5-donate-btn {
     max-width: 7.5rem;
   }
-}
-
-@media (min-width: 576px) {
-  .header-row {
-    > .header-search-col {
-      order: 2;
-      flex: 1 1 0;
-      width: auto;
-    }
-
-    > .header-actions-col {
-      order: 3;
-      margin-left: 0;
-    }
-  }
-
-  // The search column is visible only in the shop context. Without it the
-  // actions have to be pushed to the right edge by themselves.
-  body:not(.sdwa5-shop-context) .header-row > .header-actions-col {
-    margin-left: auto;
-  }
-}
-
-// The core's second burger for tablets lives inside the search column. The
-// burger left of the logo replaces it.
-.header-search-col > .row > .col-sm-auto {
-  display: none !important;
 }
 
 .header-logo-main {
@@ -165,6 +133,58 @@
 // Every merch price is zero, so the total next to the cart icon says nothing.
 .header-cart-total {
   display: none !important;
+}
+
+// ------------------------------------------------------------------ Search
+//
+// Pagefind brings its own elements, here they only get the colours of the
+// theme. Below 992 px the button is the icon alone, like its neighbours.
+
+pagefind-modal,
+pagefind-modal-trigger {
+  --pf-background: var(--sdwa5-surface-immutable);
+  --pf-text: var(--sdwa5-text-immutable);
+  --pf-text-secondary: var(--sdwa5-muted-immutable);
+  --pf-text-muted: var(--sdwa5-muted-immutable);
+  --pf-border: var(--sdwa5-border-immutable);
+  --pf-border-focus: var(--sdwa5-green-text-immutable);
+  --pf-outline-focus: var(--sdwa5-green-text-immutable);
+  --pf-hover: var(--sdwa5-border-immutable);
+  --pf-mark: var(--sdwa5-green-text-immutable);
+  --pf-border-radius: 2px;
+}
+
+// Pagefind resets its elements with a rule that only !important beats, and its
+// English label starts with a small letter.
+.pf-trigger-text {
+  text-transform: capitalize !important;
+}
+
+.sdwa5-header__search {
+  --pf-input-height: 2rem;
+  display: flex;
+  margin-right: 0.5rem;
+
+  .pf-trigger-btn {
+    padding: 0 0.7rem !important;
+    font-family: var(--sdwa5-font-mono) !important;
+    font-size: 0.7rem !important;
+  }
+
+  .pf-trigger-text {
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sdwa5-header__search {
+    margin-right: 0;
+
+    .pf-trigger-text {
+      display: none !important;
+    }
+  }
 }
 
 // ---------------------------------------------------------- Settings column
@@ -367,7 +387,7 @@
 
 // ------------------------------------------------------------- Shop context
 //
-// The body class comes from base.html.twig. Search, account and currency are
+// The body class comes from base.html.twig. Account and currency are
 // shop tools and stay off the content pages. The cart stays visible there only
 // while it holds something, which the core shows as a badge that
 // CartWidgetPlugin fills in client-side.
@@ -376,8 +396,6 @@
 // content pages, which is the old behaviour rather than a broken one.
 
 body:not(.sdwa5-shop-context) {
-  .header-search-col,
-  .search-toggle,
   .account-menu,
   .top-bar-currency {
     display: none !important;
@@ -387,7 +405,6 @@ body:not(.sdwa5-shop-context) {
     display: none !important;
   }
 
-  .header-actions-col > .row > :has(> .search-toggle),
   .header-actions-col > .row > :has(> .account-menu),
   .header-actions-col > .row > :has(> .header-cart:not(:has(.header-cart-badge))) {
     display: none !important;

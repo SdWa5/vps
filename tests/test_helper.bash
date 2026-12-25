@@ -546,8 +546,8 @@ recheck_setup() {
     export ACCESS_LOG_DIR="$BATS_TEST_TMPDIR/caddy"
     mkdir -p "$ACCESS_LOG_DIR"
     local site
-    for site in sdwa5.org vault.sdwa5.org erp.sdwa5.org paper.sdwa5.org paper.ripper.sdwa5.org chimodiazz.sdwa5.org \
-        docs.sdwa5.org; do
+    for site in sdwa5.org admin.sdwa5.org vault.sdwa5.org erp.sdwa5.org paper.sdwa5.org paper.ripper.sdwa5.org \
+        chimodiazz.sdwa5.org docs.sdwa5.org; do
         printf '%s\n' '{"request":{"uri":"/?page=2","headers":{"User-Agent":["t"]}},"status":200}' > "$ACCESS_LOG_DIR/access-$site.log"
     done
 

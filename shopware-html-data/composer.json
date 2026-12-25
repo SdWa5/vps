@@ -9,7 +9,7 @@
         "frosh/platform-thumbnail-processor": "^5.4",
         "frosh/shopmon": "^0.2.1",
         "frosh/tools": "^3.18",
-        "sdwa5/sdwa5-theme": "1.2.10",
+        "sdwa5/sdwa5-theme": "1.3.0",
         "shopware/administration": "*",
         "shopware/core": "~6.7.0",
         "shopware/deployment-helper": "^0.1.13",

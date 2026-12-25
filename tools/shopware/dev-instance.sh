@@ -12,8 +12,9 @@
 # directory outside the repository, and the copy is made harmless before
 # anything can reach it:
 #   - Shopware and its database sit on an internal Docker network without
-#     egress, so no mail, webhook or Shopmon report can leave it. A socat
-#     container publishes it on 127.0.0.1 only, and it starts last.
+#     egress, so no mail, webhook or Shopmon report can leave it. A Caddy
+#     container publishes it on 127.0.0.1 only, and it starts last. It serves
+#     the docs by the rules of production's Caddyfile.
 #   - MAILER_DSN=null://null.
 #   - Shopware's staging mode, which the helper run alone applies with
 #     SHOPWARE_DEPLOYMENT_STAGING=1: mail delivery off, every domain on the
@@ -44,7 +45,8 @@
 #   SDWA5_SHOPWARE_DEV_PORT      local port, default 8090
 #   SDWA5_SHOPWARE_SSH           production host, default root@sdwa5.org
 #   SDWA5_SHOPWARE_DATA          shop data on the host, default /opt/docker/shopware-data
-#   SDWA5_SHOPWARE_DATA_PATHS    paths below it, default "files media thumbnail sitemap";
+#   SDWA5_SHOPWARE_DATA_PATHS    paths below it, default "files media thumbnail sitemap
+#                                ../docs-src";
 #                                a public/ prefix is dropped in the copy
 #   SDWA5_SHOPWARE_ARCHIVE       archive path on the host,
 #                                default /opt/docker/database-backup/shopware_db.tar.gz
@@ -58,7 +60,7 @@ DEV_DIR="${SDWA5_SHOPWARE_DEV_DIR:-$HOME/.local/share/$PREFIX}"
 DEV_PORT="${SDWA5_SHOPWARE_DEV_PORT:-8090}"
 DEV_SSH="${SDWA5_SHOPWARE_SSH:-root@sdwa5.org}"
 DEV_DATA_REMOTE="${SDWA5_SHOPWARE_DATA:-/opt/docker/shopware-data}"
-DEV_DATA_PATHS="${SDWA5_SHOPWARE_DATA_PATHS:-files media thumbnail sitemap}"
+DEV_DATA_PATHS="${SDWA5_SHOPWARE_DATA_PATHS:-files media thumbnail sitemap ../docs-src}"
 DEV_ARCHIVE_REMOTE="${SDWA5_SHOPWARE_ARCHIVE:-/opt/docker/database-backup/shopware_db.tar.gz}"
 APP="$PREFIX"
 # The _db suffix lets monitoring/database-backup.sh run against it.
@@ -69,10 +71,10 @@ WEB_NETWORK="$PREFIX-web"
 # Volume name suffix and mount point in the application container.
 DATA_VOLUMES=(files:/var/www/html/files media:/var/www/html/public/media
     thumbnail:/var/www/html/public/thumbnail sitemap:/var/www/html/public/sitemap
-    theme:/var/www/html/public/theme)
+    theme:/var/www/html/public/theme docs-src:/var/www/docs)
 MYSQL_VOLUME="$PREFIX-mysql"
 # Pinned like every other image, and only ever forwards inbound connections.
-PROXY_IMAGE="alpine/socat:1.8.1.1"
+PROXY_IMAGE="caddy:2.11.9"
 LOCAL_URL="http://localhost:$DEV_PORT"
 
 # compose_image, deployment_helper and system_check come from the lib. die() below replaces the lib's.
@@ -197,11 +199,18 @@ start_application() {
 
 # A port cannot be published from an --internal network, so a proxy on its own
 # network publishes it and joins the internal one afterwards. Shopware itself
-# never gets a route out.
+# never gets a route out. The image's binary does not start without the one capability.
 start_proxy() {
-    docker run --detach --name "$PROXY" --network "$WEB_NETWORK" --cap-drop ALL \
-        --publish "127.0.0.1:$DEV_PORT:8080" \
-        "$PROXY_IMAGE" TCP-LISTEN:8080,fork,reuseaddr "TCP:$APP:8000" >/dev/null
+    {
+        printf '{\n    admin off\n    auto_https off\n    persist_config off\n}\n'
+        sed -n "/^(docs) {\$/,/^}\$/{s/127\.0\.0\.1:8001/$APP:8000/;p}" "$REPO_ROOT/Caddyfile"
+        printf ':8080 {\n    import docs\n    reverse_proxy %s:8000\n}\n' "$APP"
+    } > "$DEV_DIR/Caddyfile"
+    docker run --detach --name "$PROXY" --network "$WEB_NETWORK" --user "$(id -u):$(id -g)" \
+        --cap-drop ALL --cap-add NET_BIND_SERVICE --publish "127.0.0.1:$DEV_PORT:8080" \
+        --mount "type=bind,src=$DEV_DIR/Caddyfile,dst=/etc/caddy/Caddyfile,readonly" \
+        --mount "type=volume,src=$PREFIX-docs-src,dst=/opt/docker/docs-src,readonly" \
+        "$PROXY_IMAGE" >/dev/null
     docker network connect "$NETWORK" "$PROXY"
 }
 
@@ -278,10 +287,10 @@ cmd_restore() {
     for entry in "${DATA_VOLUMES[@]}"; do
         mounts+=(--mount "type=volume,src=$PREFIX-${entry%%:*},dst=/data/${entry%%:*},volume-nocopy=true")
     done
-    # As root, because the volumes are new and www-data (82) must own them.
+    # As root, because the volumes are new and www-data (82) must own them. Caddy reads the docs as another user.
     docker run --rm --network none --user 0 --entrypoint sh "${mounts[@]}" \
         --mount "type=bind,src=$DEV_DIR/data.tar.gz,dst=/import/data.tar.gz,readonly" \
-        "$(app_image)" -c 'tar -xzf /import/data.tar.gz -C /data && chown -R 82:82 /data'
+        "$(app_image)" -c 'tar -xzf /import/data.tar.gz -C /data && chown -R 82:82 /data && chmod 755 /data/docs-src'
     printf 'Starting the database without a network route out.\n'
     start_database
     printf 'Importing the archive.\n'

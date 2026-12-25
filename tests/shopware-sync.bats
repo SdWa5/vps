@@ -37,13 +37,15 @@ written() {
     [[ "$output" == *"--apply"* ]]
 }
 
-@test "no file, an unknown option and anything but upserts with ids stop before any request" {
+@test "no file, an unknown option, another action and a record without id stop before any request" {
     sync
     [ "$status" -ne 0 ]
     sync "$SYNC_FILE" --frobnicate
     [ "$status" -ne 0 ]
-    jq '.[0].action = "delete"' "$SYNC_FILE" > "$BATS_TEST_TMPDIR/delete.json"
-    sync "$BATS_TEST_TMPDIR/delete.json" --apply
+    sync "$SYNC_FILE" --undo
+    [ "$status" -ne 0 ]
+    jq '.[0].action = "replace"' "$SYNC_FILE" > "$BATS_TEST_TMPDIR/action.json"
+    sync "$BATS_TEST_TMPDIR/action.json" --apply
     [ "$status" -ne 0 ]
     jq 'del(.[0].payload[0].id)' "$SYNC_FILE" > "$BATS_TEST_TMPDIR/no-id.json"
     sync "$BATS_TEST_TMPDIR/no-id.json" --apply
@@ -79,6 +81,37 @@ written() {
     [ -z "$(written)" ]
 }
 
+@test "undo saves the old values and the removal of new records" {
+    sync "$SYNC_FILE" --undo "$BATS_TEST_TMPDIR/undo.json"
+    [ "$status" -eq 0 ]
+    [ -z "$(written)" ]
+    [ "$(jq -cS . "$BATS_TEST_TMPDIR/undo.json")" = "$(jq -ncS '[
+        {entity: "category", action: "upsert", payload: [
+            {id: "about", active: true, translations: {"en-GB": {metaTitle: "About"}, "de-DE": {metaTitle: null}}}
+        ]},
+        {entity: "category", action: "delete", payload: [{id: "docs"}]}
+    ]')" ]
+}
+
+@test "undo never replaces a file and refuses a delete" {
+    printf '[]' > "$BATS_TEST_TMPDIR/undo.json"
+    sync "$SYNC_FILE" --undo "$BATS_TEST_TMPDIR/undo.json" --apply
+    [ "$status" -ne 0 ]
+    [ "$(cat "$BATS_TEST_TMPDIR/undo.json")" = "[]" ]
+    jq '.[0].action = "delete"' "$SYNC_FILE" > "$BATS_TEST_TMPDIR/delete.json"
+    sync "$BATS_TEST_TMPDIR/delete.json" --undo "$BATS_TEST_TMPDIR/new.json"
+    [ "$status" -ne 0 ]
+    [ ! -s "$STUB_SW_LOG" ]
+}
+
+@test "a delete names only records the shop still holds" {
+    jq '.[0].action = "delete"' "$SYNC_FILE" > "$BATS_TEST_TMPDIR/delete.json"
+    sync "$BATS_TEST_TMPDIR/delete.json"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *'category about id: "about" -> null'* ]]
+    [[ "$output" == *"1 fields to change."* ]]
+}
+
 @test "a failed read stops before the write" {
     printf '{"errors":[{"detail":"no"}]}' > "$STUB_SW_DIR/_api_search_category"
     sync "$SYNC_FILE" --apply
@@ -102,6 +135,27 @@ written() {
         jq -e '[.[] | select(.entity == "snippet") | .payload[] | select(has("translationKey"))]
             | group_by(.translationKey) | all(map(.setId) | unique | length == 2)' "$file"
     done
+}
+
+# Else a second run of one file would bring back what another one changed.
+@test "no value stands in two tracked files" {
+    run jq --raw-output --null-input '
+        [inputs[] | .entity as $entity | .payload[] | .id as $id
+            | del(.id) | paths(type != "object" and type != "array")
+            | "\($entity) \($id) \(map(tostring) | join("."))"]
+        | group_by(.)[] | select(length > 1) | first' "$REPO_ROOT"/tools/shopware/sync/*.json
+    [ "$status" -eq 0 ]
+    [ -z "$output" ]
+}
+
+# The readiness check of a deploy opens the first entry of the main menu whose layout is a product list. That is the
+# default of a new category, and a link has no page to open.
+@test "a link in the main menu names its layout" {
+    run jq --raw-output '.[] | select(.entity == "category") | .payload[]
+        | select(.type == "link" and .parentId == "019c36d7497172cfb7b2e3668d0bef8f" and (has("cmsPageId") | not))
+        | .id' "$REPO_ROOT"/tools/shopware/sync/*.json
+    [ "$status" -eq 0 ]
+    [ -z "$output" ]
 }
 
 # The payment page has no entry in the navigation, only this link.

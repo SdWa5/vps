@@ -1,0 +1,9 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{% block base_head %}
+    {% sw_include '@SdWa5Theme/storefront/page/docs/meta.html.twig' %}
+{% endblock %}
+
+{% block base_main_inner %}
+    {{ docsBody|raw }}
+{% endblock %}

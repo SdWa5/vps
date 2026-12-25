@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/page/robots/robots.txt.twig' %}
+
+{% block robots_txt_content_sitemap_container %}
+    {{ parent() }}
+    Sitemap: {{ app.request.schemeAndHttpHost }}/docs/sitemap.xml
+{% endblock %}

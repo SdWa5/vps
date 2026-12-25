@@ -82,6 +82,42 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.126.0] - 2026-12-25
+
+### Added
+
+- SdWa5Theme 1.3.0: [sdwa5.org/docs/](https://sdwa5.org/docs/) shows the pages of `SdWa5/docs` and `SdWa5/dsp` in the
+  frame of the shop, in both languages (`DocsController`)
+- SdWa5Theme: the search in the header finds the docs, the pages and the products
+- SdWa5Theme: `robots.txt` names the sitemap of the docs
+- `Caddyfile`: the files of the docs come from disk, and so do the pages while the shop does not answer
+- `tools/shopware/sync/docs-and-search.json`, `tools/shopware/slot-edits/one-website.json`: menu entries for the docs,
+  and links between pages, products and docs
+- `tools/shopware/sync/hardware.json`: the Hardware page as an overview
+- `tools/shopware/sync.sh`: `--undo` saves what a file replaces, and the action `delete` removes records
+- `tests/storefront/docs.spec.ts`
+- `Caddyfile`, `tools/dns/dnsconfig.js`: admin.sdwa5.org, the address of Shopware's administration
+- `docs/shopware/TODO.md`: item 15 proposes a report to Shopware
+
+### Changed
+
+- docs.sdwa5.org redirects to sdwa5.org/docs/, and sdwa5.org/admin to admin.sdwa5.org
+- `docker-compose.yml`: the shop reads the docs
+- `tools/shopware/dev-instance.sh`: the mirror has the docs, and its proxy takes the rules for them from the `Caddyfile`
+- `monitoring/`: the checks ask for sdwa5.org/docs/
+- `docs/docs-site.md`, `docs/caddy.md`, `docs/shopware/`: the docs inside the shop
+
+### Fixed
+
+- SdWa5Theme: the cross of a close button shows on its background, in the menus and in the side panels
+- SdWa5Theme: words in a table do not break on a phone
+- `tools/shopware/sync/docs-and-search.json`: the menu entry for the docs names a page layout, which the readiness
+  check of a deploy needs
+
+### Removed
+
+- `docs/shopware/TODO.md`: the items on a search for the pages and on links to public git projects
+
 ## [1.125.0] - 2026-12-24
 
 ### Added

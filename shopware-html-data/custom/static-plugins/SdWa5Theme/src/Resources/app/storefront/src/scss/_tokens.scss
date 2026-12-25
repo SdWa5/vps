@@ -29,7 +29,8 @@ $sdwa5-light: (
   'on-red': #ffffff,
   'glass': rgba(245, 245, 248, 0.78),
   'share-bg': rgba(252, 252, 253, 0.88),
-  'logo-shadow': rgba(255, 255, 255, 0)
+  'logo-shadow': rgba(255, 255, 255, 0),
+  'close-filter': none
 );
 
 $sdwa5-dark: (
@@ -47,7 +48,8 @@ $sdwa5-dark: (
   'on-red': #ffffff,
   'glass': rgba(10, 10, 15, 0.72),
   'share-bg': rgba(18, 18, 27, 0.82),
-  'logo-shadow': rgba(255, 255, 255, 0.08)
+  'logo-shadow': rgba(255, 255, 255, 0.08),
+  'close-filter': invert(1)
 );
 
 @mixin sdwa5-tokens($map) {

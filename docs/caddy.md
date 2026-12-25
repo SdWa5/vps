@@ -53,12 +53,14 @@ apt-get install --allow-downgrades -o Dpkg::Options::=--force-confold ./caddy_2.
 | Domain                    | Upstream            | Notes                              |
 |---------------------------|---------------------|------------------------------------|
 | sdwa5.org                 | http://127.0.0.1:8001 | `lb_try_duration 15s` bridges a container switch; de-browser 302→/de (see below) |
+| admin.sdwa5.org           | http://127.0.0.1:8001 | Shopware's administration, see [Hardening](#hardening); sdwa5.org/admin leads here |
 | vault.sdwa5.org           | http://127.0.0.1:8000 | sets `X-Real-IP` for Vaultwarden; `/admin` 404, HSTS |
 | erp.sdwa5.org             | http://127.0.0.1:8002 | API explorer and cron URL 404, HSTS |
 | paper.sdwa5.org           | http://127.0.0.1:8006 | `paperless` snippet: `/admin` 404, basic auth 403, HSTS |
 | paper.ripper.sdwa5.org    | http://127.0.0.1:8007 | same snippet as paper.sdwa5.org |
 | chimodiazz.sdwa5.org      | https://127.0.0.1:8444 | TLS skip verify, same shape as sdwa5.org |
-| docs.sdwa5.org            | static files          | HSTS, CSP, see [docs-site.md](docs-site.md) |
+| sdwa5.org/docs/           | http://127.0.0.1:8001, files from disk | plain pages from disk while the shop is away, see [docs-site.md](docs-site.md) |
+| docs.sdwa5.org            | none                  | 301 to sdwa5.org/docs/, HSTS |
 
 ## Caddyfile
 
@@ -101,18 +103,24 @@ Each blocked path answers a flat `404` from Caddy and never reaches the containe
 each response carried Caddy's own `Server` header plus the upstream's, for example
 `Apache/2.4.58 (Ubuntu)` or `Rocket`.
 
-sdwa5.org sends an enforcing `Content-Security-Policy` header on every storefront path, so outside `/admin`,
-`/api`, `/store-api` and `/csp-report`. Shopware's storefront template sends no policy of its own, while the
-admin sends Shopware's enforcing one, which Caddy leaves alone. The policy allows the site itself, `data:` for
+Shopware's administration answers under admin.sdwa5.org only, because it keeps its login in a cookie that scripts
+can read. No page of the shop or of the [docs](docs-site.md) runs under that name, and Shopware answers every page of
+the storefront there with a `400`. The Admin API stays at `https://sdwa5.org/api`, because its clients send their
+token themselves.
+
+sdwa5.org sends an enforcing `Content-Security-Policy` header on every storefront path, so outside `/api`,
+`/store-api` and `/csp-report`. Shopware's storefront template sends no policy of its own, while the
+administration sends Shopware's enforcing one, which Caddy leaves alone. The policy allows the site itself, `data:` for
 images and fonts, and frames from `https://w.soundcloud.com` for the player that the Music/Mixes page loads
-after a click ([cookie consent](shopware/cookie-consent.md)). `'unsafe-inline'` stays for scripts and styles,
+after a click ([cookie consent](shopware/cookie-consent.md)). `'wasm-unsafe-eval'` lets the search of the
+[docs](docs-site.md#search) run, which is WebAssembly. `'unsafe-inline'` stays for scripts and styles,
 because each page carries inline scripts without a nonce, so its gain is `object-src`, `base-uri`,
 `form-action`, `frame-ancestors` and foreign script and frame hosts, not inline XSS.
 
 The policy ran as `Content-Security-Policy-Report-Only` from 2026-10-18 and is enforced since 2026-10-25. That
 week brought one report from a browser. `tests/storefront/csp.spec.ts` then found the SoundCloud player as the
 only source the policy blocked on 76 pages, so `frame-src` was added before the switch. The spec enforces the
-policy line of the Caddyfile on every page of both sitemaps, on the cart, the login, the registration and a
+policy line of the Caddyfile on every page of the shop's sitemaps and of the docs, on the cart, the login, the registration and a
 search, and on the player behind its facade. `tests/storefront/run.sh --project csp` therefore checks a policy
 change before its deploy, and a new embed in a CMS page needs its host in the policy first.
 
@@ -136,7 +144,7 @@ headers and HSTS, see [monitoring.md](monitoring.md#security-recheck).
 ## Access logs
 
 Every site writes a JSON access log through the `access_log` snippet, to
-`/var/log/caddy/access-<site>.log` for `sdwa5.org`, `vault.sdwa5.org`, `erp.sdwa5.org`, `paper.sdwa5.org`,
+`/var/log/caddy/access-<site>.log` for `sdwa5.org`, `admin.sdwa5.org`, `vault.sdwa5.org`, `erp.sdwa5.org`, `paper.sdwa5.org`,
 `paper.ripper.sdwa5.org`, `chimodiazz.sdwa5.org` and `docs.sdwa5.org`. Caddy rolls each file daily and
 deletes rolled files after 14 days (`roll_keep_for 336h`). The files are mode 600 and owned by `caddy`.
 

@@ -8,14 +8,6 @@
 2. Layout for 404 pages Assign layout...
 3. Shop page layout for maintenance pages Select layout. Since 2026-11-04 `deploy.sh` shows that page for about a
    minute on every core update
-4. Search: include CMS pages — **measured 2026-09-08 and confirmed**. `?search=Hoodie` returns products,
-   while `Membership`, `Hardware`, `Impressum`, `Datenschutz` and `Gallery` return nothing at all, even though all
-   five exist as CMS pages and all five are in the sitemap. So the storefront search is product-only as suspected.
-   Extend it to also surface CMS pages, ideally as primary results, since sdwa5.org is primarily a homepage and the
-   shop is secondary. Shopware core has no CMS-page search, so this needs a plugin. **Whether a free one exists is
-   the open question**. Since the SdWa5Theme the search box shows only on shop pages
-   ([theme.md](theme.md#shop-context)), which is what the original note planned for the case that no plugin
-   exists. A CMS-page search would bring it back on every page
 5. Merch / Products
     1. Make use of variants and other product related shopware features
     2. Add missing product images, remove background / opacity from existing images.
@@ -71,7 +63,7 @@
           41.4 × 80.0 × 43.3 mm, so the product text stays true.
 7. SEO — verify the domain `sdwa5.org` in Google Search Console, which needs the association's Google account. The
    TXT record goes next to `sw-domain-hash` in [dnsconfig.js](../../tools/dns/dnsconfig.js). No sitemap has to be
-   submitted, because the `robots.txt` of sdwa5.org and of docs.sdwa5.org name theirs
+   submitted, because `robots.txt` names those of the shop and of the docs
 8. frosh tools system-status
     1. System Health. After the 6.7.17.1 update of 2026-12-24 production shows one warning, as it did after 6.7.16.0,
        `composer-conflicts-repository` with "not configured"
@@ -84,12 +76,8 @@
     3. Artists & Friends
         1. add links
         2. asked in SdWa5 Family Whatsapp group who wants to be featured -> wait for responses
-    4. projects and Jami, requested on 2026-11-17 and 2026-12-23
-        1. (proposal) link the owner's public git projects of `github.com/bestcodename` (agent-eta, yt-dlp-wrapper
-           and whatever item 86 of bestcodename/ai makes public next); a CMS page or a homepage section, by
-           [content-cms.md](content-cms.md). The index of [docs.sdwa5.org](https://docs.sdwa5.org/) links those of
-           `github.com/SdWa5`
-        2. (proposal) Jami: what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
+    4. Jami, requested on 2026-11-17 and 2026-12-23
+        1. (proposal) what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
            always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
            Jami ID or username goes on the page, decided by the owner on 2026-11-17
     5. (proposal) the checkout header shows Shopware's placeholder "Questions regarding your order? 12345-123456789
@@ -121,3 +109,7 @@
     1 MB have no thumbnail at all, so a phone loads the original. Find out why, presumably a media folder without
     thumbnail sizes, then run `media:generate-thumbnails` on the mirror and measure again. Over a slow line the live
     page took 18 to 34 s on 2026-12-24, longer than the 30 s that a test of `tests/storefront` has
+15. (proposal) **Report the readiness check of link entries to Shopware**. `ProductListingReadinessCheck` opens the
+    first entry of the main menu whose layout is a product list, the default of a new category. It does so for an entry
+    of the type link, too, so a link to another site fails the check and stops a deploy. Seen in 6.7.17.1, and the code
+    on `trunk` was the same on 2026-12-24, without a report of it

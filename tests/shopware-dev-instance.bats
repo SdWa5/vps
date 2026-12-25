@@ -81,7 +81,7 @@ esac"
 
 fetched_copy() {
     mkdir -p "$SDWA5_SHOPWARE_DEV_DIR"
-    data_with files media thumbnail sitemap
+    data_with files media thumbnail sitemap docs-src
     archive_with_coverage "${1:-full}"
     cp "$BATS_TEST_TMPDIR/data.tar.gz" "$BATS_TEST_TMPDIR/archive.tar.gz" "$SDWA5_SHOPWARE_DEV_DIR/"
 }
@@ -136,7 +136,7 @@ compose_service_image() {
 }
 
 @test "fetch reads the data and the archive with the new defaults and drops the public/ prefix" {
-    data_with files media thumbnail sitemap
+    data_with files media thumbnail sitemap docs-src
     archive_with_coverage full
     fake_ssh
     run bash "$DEV_SCRIPT" fetch
@@ -146,7 +146,7 @@ compose_service_image() {
     [ ! -e "$SDWA5_SHOPWARE_DEV_DIR/data.tar.gz.part" ]
     [ "$(stat -c %a "$SDWA5_SHOPWARE_DEV_DIR")" = 700 ]
     [ "$(wc -l < "$SSH_LOG")" -eq 2 ]
-    grep -qx "tar -C /opt/docker/shopware-data --transform 's,^public/,,' -czf - files media thumbnail sitemap " "$SSH_LOG"
+    grep -qx "tar -C /opt/docker/shopware-data --transform 's,^public/,,' -czf - files media thumbnail sitemap ../docs-src " "$SSH_LOG"
     grep -qx 'cat /opt/docker/database-backup/shopware_db.tar.gz' "$SSH_LOG"
 }
 
@@ -166,7 +166,7 @@ compose_service_image() {
     mkdir -p "$SDWA5_SHOPWARE_DEV_DIR"
     printf 'x' > "$SDWA5_SHOPWARE_DEV_DIR/html.tar.gz"
     printf 'x' > "$SDWA5_SHOPWARE_DEV_DIR/integration.env"
-    data_with files media thumbnail sitemap
+    data_with files media thumbnail sitemap docs-src
     archive_with_coverage full
     fake_ssh
     run bash "$DEV_SCRIPT" fetch
@@ -207,18 +207,18 @@ compose_service_image() {
     [[ "$output" == *'not a full dump'* ]]
 }
 
-@test "restore unpacks the data into five volumes owned by www-data" {
+@test "restore unpacks the data into six volumes owned by www-data" {
     fetched_copy
     fake_docker
     stub curl "printf 200"
     run bash "$DEV_SCRIPT" restore
     [ "$status" -eq 0 ]
     args="$(args_of 'run --rm --network none')"
-    for volume in files media thumbnail sitemap theme; do
+    for volume in files media thumbnail sitemap theme docs-src; do
         grep -qx -- "type=volume,src=sdwa5-shopware-dev-$volume,dst=/data/$volume,volume-nocopy=true" <<<"$args"
     done
     grep -qx -- '--user' <<<"$args"
-    grep -qx 'tar -xzf /import/data.tar.gz -C /data && chown -R 82:82 /data' <<<"$args"
+    grep -qx 'tar -xzf /import/data.tar.gz -C /data && chown -R 82:82 /data && chmod 755 /data/docs-src' <<<"$args"
 }
 
 @test "the database is only on the internal network and stops cleanly" {
@@ -291,7 +291,19 @@ compose_service_image() {
     stub curl "printf 200"
     run bash "$DEV_SCRIPT" restore
     [ "$(grep -c -- '^CALL .*--publish' "$DOCKER_LOG")" -eq 1 ]
-    grep -q -- '^CALL run --detach --name sdwa5-shopware-dev-proxy .*--publish 127.0.0.1:8090:8080 alpine/socat:.* TCP:sdwa5-shopware-dev:8000$' "$DOCKER_LOG"
+    grep -q -- '^CALL run --detach --name sdwa5-shopware-dev-proxy .*--publish 127.0.0.1:8090:8080 .* caddy:[0-9.]*$' "$DOCKER_LOG"
+}
+
+@test "the proxy serves the docs by the rules of production's Caddyfile" {
+    fetched_copy
+    fake_docker
+    stub curl "printf 200"
+    run bash "$DEV_SCRIPT" restore
+    [ "$status" -eq 0 ]
+    grep -qx '(docs) {' "$SDWA5_SHOPWARE_DEV_DIR/Caddyfile"
+    grep -qx '    import docs' "$SDWA5_SHOPWARE_DEV_DIR/Caddyfile"
+    [ "$(grep -c 'reverse_proxy sdwa5-shopware-dev:8000' "$SDWA5_SHOPWARE_DEV_DIR/Caddyfile")" -eq 2 ]
+    ! grep -q '127.0.0.1' "$SDWA5_SHOPWARE_DEV_DIR/Caddyfile" || false
 }
 
 @test "the helper runs in staging mode in a one-off container before the app starts" {
@@ -344,7 +356,7 @@ compose_service_image() {
     run env CHECK_HEALTHY=false CHECK_STATUS=ERROR bash "$DEV_SCRIPT" restore
     [ "$status" -ne 0 ]
     [[ "$output" == *'system:check failed'* ]]
-    run ! grep -q 'sdwa5-shopware-dev-proxy alpine' "$DOCKER_LOG"
+    run ! grep -q '^CALL run --detach --name sdwa5-shopware-dev-proxy' "$DOCKER_LOG"
 }
 
 @test "restore fails on a storefront that answers with an error" {
@@ -376,13 +388,13 @@ compose_service_image() {
     run ! grep -q '^CALL run --detach --name sdwa5-shopware-dev ' "$DOCKER_LOG"
 }
 
-@test "purge removes six volumes and the fetched copies" {
+@test "purge removes seven volumes and the fetched copies" {
     fetched_copy
     fake_docker
     run bash "$DEV_SCRIPT" purge
     [ "$status" -eq 0 ]
     [ ! -e "$SDWA5_SHOPWARE_DEV_DIR" ]
-    grep -qx 'CALL volume rm --force sdwa5-shopware-dev-files sdwa5-shopware-dev-media sdwa5-shopware-dev-thumbnail sdwa5-shopware-dev-sitemap sdwa5-shopware-dev-theme sdwa5-shopware-dev-mysql' "$DOCKER_LOG"
+    grep -qx 'CALL volume rm --force sdwa5-shopware-dev-files sdwa5-shopware-dev-media sdwa5-shopware-dev-thumbnail sdwa5-shopware-dev-sitemap sdwa5-shopware-dev-theme sdwa5-shopware-dev-docs-src sdwa5-shopware-dev-mysql' "$DOCKER_LOG"
 }
 
 @test "console passes its arguments to bin/console in the mirror" {

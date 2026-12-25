@@ -15,7 +15,7 @@ replaces the Shopware default Storefront theme, whose stored config stays as the
 | `theme.json` | views `[@Storefront, @Plugins, @SdWa5Theme]`, the `sw-*` colours and fonts, `sdwa5-donation-url` |
 | `app/storefront/src/scss/base.scss` | entry point, imports the partials below |
 | `…/_tokens.scss` | **every colour literal of the theme**, as light and dark token maps |
-| `…/_fonts.scss`, `_base-elements.scss` | fonts, body, headings, links, buttons, badges, offcanvas |
+| `…/_fonts.scss`, `_base-elements.scss` | fonts, body, headings, links, buttons, badges, tables, offcanvas |
 | `…/_header.scss` | sticky glass header, logo, donation button, shop context |
 | `…/_hero.scss` | homepage hero crop, hero text, link tiles |
 | `…/_footer.scss` | footer, donation line, share bar |
@@ -24,6 +24,7 @@ replaces the Shopware default Storefront theme, whose stored config stays as the
 | `views/storefront/` | Twig overrides, each block calls `parent()` unless it replaces it on purpose |
 | `views/storefront/component/product/card/` | listing cards without empty boxes, see [Product cards](#product-cards) |
 | `views/storefront/component/sdwa5/` | the donation price and the donation note, see [Merch as a donation](#merch-as-a-donation) |
+| `views/storefront/page/docs/`, `config/` | the frame of the docs, with `src/Controller/DocsController.php`, see [Docs](#docs) |
 | `snippet/{en_GB,de_DE}/` | every text the theme adds, under `sdwa5.*` |
 
 The theme config merges in this order, measured in Shopware's `DatabaseConfigLoader`: the Storefront
@@ -64,6 +65,7 @@ and those are light values chosen so that DNE's inversion lands on the Chimo Dia
 | `red-text` | `#c41c18` | `#ff4f4a` | links, tile and share links, outline buttons, paging, hero slogan |
 | `on-green` / `on-red` | `#0a0a0f` / `#ffffff` | the same | text on a green or red fill |
 | `glass`, `share-bg`, `logo-shadow` | alpha colours | alpha colours | sticky header, share bar, logo halo |
+| `close-filter` | `none` | `invert(1)` | the cross of the core's close buttons, which is a black picture |
 
 The DNE outputs in the `Dark` column were computed from its formula, so `#fcfcfd` becomes `#12121b`,
 `#101018` becomes `#e8e8f0` and `#e1e1e9` becomes `#252532`. `#1fe51f` and `#e5231f` stay
@@ -125,7 +127,7 @@ after a link is hidden.
   over it. The offcanvas copy of the toggle and the
   language dropdown below 992 px shares that alignment and keeps the core typography.
 - **Below 992 px** the row holds the burger, the logo, the donation button and the cart, and search
-  takes a line of its own on phones. The settings column is hidden, because DNE injects its toggle into
+  is the icon alone. The settings column is hidden, because DNE injects its toggle into
   the offcanvas menu there and language and currency are in the offcanvas as well. The navigation row
   is hidden too, because below 992 px it holds only the collapsed navbar's padding and border, and the
   burger opens the offcanvas menu instead.
@@ -150,7 +152,7 @@ after a link is hidden.
 sdwa5.org is primarily the association's homepage, so the shop chrome shows only where it is needed.
 `views/storefront/base.html.twig` adds the body class `sdwa5-shop-context` on product pages, search
 results, the wishlist, checkout and account pages, and on every CMS page of the type `product_list`,
-which covers the merch categories. Without that class the header hides search, the account menu and the
+which covers the merch categories. Without that class the header hides the account menu and the
 currency switcher, and it hides the cart unless the cart holds something.
 
 The class sits on `<body>` rather than in the header template, because the header is rendered as an
@@ -158,6 +160,20 @@ ESI sub-request and cannot see which page it belongs to. It depends only on the 
 stays correct. "The cart holds something" is `.header-cart:has(.header-cart-badge)`, because Shopware
 adds the badge client-side when the cart widget loads. The header cart total is hidden everywhere,
 because every merch price is €0.
+
+### Search
+
+The button in the header opens the search of the [docs](../docs-site.md#search), which covers the landing pages and the
+products too. It comes from Pagefind, whose files the site has below `/docs/pagefind/`. The core's search field knows
+products only and is gone from the header. Its result page `/search` stays reachable.
+
+## Docs
+
+`DocsController` answers `/docs/` and `/de/docs/` with the pages that `SdWa5/docs` and `SdWa5/dsp` build. It takes the
+title, the description, the preview picture and the styles from the head of the page and shows its body as the content.
+Such a page is `<body class="sdwa5-docs">` or `<body class="sdwa5-rig">`, and its styles name that class in every rule,
+so they do not reach the frame. The other way round, core styles reach the texts, and the style sheets of both
+repositories set what differs. Nothing is cached, because the rig pages change every five minutes.
 
 ## Voluntary donation
 

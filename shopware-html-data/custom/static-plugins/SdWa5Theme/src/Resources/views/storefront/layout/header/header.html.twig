@@ -3,9 +3,9 @@
 {# One header row at every width.
 
      < 992 px   [burger] [logo] ........ [search] [account] [cart] [donation]
-     >= 992 px  [logo] ... [search field] [settings] [account] [cart] [donation]
+     >= 992 px  [logo] ........ [search] [settings] [account] [cart] [donation]
 
-   Search, account and cart appear on shop pages only. The body class that
+   Account and cart appear on shop pages only. The body class that
    decides it is set in base.html.twig, and _header.scss does the hiding.
    The main navigation stays in its own row below, as in the core.
 
@@ -36,6 +36,21 @@
 {% endblock %}
 
 {% block layout_header_navigation_toggle %}{% endblock %}
+
+{# One search over landing pages, docs and merch on every page. Its index is
+   built with the docs (SdWa5/docs, scripts/site/build-site.mjs). The core's
+   field knows products only, so it goes. #}
+{% block layout_header_search %}{% endblock %}
+
+{% block layout_header_search_toggle %}
+    <div class="col-auto sdwa5-header__search">
+        <link rel="stylesheet" href="/docs/pagefind/pagefind-component-ui.css">
+        <script src="/docs/pagefind/pagefind-component-ui.js" type="module"></script>
+        <pagefind-config bundle-path="/docs/pagefind/" base-url="/"></pagefind-config>
+        <pagefind-modal-trigger hide-shortcut></pagefind-modal-trigger>
+        <pagefind-modal></pagefind-modal>
+    </div>
+{% endblock %}
 
 {# The last block of the action row, so everything added here lands at the
    right edge. The core has no block meant for extra actions, and taking over

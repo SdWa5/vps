@@ -116,3 +116,9 @@
 16. **Take `127.0.0.1` out of `SYMFONY_TRUSTED_PROXIES`** with Shopware 6.7.18.0, whose templates keep the mark of the
     page cache ([shopware#23505](https://github.com/shopware/shopware/pull/23505)). The project `https` of the
     storefront suite has to pass on the mirror without it ([image.md](image.md#proxy-headers))
+17. (proposal) **Name the page a word stands for first in the search**. Measured on the live site on 2026-12-25 with 16
+    words that each name one page, such as "wiring" and "events": the page came first for 11 of them, and for 14 with
+    Pagefind's `termSimilarity` at 5. "wiring" starts with the chapter on wireless microphones today, because both words
+    begin alike. The tag `pagefind-config` has no attribute for it, but a module script after it in the header of
+    SdWa5Theme can call
+    `PagefindComponents.configureInstance('default', { ranking: { termSimilarity: 5 } })`, tried in a browser

@@ -129,3 +129,15 @@
     kommen einfach. Follow the flyers."
     1. "Follow the flyers." becomes "Check your network.", in both languages
     2. (decision) whether "we just show up" and "wir kommen einfach" stay. The owner is not sure about it
+19. **Flyers of all past parties in the gallery**, asked for by the owner on 2026-12-25. `/Gallery/` shows 11 pictures
+    today.
+    1. Collect the flyers with name and date of each party in one folder of the media library, and list the parties
+       that have none. Some flyers are only in chats on the owner's phone, and the owner looks for them there
+    2. Check each flyer before it goes up: who drew it, and whether it shows a private address or a phone number
+    3. Item 14 comes first, because the page loads 11 MB already. New pictures need their small versions
+    4. Newest first, with name and date of the party as description, in both languages
+20. (decision) **Event calendar that shows past events**, an idea of the owner of 2026-12-25. Whether it comes, and in
+    which form. The simplest one is a list by year on the Events pages with date, name and flyer. It needs no extension
+    and uses the collection of item 19. A calendar with months pays off once dates ahead are announced, which the
+    Events pages rule out today (item 18). Also open is whether the place is named. An entry links to the page of the
+    docs with rig and measurements where there is one

@@ -53,7 +53,7 @@ flowchart LR
     U -- " erp.sdwa5.org " --> C
     U -- " chimodiazz.sdwa5.org " --> C
     U -- " paper / paper.ripper.sdwa5.org " --> C
-    U -- " docs.sdwa5.org " --> C
+    U -- " docs.sdwa5.org, www.sdwa5.org " --> C
     U -- " ssh :22 (key-only) " --> SSHD
     U -. " :25565 " .-> MC
     C --> SW & VW & DL

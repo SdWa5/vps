@@ -317,3 +317,10 @@ docs.sdwa5.org {
     header Strict-Transport-Security "max-age=31536000"
     redir https://sdwa5.org/docs{uri} 301
 }
+
+www.sdwa5.org {
+    import hide_server_headers
+    import access_log www.sdwa5.org
+    header Strict-Transport-Security "max-age=31536000"
+    redir https://sdwa5.org{uri} 301
+}

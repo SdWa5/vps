@@ -62,7 +62,8 @@ site_block() {
     for pair in https://sdwa5.org:sdwa5.org admin.sdwa5.org:admin.sdwa5.org \
         vault.sdwa5.org:vault.sdwa5.org erp.sdwa5.org:erp.sdwa5.org \
         paper.sdwa5.org:paper.sdwa5.org paper.ripper.sdwa5.org:paper.ripper.sdwa5.org \
-        chimodiazz.sdwa5.org:chimodiazz.sdwa5.org docs.sdwa5.org:docs.sdwa5.org; do
+        chimodiazz.sdwa5.org:chimodiazz.sdwa5.org docs.sdwa5.org:docs.sdwa5.org \
+        www.sdwa5.org:www.sdwa5.org; do
         block="$(site_block "${pair%:*}")"
         grep -q "import access_log ${pair##*:}\$" <<<"$block" || { echo "no access log in ${pair%:*}"; return 1; }
     done
@@ -136,6 +137,13 @@ docs_rules() {
     grep -qE '^    redir https://sdwa5\.org/docs\{uri\} 301$' <<<"$block"
     ! grep -qE 'file_server|reverse_proxy' <<<"$block" || false
     site_block https://sdwa5.org | grep -qx '    import docs'
+}
+
+@test "www.sdwa5.org sends every address to the same one at sdwa5.org" {
+    local block
+    block="$(site_block www.sdwa5.org)"
+    grep -qE '^    redir https://sdwa5\.org\{uri\} 301$' <<<"$block"
+    ! grep -qE 'file_server|reverse_proxy' <<<"$block" || false
 }
 
 @test "the docs come from the shop, and from disk while it is away" {

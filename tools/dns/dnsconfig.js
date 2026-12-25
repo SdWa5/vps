@@ -21,6 +21,7 @@ D("sdwa5.org", REGISTRAR_NONE, DnsProvider(DESEC),
     A("paper", VPS),
     A("paper.ripper", VPS),
     A("vault", VPS),
+    A("www", VPS),
 
     // Google Workspace mail: receiving, allowed senders and the public key of the signature
     MX("@", 1, "smtp.google.com."),

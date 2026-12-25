@@ -8,7 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `TODO.md`: item 70, `www.sdwa5.org` leads to the website (proposal)
 - `docs/shopware/TODO.md`: item 18, the wording of the events text
 - `docs/shopware/TODO.md`: item 14 names the largest picture, on the merch pages
 - `docs/shopware/TODO.md`: item 17 proposes a stricter ranking for the search
@@ -85,6 +84,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.128.0] - 2026-12-25
+
+### Added
+
+- `Caddyfile`, `tools/dns/dnsconfig.js`: `www.sdwa5.org` leads to the same address at `sdwa5.org`
+- `monitoring/security-recheck.sh`: the HSTS header and the access log of `www.sdwa5.org`
+- `tests/caddyfile.bats`: the redirect of `www.sdwa5.org`
+
+### Removed
+
+- `TODO.md`: item 70, `www.sdwa5.org` leads to the website
 
 ## [1.127.1] - 2026-12-25
 

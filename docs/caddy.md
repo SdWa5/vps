@@ -61,6 +61,7 @@ apt-get install --allow-downgrades -o Dpkg::Options::=--force-confold ./caddy_2.
 | chimodiazz.sdwa5.org      | https://127.0.0.1:8444 | TLS skip verify, same shape as sdwa5.org |
 | sdwa5.org/docs/           | http://127.0.0.1:8001, files from disk | plain pages from disk while the shop is away, see [docs-site.md](docs-site.md) |
 | docs.sdwa5.org            | none                  | 301 to sdwa5.org/docs/, HSTS |
+| www.sdwa5.org             | none                  | 301 to sdwa5.org, HSTS |
 
 ## Caddyfile
 
@@ -145,7 +146,7 @@ headers and HSTS, see [monitoring.md](monitoring.md#security-recheck).
 
 Every site writes a JSON access log through the `access_log` snippet, to
 `/var/log/caddy/access-<site>.log` for `sdwa5.org`, `admin.sdwa5.org`, `vault.sdwa5.org`, `erp.sdwa5.org`, `paper.sdwa5.org`,
-`paper.ripper.sdwa5.org`, `chimodiazz.sdwa5.org` and `docs.sdwa5.org`. Caddy rolls each file daily and
+`paper.ripper.sdwa5.org`, `chimodiazz.sdwa5.org`, `docs.sdwa5.org` and `www.sdwa5.org`. Caddy rolls each file daily and
 deletes rolled files after 14 days (`roll_keep_for 336h`). The files are mode 600 and owned by `caddy`.
 
 A line keeps the time, client address, method, host, URI, user agent, status, size and duration, because an

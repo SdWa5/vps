@@ -659,8 +659,3 @@ Items marked `(internal)` are tracked outside this repository.
        runs on this host
     3. one small PHP container for the stability and overlap checks. Measure its memory first, because about 2 GB are
        available (item 12)
-70. (proposal) **`www.sdwa5.org` leads to the website.** The name does not exist, so whoever types it gets an error. Measured
-    on 2026-12-25
-    1. `A("www", VPS)` in [tools/dns/dnsconfig.js](tools/dns/dnsconfig.js), then `tools/dns/sync.sh --apply`
-    2. a block in the [Caddyfile](Caddyfile) that redirects to `https://sdwa5.org{uri}`, like the one of `docs.sdwa5.org`,
-       with its test in `tests/caddyfile.bats`

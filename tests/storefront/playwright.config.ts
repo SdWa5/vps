@@ -31,6 +31,11 @@ projects.push({
   use: { browserName: 'chromium' as const, ...viewports.desktop },
 });
 
+projects.push({
+  name: 'https',
+  testMatch: 'https.spec.ts',
+});
+
 // The brand-colour override check runs once. It reads only the theme CSS
 // bundle and opens no page.
 projects.push({

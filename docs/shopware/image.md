@@ -94,6 +94,13 @@ that a client sends, so `SYMFONY_TRUSTED_PROXIES=REMOTE_ADDR` trusts the direct 
 Caddy hands PHP. Measured on the mirror: a request with `X-Forwarded-Proto: https` answered 400 and the same request
 without it 200, so Symfony trusts the header.
 
+`127.0.0.1` stands beside it for Shopware's page cache, which passes requests on under that address. Symfony marks them
+as trusted since 7.4.24, and Shopware 6.7.17.1 takes the mark off the copy that its templates ask
+([shopware#23439](https://github.com/shopware/shopware/issues/23439)). Without the entry every template names the shop
+with http, and the administration calls its API there. The entry trusts nobody else, because `REMOTE_ADDR` already
+stands for every direct peer. `tests/storefront/run.sh --project https` checks it, on the mirror too, whose proxy hands
+on the `X-Forwarded-Proto` of a client.
+
 ## Mail
 
 The shop sends through the Google Workspace relay without credentials, because the relay admits this host by its
@@ -227,7 +234,8 @@ What it leaves to a person:
 - **A storefront that looks different** fails the suite, and `live` refuses. The suite includes the `theme-colours`
   check for new core rules with a brand colour as text colour ([theme.md](theme.md)). The fix goes to `main`, and
   `prepare` starts over.
-- **The administration** has no test. The mirror stays up at `http://localhost:8090/admin` until `live`.
+- **The administration** has one test, that it calls its API with https. The mirror stays up at
+  `http://localhost:8090/admin` until `live`.
 
 Composer's `policy.cooldown`, which holds back packages for some days, stays off. It also holds back the release
 that fixes an advisory while the advisory blocks the older ones, and then the whole update fails. Measured on

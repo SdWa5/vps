@@ -10,7 +10,8 @@
 # Caddyfile, enforced, and fails on any Content-Security-Policy violation.
 # theme-colours.spec.ts fails when the core CSS sets a brand colour as text
 # colour and the theme has no readable override for that selector.
-# checkout.spec.ts places one guest order with invented data, on the local
+# https.spec.ts fails when the administration or robots.txt names the shop with
+# http. checkout.spec.ts places one guest order with invented data, on the local
 # mirror only.
 #
 # It needs a running Shopware, so it is not part of tests/run.sh and CI. A push

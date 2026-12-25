@@ -120,8 +120,9 @@ services:
       - APP_URL=https://sdwa5.org
       # Caddy on the host terminates TLS. Only it reaches 8001, and it overwrites any
       # X-Forwarded-* a client sends, so the direct peer is trusted, whichever address the
-      # image's own Caddy hands PHP (docs/shopware/image.md#proxy-headers).
-      - SYMFONY_TRUSTED_PROXIES=REMOTE_ADDR
+      # image's own Caddy hands PHP. 127.0.0.1 is Shopware's page cache, without which every
+      # template says http (docs/shopware/image.md#proxy-headers).
+      - SYMFONY_TRUSTED_PROXIES=REMOTE_ADDR,127.0.0.1
       - SHOPWARE_HTTP_DEFAULT_TTL=7200
       - SHOPWARE_ES_ENABLED=0
       - SHOPWARE_ES_INDEXING_ENABLED=0

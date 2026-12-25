@@ -113,3 +113,6 @@
     first entry of the main menu whose layout is a product list, the default of a new category. It does so for an entry
     of the type link, too, so a link to another site fails the check and stops a deploy. Seen in 6.7.17.1, and the code
     on `trunk` was the same on 2026-12-24, without a report of it
+16. **Take `127.0.0.1` out of `SYMFONY_TRUSTED_PROXIES`** with Shopware 6.7.18.0, whose templates keep the mark of the
+    page cache ([shopware#23505](https://github.com/shopware/shopware/pull/23505)). The project `https` of the
+    storefront suite has to pass on the mirror without it ([image.md](image.md#proxy-headers))

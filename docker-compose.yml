@@ -111,7 +111,7 @@ services:
     # The tag is the Shopware version and a build number, and this line is the only place that
     # names it (docs/shopware/image.md#tags). A new tag goes live only through
     # tools/shopware/deploy.sh, which runs the migrations before the switch.
-    image: localhost/sdwa5-shopware:6.7.17.1-2
+    image: localhost/sdwa5-shopware:6.7.17.1-3
     pull_policy: never
     container_name: shopware
     ports:

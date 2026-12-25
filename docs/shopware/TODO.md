@@ -124,3 +124,8 @@
     begin alike. The tag `pagefind-config` has no attribute for it, but a module script after it in the header of
     SdWa5Theme can call
     `PagefindComponents.configureInstance('default', { ranking: { termSimilarity: 5 } })`, tried in a browser
+18. **Wording of the events text**, noted by the owner on 2026-12-25. The Events pages and the teaser on the home page say
+    "No upcoming events announced — we just show up. Follow the flyers.", in German "Keine angekündigten Events — wir
+    kommen einfach. Follow the flyers."
+    1. "Follow the flyers." becomes "Check your network.", in both languages
+    2. (decision) whether "we just show up" and "wir kommen einfach" stay. The owner is not sure about it

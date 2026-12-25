@@ -82,6 +82,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.127.1] - 2026-12-25
+
+### Added
+
+- `tests/storefront/https.spec.ts`: the administration and `robots.txt` name the shop with https
+- `docs/shopware/TODO.md`: item 16, what Shopware 6.7.18.0 makes superfluous
+
+### Changed
+
+- `tools/shopware/dev-instance.sh`: the proxy of the mirror hands on the `X-Forwarded-Proto` of a client
+- `docs/shopware/image.md`, `README.md`: the page cache as a trusted proxy, and its test
+
+### Fixed
+
+- `docker-compose.yml`: templates of the shop name it with https behind the proxy
+
 ## [1.127.0] - 2026-12-25
 
 ### Changed

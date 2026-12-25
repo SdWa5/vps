@@ -200,9 +200,11 @@ start_application() {
 # A port cannot be published from an --internal network, so a proxy on its own
 # network publishes it and joins the internal one afterwards. Shopware itself
 # never gets a route out. The image's binary does not start without the one capability.
+# It hands on the X-Forwarded-Proto of a client, so a test can ask the way Caddy asks on the server.
 start_proxy() {
     {
-        printf '{\n    admin off\n    auto_https off\n    persist_config off\n}\n'
+        printf '{\n    admin off\n    auto_https off\n    persist_config off\n'
+        printf '    servers {\n        trusted_proxies static private_ranges\n    }\n}\n'
         sed -n "/^(docs) {\$/,/^}\$/{s/127\.0\.0\.1:8001/$APP:8000/;p}" "$REPO_ROOT/Caddyfile"
         printf ':8080 {\n    import docs\n    reverse_proxy %s:8000\n}\n' "$APP"
     } > "$DEV_DIR/Caddyfile"

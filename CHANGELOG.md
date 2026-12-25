@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `TODO.md`: item 70, `www.sdwa5.org` leads to the website (proposal)
 - `docs/shopware/TODO.md`: item 18, the wording of the events text
 - `docs/shopware/TODO.md`: item 14 names the largest picture, on the merch pages
 - `docs/shopware/TODO.md`: item 17 proposes a stricter ranking for the search

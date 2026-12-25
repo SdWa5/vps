@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/shopware/TODO.md`: item 14 names the largest picture, on the merch pages
 - `docs/shopware/TODO.md`: item 17 proposes a stricter ranking for the search
 - `docs/shopware/TODO.md`: item 9.6, links on the Music / Mixes page
 - `tests/shopware-edit-slots.bats`: an edit that only removes text

@@ -108,7 +108,9 @@
     to 2.9 MB, at 1280 px as well as at 390 px width, measured on the mirror on 2026-12-24. All nine media files over
     1 MB have no thumbnail at all, so a phone loads the original. Find out why, presumably a media folder without
     thumbnail sizes, then run `media:generate-thumbnails` on the mirror and measure again. Over a slow line the live
-    page took 18 to 34 s on 2026-12-24, longer than the 30 s that a test of `tests/storefront` has
+    page took 18 to 34 s on 2026-12-24, longer than the 30 s that a test of `tests/storefront` has. Seen a second time on
+    2026-12-25, so it comes before the other proposals. `/Clothing-Merch/` loads the translucent business card as a PNG
+    of 7.9 MB, which took 3 to 12 s, and the browser tests took 4.4 minutes on the live site and 1.6 on the mirror
 15. (proposal) **Report the readiness check of link entries to Shopware**. `ProductListingReadinessCheck` opens the
     first entry of the main menu whose layout is a product list, the default of a new category. It does so for an entry
     of the type link, too, so a link to another site fails the check and stops a deploy. Seen in 6.7.17.1, and the code

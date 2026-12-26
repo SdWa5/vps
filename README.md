@@ -306,9 +306,9 @@ screenshots against the baselines in `tests/storefront/layout.spec.ts-snapshots/
 light and dark mode. The CSP spec enforces the storefront policy of the `Caddyfile` on every page of
 both sitemaps, the cart, the account pages, a search and the SoundCloud player, and fails on any
 violation, so it checks a policy change before its deploy. The theme-colours spec fails when the core CSS
-sets the brand green or red as text colour for a selector that the theme does not override, or when the core or the
-search window shows a colour of its own in dark mode. The https spec fails when the administration or `robots.txt` names
-the shop with http. The checkout spec places a guest order with invented data and runs only against `localhost`. The
+sets the brand green or red as text colour for a selector that the theme does not override, when a text of ten pages
+or of the search window misses the contrast of WCAG AA in light or dark mode, or when a form field shows a colour of the
+core in dark mode. The https spec fails when the administration or `robots.txt` names the shop with http. The checkout spec places a guest order with invented data and runs only against `localhost`. The
 suite needs a running Shopware, so it is not part of `tests/run.sh` or CI. Run it after a theme or policy deploy, or
 against the mirror before one.
 

@@ -89,6 +89,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.133.0] - 2026-12-26
+
+### Added
+
+- `tests/storefront/theme-colours.spec.ts`: every text of ten pages and of the search window has to reach the contrast
+  of WCAG AA in light and dark mode
+
+### Fixed
+
+- SdWa5Theme 1.4.1: the open tab of a product is dark green in light mode, and the star of a required field and the
+  label of a default address stand out in dark mode
+
 ## [1.132.0] - 2026-12-26
 
 ### Added

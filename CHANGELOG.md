@@ -53,7 +53,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `docs/vaultwarden.md`: the testing image is one short section, because 1.37.3 and 1.37.4 brought the fixes it was
   used for, and the client versions 1.38.0 needs
 - `docs/vaultwarden.md`: root on the host sets a new admin token at any time
-- `docs/backup.md`: how long an offline copy of the vault lives
+- `docs/backup.md`: how long an offline copy of the vault lives, and which three clients keep one
+- `docs/jami.md`: the admin password as Vaultwarden item, with the address of the admin page
+- `docs/dolibarr.md`: where the PayPal API secret and the API key are kept
 - `docs/infrastructure.md`: the Vaultwarden update runs daily
 - `docs/vaultwarden.md`, `docs/ssh-hardening.md`: files of `bestcodename/ai` by their current place
 - `TODO.md`: items 6.1 and 6.2 are internal

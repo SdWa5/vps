@@ -52,11 +52,11 @@ Automated backups via **Restic** + **rclone** to Google Drive.
 **Without the restic password the repository cannot be decrypted**, so a copy that dies with the host is
 no copy. The Vaultwarden item `restic` holds the current value (compared by checksum with the host file
 on 2026-12-26). Vaultwarden runs on this host too, so the item is reachable after a host loss only
-through the clients that keep an encrypted offline copy of the vault. Two such copies are the `bw` CLI on
-the notebook, synced on 2026-12-26, and the Bitwarden app on the phone, synced on 2026-11-17, and each
-opens with the master password without the server. A copy lives as long as its login. The server ends a
-login after 30 days without use, or 90 on a phone, and the `bw` CLI deletes its copy at the next call.
-Rotating the restic password means updating the item and syncing both devices in the same step.
+through the clients that keep an encrypted offline copy of the vault. These are the `bw` CLI on the desktop
+and on the notebook and the Bitwarden app on the phone, all three in contact with the server on 2026-12-26,
+and each opens with the master password without the server. A copy lives as long as its login. The server
+ends a login after 30 days without use, or 90 on a phone, and the `bw` CLI deletes its copy at the next call.
+Rotating the restic password means updating the item and syncing all three in the same step.
 
 ### Rotating the restic password
 
@@ -73,7 +73,7 @@ docker exec -e RESTIC_PASSWORD_FILE="$new" restic restic key list
 docker exec -e RESTIC_PASSWORD_FILE="$new" restic restic snapshots --latest 1
 ```
 
-Then store the new value in the item `restic` and sync the desktop and the phone. Only after that:
+Then store the new value in the item `restic` and sync the desktop, the notebook and the phone. Only after that:
 
 ```bash
 mv secrets/rotate-restic/restic_password secrets/restic_password

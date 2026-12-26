@@ -102,8 +102,8 @@ docker compose restart jami_web
 docker exec jami_web jami-web config --json    # lastWizardState complete, guest, OpenID and JAMS off
 ```
 
-The admin password stays in `secrets/` and is mounted nowhere, see
-[infrastructure.md](infrastructure.md#secrets).
+The admin password is the Vaultwarden item "Jami Web admin", for `http://localhost:8008/admin/login`. The file
+stays in `secrets/` and is mounted nowhere, see [infrastructure.md](infrastructure.md#secrets).
 
 ### Linking the owner's account
 

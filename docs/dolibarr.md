@@ -176,7 +176,7 @@ directory.
 
 | File | Read by | Content |
 |---|---|---|
-| `paypal.json` | BankSync | `client_id` and `client_secret` of the PayPal Live REST app with Transaction Search, in Vaultwarden as well |
+| `paypal.json` | BankSync | `client_id` and `client_secret` of the PayPal Live REST app with Transaction Search |
 
 The directory is `0700` and each file `0400`, both owned by `1000:1000`. A file is written by
 piping it in, never by typing the secret into a shell command.
@@ -210,8 +210,9 @@ Setup, done once in the Dolibarr UI:
 1. Home → Setup → Modules → enable **API REST**.
 2. Create a dedicated user, **not** `admin`, with only the permissions the reads need, and
    generate its API key in the user card.
-3. Put the key in `~/.config/sdwa5-dolibarr-token` with mode 600 and in Vaultwarden. Pipe it
-   rather than echo it, for example `xclip -selection clipboard -o > ~/.config/sdwa5-dolibarr-token`.
+3. Put the key in `~/.config/sdwa5-dolibarr-token` with mode 600. Pipe it rather than echo it, for
+   example `xclip -selection clipboard -o > ~/.config/sdwa5-dolibarr-token`. The user card generates a
+   new one at any time.
 
 The key is a client credential and deliberately **not** in `.env.example`: no container reads it,
 so it is not a deployment variable. `doli.sh` hands it to curl through a config file on stdin, the

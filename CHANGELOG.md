@@ -8,7 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `docs/shopware/TODO.md`: items 21.4 and 22, a flatter picture on the homepage and a shorter menu below Hardware
 - `docs/vaultwarden.md`: runbook for an invitation that ran out, with the call to send it again
 - `docs/ssh-hardening.md`: which one-time code the Contabo panel takes, and what two wrong ones start
 - `TODO.md`: items 5.4 and 5.5, a Minecraft server around the clock and ParCool in its mod list
@@ -104,6 +103,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.136.0] - 2026-12-26
+
+### Added
+
+- `tools/shopware/sync/docs-and-search.json`: the homepage has a tile for Jami and one for the modding of the XDJ-RR,
+  beside the one for the docs
+- `docs/shopware/TODO.md`: item 21.2, a flatter picture on the homepage
+
+### Changed
+
+- `tools/shopware/sync/docs-and-search.json`: the menu below Hardware no longer lists Settings, Wiring and Event
+  runbook, which are below Docs
+- `docs/shopware/content-cms.md`: the tiles of the homepage and the hidden menu entries
+- `tests/storefront/docs.spec.ts`: checks the first three tiles of the homepage
+
+### Removed
+
+- `docs/shopware/TODO.md`: Jami and the XDJ-RR modding on the homepage, and the shorter menu below Hardware
 
 ## [1.135.0] - 2026-12-26
 

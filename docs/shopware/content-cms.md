@@ -163,7 +163,6 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |
 | Artists & Friends  | /Artists-Friends/        | 🚧 in progress — DJs (MEQ1) + Friends incl. darkbloc 🇹🇷; PSL (IG) + Scheiterhaufen (FB) linked (bilingual) |
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
-| ↳ Settings, Wiring, Event runbook | /docs/dsp/… | none, links into the [docs](../docs-site.md)            |
 | Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
 | ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |
 | Gallery            | /Gallery/                | Galerie (11 Flyer images, image-gallery block)            |
@@ -172,7 +171,7 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 
 Order set via `afterCategoryId` linked-list chain. CMS page names carry no "page" suffix (renamed "Music / Mixes page"
 → "Music / Mixes", "Booking & Contact page" → "Booking & Contact"). Homepage has link tiles: Docs & Build Plans,
-About, Events, Merch, Music / Mixes, Hardware. Their order is the position of their blocks in
+Jami, XDJ-RR Modding, About, Events, Merch, Music / Mixes, Hardware. Their order is the position of their blocks in
 [`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json).
 
 "Docs" is a category of the type link, which cannot open by itself on a desktop, because the pointer opens its flyout

@@ -172,6 +172,17 @@ a.line-item-label:hover,
   color: var(--sdwa5-headline-immutable);
 }
 
+// The tabs of a product take $primary through variables.
+.card-tabs .nav-link {
+  --bs-nav-link-hover-color: var(--sdwa5-green-text-immutable);
+  --bs-nav-tabs-link-active-color: var(--sdwa5-green-text-immutable);
+}
+
+// The star of a required field has a dark red of the core.
+.form-required-label {
+  color: var(--sdwa5-red-text-immutable);
+}
+
 // The browser default focus ring disappears on a dark background.
 :focus-visible {
   outline: 2px solid var(--sdwa5-green-text-immutable);
@@ -263,7 +274,8 @@ a.line-item-label:hover,
 
 .badge.bg-secondary,
 .badge.bg-danger,
-.text-bg-secondary {
+.text-bg-secondary,
+.text-bg-info {
   --bs-badge-color: var(--sdwa5-on-red-immutable);
   color: var(--sdwa5-on-red-immutable) !important;
 }

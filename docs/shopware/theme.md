@@ -61,7 +61,8 @@ rule on `body` in `_base-elements.scss` gives those two variables the tokens.
 | `headline` | `#0a0a0f` | `#f0f0f5` | headings, also `sw-headline-color` |
 | `muted` | `#55556a` | `#9d9db0` | secondary text, VAT line, copyright |
 | `border` | `#e1e1e9` | `#7e7567` | lines, also `sw-border-color` |
-| `fill` | `#e1e1e9` | `#1e1e28` | quiet ground of code, key hints and the selected search result |
+| `fill` | `#e1e1e9` | `#1e1e28` | quiet ground of code in the [docs](../docs-site.md) |
+| `hover` | `#eeeeee` | `#1e1e28` | ground of key hints and of a search result that is hovered or selected |
 | `green` | `#1fe51f` | `#1fe51f` | fills only, also `sw-color-brand-primary` |
 | `green-text` | `#0a7d0a` | `#1fe51f` | green text, focus ring, link hover |
 | `red` | `#e5231f` | `#e5231f` | fills and the gradient, also `sw-color-brand-secondary` and `sw-color-buy-button` |
@@ -99,12 +100,13 @@ overrides, and `.header-minimal-contact a` was gone from the core's list. Since 
 test `tests/storefront/theme-colours.spec.ts` replaces that manual scan, because a new core rule with green
 text would be back at 1.5:1 on the light background. It reads the compiled CSS and fails, naming the
 selectors, when a rule outside `data-theme` sets the literal green or red as text colour and no later rule
-gives the same selector another colour. Its `COVERED_ELSEWHERE` list holds the four exceptions:
+gives the same selector another colour. The tabs of a product take the green through variables, which it does not
+read. Its `COVERED_ELSEWHERE` list holds the four exceptions:
 `.header-cart-total`, which `_header.scss` hides, and three secondary icons, for which WCAG 1.4.11 asks 3:1
 and the red reaches 4.20:1. The cores 6.7.16.0 and 6.7.17.1 added no such rule. After a Shopware update it
-runs with the suite against the mirror. Two more tests open pages in the dark mode. They fail when a form field
-of the core or the selected search result shows a colour that is not the theme's. The last two check that each
-mode shows one of two pictures. All of them alone:
+runs with the suite against the mirror. The other tests open pages. In both modes every text of ten pages and of the
+search window has to reach the contrast of WCAG AA, and one of two pictures has to show. In the dark mode a form
+field of the core has to show the line and the ground of the theme. All of them alone:
 
 ```bash
 SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh --project theme-colours
@@ -356,7 +358,7 @@ plugin author, for the global decoration, or to Shopware, for the fragile valida
 - the VAT wording is untouched, and every override calls `parent()` unless it replaces a block on purpose
 
 `tests/storefront/theme-colours.spec.ts` checks the compiled CSS for core rules with a brand colour as text
-colour and no override, see [Colours](#colours-and-the-dark-mode-plugin).
+colour and no override, and the contrast of every text, see [Colours](#colours-and-the-dark-mode-plugin).
 
 `tests/shopware-homepage-sections.bats` covers the sections script, including that the classes it sets
 are the ones `_hero.scss` styles.

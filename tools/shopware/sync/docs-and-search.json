@@ -207,7 +207,7 @@
         "afterCategoryId": null,
         "type": "link",
         "active": true,
-        "visible": true,
+        "visible": false,
         "translations": {
           "en-GB": {
             "name": "Settings",
@@ -229,7 +229,7 @@
         "afterCategoryId": "ead5010f93a34154f2d21e7cc9e4091a",
         "type": "link",
         "active": true,
-        "visible": true,
+        "visible": false,
         "translations": {
           "en-GB": {
             "name": "Wiring",
@@ -251,7 +251,7 @@
         "afterCategoryId": "a4dad050c7f727511b7e47233b04f8ec",
         "type": "link",
         "active": true,
-        "visible": true,
+        "visible": false,
         "translations": {
           "en-GB": {
             "name": "Event runbook",
@@ -494,24 +494,58 @@
         }
       },
       {
+        "id": "7c4b1d0e5a8f4b7c9e2d6a3f80b15c91",
+        "sectionId": "fe11e555fd554ac69a914c34b0b2093f",
+        "type": "text",
+        "position": 1,
+        "sectionPosition": "main",
+        "marginTop": "20px",
+        "marginRight": "20px",
+        "marginBottom": "20px",
+        "marginLeft": "20px",
+        "backgroundMediaMode": "cover",
+        "visibility": {
+          "mobile": true,
+          "tablet": true,
+          "desktop": true
+        }
+      },
+      {
+        "id": "b83e5f2a94c74d16a0f7c1e2d5b96834",
+        "sectionId": "fe11e555fd554ac69a914c34b0b2093f",
+        "type": "text",
+        "position": 2,
+        "sectionPosition": "main",
+        "marginTop": "20px",
+        "marginRight": "20px",
+        "marginBottom": "20px",
+        "marginLeft": "20px",
+        "backgroundMediaMode": "cover",
+        "visibility": {
+          "mobile": true,
+          "tablet": true,
+          "desktop": true
+        }
+      },
+      {
         "id": "c68faf0871044c08805e0232a646b386",
-        "position": 1
-      },
-      {
-        "id": "d3c78617298e4cea85708073d66aa99e",
-        "position": 2
-      },
-      {
-        "id": "75bde27dd7c94d0fb9e85da978efc43a",
         "position": 3
       },
       {
-        "id": "019f14543f4a73f4b5f144502681b05d",
+        "id": "d3c78617298e4cea85708073d66aa99e",
         "position": 4
       },
       {
-        "id": "019f145440ab710cb36f4a96740f01b0",
+        "id": "75bde27dd7c94d0fb9e85da978efc43a",
         "position": 5
+      },
+      {
+        "id": "019f14543f4a73f4b5f144502681b05d",
+        "position": 6
+      },
+      {
+        "id": "019f145440ab710cb36f4a96740f01b0",
+        "position": 7
       }
     ]
   },
@@ -538,6 +572,54 @@
               "content": {
                 "source": "static",
                 "value": "<h3 align=\"center\"><a href=\"/de/docs/\">Doku &amp; Baupläne</a></h3><p align=\"center\">Lautsprecher-Baupläne, ein Handbuch für Live-Sound und unsere Software. Auf Englisch und gratis.</p><p align=\"center\"><a href=\"/de/docs/\">Lesen →</a></p>"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "2f9a6c3e71d84e0ba5c8d4179e60b3f2",
+        "blockId": "7c4b1d0e5a8f4b7c9e2d6a3f80b15c91",
+        "type": "text",
+        "slot": "content",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"https://jami.net/download/\" target=\"_blank\" rel=\"noreferrer noopener\">Jami</a></h3><p align=\"center\">The messenger we use. Free software, encrypted from device to device, no phone number needed.</p><p align=\"center\"><a href=\"https://jami.net/download/\" target=\"_blank\" rel=\"noreferrer noopener\">Get the app →</a></p>"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"https://jami.net/download/\" target=\"_blank\" rel=\"noreferrer noopener\">Jami</a></h3><p align=\"center\">Der Messenger, den wir nutzen. Freie Software, verschlüsselt von Gerät zu Gerät, ohne Telefonnummer.</p><p align=\"center\"><a href=\"https://jami.net/download/\" target=\"_blank\" rel=\"noreferrer noopener\">App holen →</a></p>"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "61d0c7b9e2f54a38b4a9f3e8075c1d26",
+        "blockId": "b83e5f2a94c74d16a0f7c1e2d5b96834",
+        "type": "text",
+        "slot": "content",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"/docs/software/xdj-rr/mods/\">XDJ-RR Modding</a></h3><p align=\"center\">All 8 Beat FX, 12 more Color FX, slip and stems on a Pioneer XDJ-RR. RRMODS runs from a USB stick and installs nothing.</p><p align=\"center\"><a href=\"/docs/software/xdj-rr/mods/\">How it works →</a></p>"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"/de/docs/software/xdj-rr/mods/\">XDJ-RR Modding</a></h3><p align=\"center\">Alle 8 Beat FX, 12 weitere Color FX, Slip und Stems auf dem Pioneer XDJ-RR. RRMODS läuft vom USB-Stick und installiert nichts.</p><p align=\"center\"><a href=\"/de/docs/software/xdj-rr/mods/\">Anleitung auf Englisch →</a></p>"
               }
             }
           }

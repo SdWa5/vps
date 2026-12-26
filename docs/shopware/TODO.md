@@ -76,7 +76,8 @@
     3. Artists & Friends
         1. add links
         2. asked in SdWa5 Family Whatsapp group who wants to be featured -> wait for responses
-    4. Jami, requested on 2026-11-17, 2026-12-23 and 2026-12-26 (item 21)
+    4. Jami, requested on 2026-11-17, 2026-12-23 and 2026-12-26. The tile on the homepage leads to jami.net until
+       this page exists
         1. (proposal) what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
            always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
            Jami ID or username goes on the page, decided by the owner on 2026-11-17
@@ -138,13 +139,7 @@
     pages announce none today. Also open is whether the place is named. An entry links to the page of the docs with rig
     and measurements where there is one
 21. **Homepage**, asked for by the owner on 2026-12-26
-    1. A prominent place for Jami. Item 9.4 holds the page on what SdWa5 runs for it
-    2. A prominent place for the modding of the XDJ-RR, whose page is
-       [sdwa5.org/docs/software/xdj-rr/mods/](https://sdwa5.org/docs/software/xdj-rr/mods/)
-    3. Later the philosophy of SdWa5 beside them, in the owner's words
-    4. (proposal) a flatter picture on top, `clamp(12rem, 42vw, 20rem)` in `_hero.scss` of SdWa5Theme. The first row of
+    1. Later the philosophy of SdWa5 as a ninth tile, in the owner's words
+    2. (proposal) a flatter picture on top, `clamp(12rem, 42vw, 20rem)` in `_hero.scss` of SdWa5Theme. The first row of
        tiles then ends at 957 px instead of 1181 px on a window 1440 px wide, so a full HD screen shows it without
        scrolling. For the next release of the theme
-22. (proposal) **Hide Settings, Wiring and Event runbook below "Hardware" in the menu**. They are pages of the docs, and
-    "Docs", "Our sound system" beside it leads to the same three. The Hardware page links the first two in its text. In
-    `tools/shopware/sync/docs-and-search.json` that is `visible: false` for three entries

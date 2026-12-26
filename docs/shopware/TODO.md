@@ -142,3 +142,9 @@
     2. A prominent place for the modding of the XDJ-RR, whose page is
        [sdwa5.org/docs/software/xdj-rr/mods/](https://sdwa5.org/docs/software/xdj-rr/mods/)
     3. Later the philosophy of SdWa5 beside them, in the owner's words
+    4. (proposal) a flatter picture on top, `clamp(12rem, 42vw, 20rem)` in `_hero.scss` of SdWa5Theme. The first row of
+       tiles then ends at 957 px instead of 1181 px on a window 1440 px wide, so a full HD screen shows it without
+       scrolling. For the next release of the theme
+22. (proposal) **Hide Settings, Wiring and Event runbook below "Hardware" in the menu**. They are pages of the docs, and
+    "Docs", "Our sound system" beside it leads to the same three. The Hardware page links the first two in its text. In
+    `tools/shopware/sync/docs-and-search.json` that is `visible: false` for three entries

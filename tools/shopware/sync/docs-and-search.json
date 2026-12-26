@@ -70,9 +70,31 @@
         }
       },
       {
-        "id": "390fb6d5906f3c70dc6cb1b35a7e069e",
+        "id": "a16dae4baeae4d1aa6b7b88bcd92d6aa",
         "parentId": "11163699ef604bcc9c8484c416aebc84",
         "afterCategoryId": "bb2ee10abf3b1aa3797bb9b0a8953754",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Our sound system",
+            "linkType": "external",
+            "externalLink": "/docs/dsp/overview.html",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Unser Sound System",
+            "linkType": "external",
+            "externalLink": "/de/docs/dsp/overview.html",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "390fb6d5906f3c70dc6cb1b35a7e069e",
+        "parentId": "11163699ef604bcc9c8484c416aebc84",
+        "afterCategoryId": "a16dae4baeae4d1aa6b7b88bcd92d6aa",
         "type": "link",
         "active": true,
         "visible": true,
@@ -92,9 +114,31 @@
         }
       },
       {
-        "id": "2b908f5d7952724febda962a6fb96fdb",
+        "id": "0411370c93ac4429b39d1d54a68dfc01",
         "parentId": "11163699ef604bcc9c8484c416aebc84",
         "afterCategoryId": "390fb6d5906f3c70dc6cb1b35a7e069e",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Acoustics",
+            "linkType": "external",
+            "externalLink": "/docs/acoustics/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Akustik",
+            "linkType": "external",
+            "externalLink": "/de/docs/acoustics/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "2b908f5d7952724febda962a6fb96fdb",
+        "parentId": "11163699ef604bcc9c8484c416aebc84",
+        "afterCategoryId": "0411370c93ac4429b39d1d54a68dfc01",
         "type": "link",
         "active": true,
         "visible": true,
@@ -131,6 +175,28 @@
             "name": "Software",
             "linkType": "external",
             "externalLink": "/de/docs/software/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "df1d0793f2034f609adee4d5baa4d83a",
+        "parentId": "11163699ef604bcc9c8484c416aebc84",
+        "afterCategoryId": "83eb9650b639365fed24be740eafe7fa",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Association",
+            "linkType": "external",
+            "externalLink": "/docs/association/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Verein",
+            "linkType": "external",
+            "externalLink": "/de/docs/association/",
             "linkNewTab": false
           }
         }

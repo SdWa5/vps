@@ -660,6 +660,11 @@ lost:
    can reset the root password from the panel, so this route never depends on a stored credential.
 3. Append a fresh public key to `/root/.ssh/authorized_keys`.
 
+**Two wrong one-time codes in a row start Contabo's account recovery**, which asks for identification documents. Since
+October 2026 my.contabo.com opens the new panel, which asks for the code in six boxes and takes only the one set up
+there. An authenticator app shows it as "Contabo", and "my.contabo.com" is the code of the old panel
+([Contabo](https://help.contabo.com/en/support/solutions/articles/103000419642-logging-in-to-the-new-customer-panel-first-login-password-and-mfa)).
+
 VNC is switched off in the panel since 2026-10-15, and its port then refuses connections. Contabo
 accepts only a VNC password of exactly 8 characters, which is too short to leave reachable from the
 internet. The route was tested the same day, when a VNC login reached the QEMU console of the VM

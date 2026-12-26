@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `docs/vaultwarden.md`: runbook for an invitation that ran out, with the call to send it again
+- `docs/ssh-hardening.md`: which one-time code the Contabo panel takes, and what two wrong ones start
 - `TODO.md`: items 5.4 and 5.5, a Minecraft server around the clock and ParCool in its mod list
 - `docs/shopware/TODO.md`: items 19 and 20, flyers of past parties in the gallery and past events
 - `docs/shopware/TODO.md`: item 14 names the largest picture, on the merch pages

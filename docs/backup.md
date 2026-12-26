@@ -53,8 +53,9 @@ Automated backups via **Restic** + **rclone** to Google Drive.
 no copy. The Vaultwarden item `restic-v2` holds the current value (compared by checksum with the host file
 on 2026-12-26). Vaultwarden runs on this host too, so the item is reachable after a host loss only
 through the clients that keep an encrypted offline copy of the vault. These are the `bw` CLI on the desktop
-and on the notebook and the Bitwarden app on the phone, all three in contact with the server on 2026-12-26,
-and each opens with the master password without the server. A copy lives as long as its login. The server
+and on the notebook, both synced on 2026-12-26 after the item was created, and the Bitwarden app on the
+phone, which takes over a new item at its next sync. Each opens with the master password without the server.
+A copy lives as long as its login. The server
 ends a login after 30 days without use, or 90 on a phone, and the `bw` CLI deletes its copy at the next call.
 Rotating the restic password means updating the item and syncing all three in the same step.
 
@@ -388,20 +389,18 @@ The hot copy `vaultwarden-data/db.sqlite3` was restored in the same run purely t
 returned `ok` without its `-wal`. That is the finding recorded above: a clean `integrity_check` says
 nothing about whether a hot restore is complete.
 
-### The drill after the image switch
+### The drill before the move to `restic-v2`
 
-Rerun on 2026-10-15 after the restic service moved to `creativeprojects/resticprofile:0.33.1-amd64`, so
-restic 0.19.1 and rclone 1.75.2 against the same Drive repository. A manual run of
-[`restic/backup.sh`](../restic/backup.sh) wrote snapshot `688240b9` (8.922 GiB) in 258 seconds
-including `forget --prune`, which repacked 404 packs and left 109.133 GiB in the repository.
+Run on 2026-12-26 against the new repository, while the nightly runs still went to the former one. The first backup,
+snapshot `e987f506`, took 16 minutes and left 6.5 GiB in the repository. `restic check --read-data` took 6 minutes and
+ended with `no errors were found`. It needs the repository for itself and stops at once while a `restore` or `dump` runs.
 
 | | Result |
 |---|---|
-| Restore wall time | **8 seconds** for the vault database alone |
-| `PRAGMA integrity_check` | `ok` |
-| Users, ciphers | 6 and 472, the same as the live consistent copy at that moment |
-| Schema migration | `20260902120000` |
-| `vps-health.sh --dry-run` | every check `OK`, backup `Newest restic snapshot 0h ago` |
+| `PRAGMA integrity_check` | `ok`, the file is identical to the live consistent copy |
+| Schema migration | `20261208120000` |
+| `database-restore-check.sh` | passed for all four databases |
+| ERP documents, without logs | identical to the ones on the host |
 
 ### Not drilled, and why
 

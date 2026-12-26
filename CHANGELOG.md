@@ -119,6 +119,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `restic/backup.sh`: the retention policy waits ten minutes after the backup, because Google Drive lists fresh files
   late
 - `docs/backup.md`: the new repository, and shorter sections on retention groups and archives
+- `docs/backup.md`, `docs/paperless.md`: results of the restore drills
 - `docs/maintenance.md`, `docs/shopware/plugins.md`: shorter notes on two finished upgrades
 
 ### Fixed

@@ -1,0 +1,22 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "Events, early visit (en)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "en",
+      "old": "Krampustek 2026</a>.</p>",
+      "new": "Krampustek 2026</a>.</p><p>Curious how we set up and run our sound system? Come early <a href=\"/Requests-Contact/\">on request</a> and we'll show you.</p>"
+    },
+    {
+      "label": "Events, early visit (de)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "de",
+      "old": "Krampustek 2026</a>.</p>",
+      "new": "Krampustek 2026</a>.</p><p>Neugierig, wie wir unser Soundsystem aufbauen und fahren? Kommt <a href=\"124c71d524604ccbad6042edce3ac799/navigation/d522e2824bfe48a1a37d076c3be968fc#\">auf Anfrage</a> früher und wir zeigen es euch.</p>"
+    }
+  ]
+}

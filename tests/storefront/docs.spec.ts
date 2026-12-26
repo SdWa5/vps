@@ -29,13 +29,33 @@ for (const [home, docs] of [['/', '/docs/'], ['/de/', '/de/docs/']] as const) {
   });
 }
 
-// The entries of the menu are data of the shop, so nothing else notices when a docs page they name is gone.
-for (const path of ['/', '/de/']) {
+// The entries of the menu and the cabinets are data of the shop, so nothing else notices when a docs page they name is
+// gone.
+for (const path of ['/', '/de/', '/Hardware/', '/de/Hardware/']) {
   test(`every link from ${path} into the docs opens`, async ({ page, request }) => {
     await page.goto(path);
     const links = await page.locator('a[href*="/docs/"]')
       .evaluateAll(found => [...new Set(found.map(link => (link as HTMLAnchorElement).href))]);
     for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
+  });
+}
+
+// The pictures of the cabinets come with the docs, one for each mode.
+for (const [path, colorScheme, picture] of [
+  ['/Hardware/', 'light', 'preview-closed-light.webp'],
+  ['/de/Hardware/', 'dark', 'preview-closed.webp'],
+] as const) {
+  test(`every cabinet on ${path} shows the picture of its docs page for ${colorScheme} mode`, async ({ page, request }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto(path);
+    const cabinets = await page.locator('.card img[src*="/build-plans/"]').evaluateAll(images => images
+      .filter(image => image.checkVisibility())
+      .map(image => ({ src: image.getAttribute('src')!, page: image.closest('.card')!.querySelector('a')!.pathname })));
+    expect(cabinets).not.toEqual([]);
+    for (const { src, page } of cabinets) {
+      expect(src).toBe(page.replace(/^\/de/, '') + picture);
+      expect((await request.get(src)).status(), src).toBe(200);
+    }
   });
 }
 

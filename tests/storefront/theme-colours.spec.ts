@@ -130,7 +130,8 @@ const PAGES = [
 
 for (const colorScheme of ['dark', 'light'] as const) {
   test.describe(`in the ${colorScheme} mode`, () => {
-    test.use({ colorScheme });
+    // Without motion, because a button that is still changing its colour after the page has loaded has a weak one.
+    test.use({ colorScheme, contextOptions: { reducedMotion: 'reduce' } });
 
     test('every text is readable', async ({ context }) => {
       const found = await Promise.all(PAGES.map(async (path) => {

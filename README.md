@@ -313,8 +313,8 @@ suite needs a running Shopware, so it is not part of `tests/run.sh` or CI. Run i
 against the mirror before one.
 
 On a slow line, pass `--workers=1 --timeout=120000`, because the Gallery is 11 MB large. Start and stop no
-container during a run. Chromium then aborts open requests with `ERR_NETWORK_CHANGED`, and a page without its
-stylesheet fails its test.
+container during a run against the mirror, which needs the network of the host. Chromium then aborts open requests with
+`ERR_NETWORK_CHANGED`, and a page without its stylesheet fails its test.
 
 ## Licence
 

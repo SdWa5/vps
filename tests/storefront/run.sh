@@ -9,8 +9,9 @@
 # sitemaps and the SoundCloud player under the storefront policy of the
 # Caddyfile, enforced, and fails on any Content-Security-Policy violation.
 # theme-colours.spec.ts fails when the core CSS sets a brand colour as text
-# colour and the theme has no readable override for that selector, and when the
-# core or the search window shows colours of its own in the dark mode.
+# colour and the theme has no readable override for that selector, when a text
+# has too little contrast in one of the two modes, and when the core or the
+# search window shows colours of its own in the dark mode.
 # https.spec.ts fails when the administration or robots.txt names the shop with
 # http. checkout.spec.ts places one guest order with invented data, on the local
 # mirror only.
@@ -46,9 +47,17 @@ SDWA5_CSP_POLICY="$(sed -n -E 's/^[[:space:]]*header @storefront Content-Securit
 [ -n "$SDWA5_CSP_POLICY" ] || { echo "run.sh: no storefront policy in the Caddyfile" >&2; exit 1; }
 export SDWA5_CSP_POLICY
 
-# Host network so the mirror on 127.0.0.1 is reachable. --ipc=host keeps
-# Chromium from running out of shared memory, as Playwright's Docker guide asks.
-docker run --rm --init --ipc=host --network host \
+# Only the mirror on 127.0.0.1 needs the host's network. There every container
+# that starts meanwhile makes Chromium drop its open requests with
+# ERR_NETWORK_CHANGED, so any other address is asked from a network of its own.
+NETWORK=bridge
+case "${SDWA5_STOREFRONT_URL:-}" in
+    http://localhost* | http://127.0.0.1*) NETWORK=host ;;
+esac
+
+# --ipc=host keeps Chromium from running out of shared memory, as Playwright's
+# Docker guide asks.
+docker run --rm --init --ipc=host --network "$NETWORK" \
     --user "$(id -u):$(id -g)" -e HOME=/tmp \
     -e SDWA5_STOREFRONT_URL -e SDWA5_CSP_POLICY \
     -v "$DIR:/work" -w /work \

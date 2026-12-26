@@ -55,6 +55,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `tools/shopware/slot-edits/events-wording.json`: the home page and the Events page say "Check your network."
   and no longer "we just show up", in both languages
 - `tools/shopware/sync/docs-and-search.json`: the footer shows info@sdwa5.org in both languages
+- `tests/storefront/run.sh`: only the mirror is asked over the network of the host, so containers that start meanwhile
+  no longer break a run against the live shop
+- `tests/storefront/theme-colours.spec.ts`: reads the contrast of every text without motion
 - `tests/storefront/layout.spec.ts`: a page may take 2 minutes to load, because the Gallery is 11 MB large
 - `TODO.md`: item 16.1 describes the missing route for the organisation record, item 2.2 names the script
 - `docs/shopware/TODO.md`: item 5.4 points to items 5.3 and 10

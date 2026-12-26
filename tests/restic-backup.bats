@@ -9,6 +9,7 @@ setup() {
     export BACKUP_LOG="$BATS_TEST_TMPDIR/backup-last.log"
     export BACKUP_PATH=/data
     export RESTIC_FORGET_ARGS="--keep-daily 6 --prune"
+    export RESTIC_FORGET_DELAY=0
     unset RESTIC_JOB_ARGS
     : > "$STUB_RESTIC_CALLS"
 }
@@ -32,6 +33,16 @@ restic_backup() {
     grep -q 'snapshot 0123abcd saved' "$BACKUP_LOG"
 }
 
+@test "the retention policy waits ten minutes after the backup" {
+    unset RESTIC_FORGET_DELAY
+    mkdir "$BATS_TEST_TMPDIR/bin"
+    printf '#!/bin/sh\necho "sleep $*" >> "$STUB_RESTIC_CALLS"\n' > "$BATS_TEST_TMPDIR/bin/sleep"
+    chmod +x "$BATS_TEST_TMPDIR/bin/sleep"
+    PATH="$BATS_TEST_TMPDIR/bin:$PATH" restic_backup
+    [ "$status" -eq 0 ]
+    [ "$(cat "$STUB_RESTIC_CALLS")" = $'backup /data\nsleep 600\nforget --keep-daily 6 --prune' ]
+}
+
 @test "a failed backup reports the status, unlocks and skips the retention policy" {
     export STUB_RESTIC_BACKUP_RC=1
     restic_backup
@@ -51,7 +62,8 @@ restic_backup() {
 @test "the log lines match the pattern monitoring/vps-health.sh reads" {
     export STUB_RESTIC_BACKUP_RC=1
     restic_backup
-    grep -qE '^(Backup|Restic) (Successful|Failed)' <<< "$output"
+    grep -qE '^Starting Backup at ' <<< "$output"
+    grep -qE '^Backup Failed' <<< "$output"
 }
 
 @test "a failed forget fails the run although the backup succeeded" {
@@ -107,8 +119,14 @@ restic_backup() {
 }
 
 @test "the repository goes through the service account remote, not the old OAuth remote" {
-    grep -q 'RESTIC_REPOSITORY=${RESTIC_REPOSITORY:-rclone:sdwa5backup:restic-backups}' "$REPO_ROOT/docker-compose.yml"
+    grep -q 'RESTIC_REPOSITORY=${RESTIC_REPOSITORY:-rclone:sdwa5backup:restic-v2}' "$REPO_ROOT/docker-compose.yml"
     grep -q 'RCLONE_CONFIG_SDWA5BACKUP_SERVICE_ACCOUNT_FILE=/root/.config/rclone/restic-sa.json' "$REPO_ROOT/docker-compose.yml"
     grep -q 'RCLONE_CONFIG_SDWA5BACKUP_TEAM_DRIVE=${RESTIC_SHARED_DRIVE_ID:-}' "$REPO_ROOT/docker-compose.yml"
     ! grep -q 'rclone:SdWa5:' "$REPO_ROOT/docker-compose.yml"
+}
+
+@test "the raw files of the ERP database stay out, their archive stays in" {
+    line="$(grep 'RESTIC_JOB_ARGS=' "$REPO_ROOT/docker-compose.yml")"
+    [[ "$line" == *"--exclude=/data/dolibarr-mariadb-data"* ]]
+    [[ "$line" != *"database-backup"* ]]
 }

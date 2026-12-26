@@ -150,6 +150,9 @@ tools/dns/sync.sh
 # Read the Dolibarr ERP from a workstation (see docs/dolibarr.md)
 tools/dolibarr/doli.sh status
 
+# Show whose Dolibarr password would change (--apply sets the one that is piped in, see docs/dolibarr.md)
+tools/dolibarr/set-password.sh LOGIN
+
 # Show what the project, task and ticket backlog would change in the ERP (--apply writes),
 # including ticket renames by ref, closing and ticket dictionaries through the PmTools module
 tools/dolibarr/sync-pm.sh

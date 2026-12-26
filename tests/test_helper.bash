@@ -356,6 +356,24 @@ doli_set_address() {
     run "$REPO_ROOT/tools/dolibarr/set-address.sh" "$@"
 }
 
+# tools/dolibarr/set-password.sh against the faked ERP.
+doli_password_setup() {
+    doli_setup
+    export STUB_DOLI_DIR="$BATS_TEST_TMPDIR/doli"
+    export STUB_DOLI_LOG="$BATS_TEST_TMPDIR/doli.log"
+    mkdir -p "$STUB_DOLI_DIR"
+    : > "$STUB_DOLI_LOG"
+    doli_fixture users "$(jq -n '[{id:"1",login:"admin"},{id:"2",login:"ada"}]')"
+    export STUB_DOLI_PUT_BODY='{"id":"2","login":"ada"}'
+}
+
+# The first argument is what the script gets on stdin.
+doli_set_password() {
+    local password="$1"
+    shift
+    run "$REPO_ROOT/tools/dolibarr/set-password.sh" "$@" <<< "$password"
+}
+
 doli_requests() {
     cat "$STUB_DOLI_LOG"
 }

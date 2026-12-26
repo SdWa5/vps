@@ -556,9 +556,8 @@ services:
     # 0.33.1-amd64 measured 2026-10-15: restic 0.19.1, rclone 1.75.2, built
     # 2026-10-11. `latest` is rebuilt weekly, so it is not used. Until
     # 2026-10-15 this was lobaro/restic-backup-docker:latest, last pushed
-    # 2021-05-05 with restic 0.12.0. The repository stays at format version 1,
-    # which every restic since 0.9 reads; do not run `restic migrate` without a
-    # decision. See docs/backup.md.
+    # 2021-05-05 with restic 0.12.0. The repository has format version 2, which
+    # restic reads from 0.14 on. See docs/backup.md.
     image: creativeprojects/resticprofile:0.33.1-amd64
     container_name: restic
     entrypoint: ["/bin/sh", "/opt/restic/entrypoint.sh"]
@@ -581,7 +580,7 @@ services:
       - ./restic:/opt/restic:ro
       - ./:/data:ro
     environment:
-      - RESTIC_REPOSITORY=${RESTIC_REPOSITORY:-rclone:sdwa5backup:restic-backups}
+      - RESTIC_REPOSITORY=${RESTIC_REPOSITORY:-rclone:sdwa5backup:restic-v2}
       # The remote sdwa5backup is defined here rather than in rclone.conf. It is
       # the service account restic-backup, whose only Drive access is
       # membership of the Shared Drive "SdWa5 Backup". Its key is
@@ -611,7 +610,9 @@ services:
       # and layers, rebuildable and owned by subuids. A sandbox project keeps its
       # data in bind mounts in its home, which stay in the backup. Word-split
       # unquoted by restic/backup.sh; the glob reaches restic literally.
-      - RESTIC_JOB_ARGS=--exclude=/data/sandbox/*/.local/share/docker
+      # The raw files of the ERP database stay out too. Copied while the server
+      # runs they are no restore source, the archive in database-backup/ is.
+      - RESTIC_JOB_ARGS=--exclude=/data/sandbox/*/.local/share/docker --exclude=/data/dolibarr-mariadb-data
       - RESTIC_FORGET_ARGS=--keep-daily 6 --keep-weekly 3 --keep-monthly 11 --keep-yearly 2 --keep-tag sdwa5-archive --prune
     networks: [backup]
     cap_drop: [NET_RAW]

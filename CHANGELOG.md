@@ -104,6 +104,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.138.0] - 2026-12-26
+
+### Added
+
+- `tools/dolibarr/set-password.sh`: sets the password of an ERP user through the REST API
+- `docs/dolibarr.md`: why the forced password change stays off on Dolibarr 24.0.x
+- `TODO.md`: item 70 proposes to leave the raw files of the other databases out of restic
+
+### Changed
+
+- `docker-compose.yml`: restic writes to the repository `restic-v2`, format version 2
+- `docker-compose.yml`: restic leaves out the raw files of the ERP database
+- `restic/backup.sh`: the retention policy waits ten minutes after the backup, because Google Drive lists fresh files
+  late
+- `docs/backup.md`: the new repository, and shorter sections on retention groups and archives
+- `docs/backup.md`, `docs/paperless.md`: results of the restore drills
+- `docs/maintenance.md`, `docs/shopware/plugins.md`: shorter notes on two finished upgrades
+
+### Fixed
+
+- `monitoring/vps-health.sh`: a backup run whose backup or retention step ends with `Failed with Status N` is critical
+- `monitoring/vps-health.sh`: reads the snapshots without a lock, so a running prune is no failure
+- `docs/backup.md`: names of the SQL archives, and the winter gap between the two jobs
+
 ## [1.137.0] - 2026-12-26
 
 ### Changed

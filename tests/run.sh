@@ -60,6 +60,7 @@ docker run --rm -v "$REPO_ROOT:/mnt" -w /mnt "$CI_SHELLCHECK_IMAGE" -x \
     tools/dolibarr/rehearse-upgrade.sh \
     tools/dolibarr/doli.sh \
     tools/dolibarr/set-address.sh \
+    tools/dolibarr/set-password.sh \
     tools/dolibarr/sync-pm.sh \
     tools/paperless/lib.sh \
     tools/paperless/dev-instance.sh \

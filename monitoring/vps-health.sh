@@ -228,7 +228,7 @@ CLIENT
 }
 
 check_backup() {
-    local json newest newest_ts age_hours log last_result
+    local json newest newest_ts age_hours log last_failure
 
     # Ask the repository, not the container log. Two bugs came from reading the
     # log, both found on 2026-09-08:
@@ -245,8 +245,9 @@ check_backup() {
     #
     # `restic snapshots --json` fixes both. It is the authoritative answer to
     # "does a backup exist", and its timestamps are RFC3339 with an explicit
-    # offset, so they cannot be misread by the host's timezone.
-    json="$(docker exec restic restic snapshots --json 2>&1)" || {
+    # offset, so they cannot be misread by the host's timezone. `--no-lock`,
+    # because a running prune would refuse the lock and that is no failure.
+    json="$(docker exec restic restic snapshots --json --no-lock 2>&1)" || {
         printf 'CRIT\tCannot query the restic repository: %s\n' "$(head -1 <<< "$json")"
         return
     }
@@ -270,14 +271,19 @@ check_backup() {
 
     # The log is now only an early warning. It can say "the last attempt failed"
     # sooner than the age threshold would notice, but it can no longer raise an
-    # alarm merely by being absent.
+    # alarm merely by being absent. Only the last run counts, and either of its
+    # two steps can have failed. The words are those of restic/backup.sh. The
+    # message names no age, because a changed text counts as a new problem.
     log="$(docker logs --tail 400 restic 2>/dev/null || true)"
-    last_result="$(grep -E '^(Backup|Restic) (Successful|Failed)' <<< "$log" | tail -1)"
+    last_failure="$(awk '
+        /^Starting Backup at / { failure = "" }
+        /^(Backup|Forget) Failed/ { failure = $0 }
+        END { print failure }' <<< "$log")"
 
     if (( age_hours >= BACKUP_MAX_AGE_HOURS )); then
         printf 'CRIT\tNewest restic snapshot is %sh old (%s), expected within %sh\n' "$age_hours" "$newest" "$BACKUP_MAX_AGE_HOURS"
-    elif [[ "$last_result" == *Failed ]]; then
-        printf 'CRIT\tLast restic run reported failure: %s (newest snapshot %sh old)\n' "$last_result" "$age_hours"
+    elif [[ -n "$last_failure" ]]; then
+        printf 'CRIT\tLast restic run reported failure: %s\n' "$last_failure"
     else
         printf 'OK\tNewest restic snapshot %sh ago (%s)\n' "$age_hours" "$newest"
     fi

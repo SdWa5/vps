@@ -221,6 +221,7 @@ tools/paperless/dev-instance.sh purge "$INSTANCE" && rmdir "$SDWA5_PAPERLESS_DEV
 | Date | Instance | Snapshot | Originals | Checker |
 |---|---|---|---|---|
 | 2026-11-04 | home | `d83b5c67` | 237 of 237 | passed; 3 INFO for documents without OCR text |
+| 2026-12-26 | home | `e987f506` | 244 of 244 | passed; 3 INFO |
 
 ## Updates
 

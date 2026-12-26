@@ -167,16 +167,24 @@ on_main() { git -C "$ORIGIN" show "main:$1"; }
     [ "$status" -eq 0 ]
     [[ "$output" == *'Rehearsed: localhost/sdwa5-shopware:6.7.18.0-1'* ]]
     [[ "$output" == *'`frosh/tools` 3.18.1, `shopware/core` 6.7.18.0, 2 more packages'* ]]
-    run grep -nE 'image: |image.sh build|dev-instance.sh|storefront|^tests' "$CALLS"
+    run grep -nE 'image: |image.sh build|dev-instance.sh|storefront|^tests|^ssh' "$CALLS"
     [ "$(cut -d: -f2- <<< "$output")" = 'tests tests/compose.bats tests/shopware-plugins.bats
 image.sh build
     image: localhost/sdwa5-shopware:6.7.18.0-1
+ssh -n -o BatchMode=yes root@host.test DATABASE_BACKUP_CONTAINERS=shopware_db /opt/docker/monitoring/database-backup.sh
 dev-instance.sh fetch
 dev-instance.sh restore
 storefront http://localhost:8090' ]
     [ "$(git -C "$SDWA5_SHOPWARE_UPDATE_DIR" rev-parse HEAD)" = "$before" ]
     [ "$(git -C "$ORIGIN" rev-parse main)" = "$before" ]
-    run ! grep -qE '^ssh|image.sh ship' "$CALLS"
+    run ! grep -q 'image.sh ship' "$CALLS"
+}
+
+@test "prepare rehearses no older data when the backup on the host fails" {
+    DEPLOY_EXIT=1 run update prepare --rebuild
+    [ "$status" -eq 1 ]
+    [[ "$output" == *'the backup of shopware_db on root@host.test failed.'* ]]
+    run ! grep -qE 'dev-instance.sh|storefront' "$CALLS"
 }
 
 @test "a new base image alone raises the build number and pins both digests" {
@@ -227,7 +235,7 @@ FROM registry.test/base:8.5-frankenphp@$DIGEST_B" ]
     run update live
     [ "$status" -eq 1 ]
     [[ "$output" == *'Run prepare again'* ]]
-    run ! grep -qE '^ssh|image.sh ship' "$CALLS"
+    run ! grep -qE '^ssh .* bash -s|image.sh ship' "$CALLS"
 }
 
 @test "live commits, merges, ships, deploys, checks and cleans up" {

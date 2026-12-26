@@ -7,9 +7,9 @@
 # prepare   works in a worktree of its own on origin/main. It takes the newest
 #           versions that composer.json and the tags of the FROM lines allow,
 #           raises the image tag, runs the repository's checks, builds the image
-#           and rehearses it on the mirror: a copy of the shop's data, the
-#           storefront suite and a test order. With nothing newer it stops and
-#           leaves nothing behind.
+#           and rehearses it on the mirror: a copy of the shop's data as it is
+#           at that moment, the storefront suite and a test order. With nothing
+#           newer it stops and leaves nothing behind.
 #           --rebuild goes on with nothing newer, for a merged change of the
 #           theme or the configuration.
 # live      takes what prepare rehearsed. It raises the package version, writes
@@ -161,6 +161,10 @@ prepare() {
     # The two files that check the tag, the lock and the plugins.
     tests/run.sh tests/compose.bats tests/shopware-plugins.bats
     tools/shopware/image.sh build
+    # The suite checks the menu and the texts of today, which the archive of the night may not have.
+    ssh -n -o BatchMode=yes "$HOST" \
+        'DATABASE_BACKUP_CONTAINERS=shopware_db /opt/docker/monitoring/database-backup.sh' \
+        || die "the backup of shopware_db on $HOST failed."
     tools/shopware/dev-instance.sh fetch
     tools/shopware/dev-instance.sh restore
     SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh

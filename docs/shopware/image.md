@@ -217,10 +217,10 @@ tools/shopware/update.sh live      # merge the rehearsed update and deploy it
 
 - **`prepare`** works in a worktree of its own on the newest `main`, `~/.cache/sdwa5-shopware-update`. It takes the
   newest digest of both `FROM` lines, runs `composer update` and raises the tag. The repository's checks on the
-  tag, the lock and the plugins follow, then the build. It copies the shop's data into the [mirror](#mirror),
-  replacing one that runs, and tests the image there with the storefront suite and a guest order. It commits
-  nothing. With nothing newer it says so and stops. `--rebuild` goes on in that case, for a merged change of the
-  theme or the configuration.
+  tag, the lock and the plugins follow, then the build. It writes a fresh database archive on the host, copies the
+  shop's data into the [mirror](#mirror), replacing one that runs, and tests the image there with the storefront
+  suite and a guest order. It commits nothing. With nothing newer it says so and stops. `--rebuild` goes on in that
+  case, for a merged change of the theme or the configuration.
 - **`live`** raises the package version, writes the changelog and commits. It builds again from the commit and
   requires the layers of the rehearsed image, so the revision label names a commit on `main` and the shop gets
   what was tested. Then it merges, pushes, ships, deploys and opens five pages from outside. At the end it removes

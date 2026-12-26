@@ -89,6 +89,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.132.0] - 2026-12-26
+
+### Added
+
+- `tools/shopware/update.sh`: `prepare` writes a fresh database archive before it copies the shop
+
 ## [1.131.0] - 2026-12-26
 
 ### Added

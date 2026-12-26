@@ -49,7 +49,7 @@ if [[ "$args" == *"/api/index.php"* ]]; then
             printf '%s' "$(( doli_body + 1 ))" > "$doli_counter"
         elif [[ "$doli_method" != "GET" ]]; then
             # A Dolibarr write answers with the id of the updated record.
-            doli_body='2'
+            doli_body="${STUB_DOLI_PUT_BODY:-2}"
         elif [[ -r "$doli_file" ]]; then
             doli_body="$(cat "$doli_file")"
         else

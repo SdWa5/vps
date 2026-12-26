@@ -7,13 +7,17 @@
 #
 # The summary lines on stdout keep the wording of lobaro/restic-backup-docker's
 # /bin/backup, because monitoring/vps-health.sh greps the container log for
-# "^(Backup|Restic) (Successful|Failed)". restic's own output goes to
-# BACKUP_LOG instead, so the container log stays readable.
+# "^Starting Backup at " and "^(Backup|Forget) Failed". restic's own output goes
+# to BACKUP_LOG instead, so the container log stays readable.
+#
+# Google Drive lists fresh files late, and prune stops when it misses a pack that
+# the index names. So the retention policy waits RESTIC_FORGET_DELAY seconds.
 #
 # Environment:
 #   RESTIC_REPOSITORY, RESTIC_PASSWORD_FILE   read by restic itself
 #   RESTIC_JOB_ARGS      extra arguments for `restic backup` (word-split)
 #   RESTIC_FORGET_ARGS   arguments for `restic forget`; empty skips retention
+#   RESTIC_FORGET_DELAY  seconds between backup and forget (default 600)
 #   BACKUP_PATH          what to back up (default /data)
 #   BACKUP_LOG           restic output of the last run (default /var/log/backup-last.log)
 #
@@ -25,6 +29,7 @@ set -u
 
 BACKUP_PATH="${BACKUP_PATH:-/data}"
 BACKUP_LOG="${BACKUP_LOG:-/var/log/backup-last.log}"
+RESTIC_FORGET_DELAY="${RESTIC_FORGET_DELAY:-600}"
 
 start="$(date +%s)"
 echo "Starting Backup at $(date +"%Y-%m-%d %H:%M:%S")"
@@ -43,6 +48,7 @@ else
 fi
 
 if [ "$rc" -eq 0 ] && [ -n "${RESTIC_FORGET_ARGS:-}" ]; then
+    sleep "$RESTIC_FORGET_DELAY"
     echo "Forget about old snapshots based on RESTIC_FORGET_ARGS = ${RESTIC_FORGET_ARGS}"
     # shellcheck disable=SC2086
     restic forget ${RESTIC_FORGET_ARGS} >> "$BACKUP_LOG" 2>&1

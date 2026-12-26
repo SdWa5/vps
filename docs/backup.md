@@ -42,15 +42,15 @@ Automated backups via **Restic** + **rclone** to Google Drive.
 |-------------------|------------------------------------|
 | Schedule          | Daily at **04:00 UTC**, which is 06:00 CEST / 05:00 CET — the restic container has no `TZ` set and runs UTC |
 | Source            | `/data` (= `/opt/docker/` read-only mount), sandbox homes in `sandbox/` included |
-| Excluded          | `/data/sandbox/*/.local/share/docker` through `RESTIC_JOB_ARGS`, the rootless image stores; sandbox projects keep their data in bind mounts, see [sandbox.md](sandbox.md) |
-| Repository        | `rclone:sdwa5backup:restic-backups`, Shared Drive "SdWa5 Backup" |
+| Excluded          | `/data/sandbox/*/.local/share/docker`, the rootless image stores; sandbox projects keep their data in bind mounts, see [sandbox.md](sandbox.md). `/data/dolibarr-mariadb-data`, the raw files of the ERP database; copied while the server runs they are no restore source, the archive in `database-backup/` is. Both through `RESTIC_JOB_ARGS` |
+| Repository        | `rclone:sdwa5backup:restic-v2`, format version 2, Shared Drive "SdWa5 Backup" |
 | Retention         | 6 daily, 3 weekly, 11 monthly, 2 yearly, plus every snapshot tagged `sdwa5-archive` |
 | Restic password   | compose secret `secrets/restic_password`, read by restic through `RESTIC_PASSWORD_FILE`; off-host copies below |
 | rclone remote     | `sdwa5backup`, defined by `RCLONE_CONFIG_SDWA5BACKUP_*` in `docker-compose.yml` |
 | Identity          | service account `restic-backup`, key `/opt/docker/rclone-config/restic-sa.json` (mode 600) |
 
 **Without the restic password the repository cannot be decrypted**, so a copy that dies with the host is
-no copy. The Vaultwarden item `restic` holds the current value (compared by checksum with the host file
+no copy. The Vaultwarden item `restic-v2` holds the current value (compared by checksum with the host file
 on 2026-12-26). Vaultwarden runs on this host too, so the item is reachable after a host loss only
 through the clients that keep an encrypted offline copy of the vault. These are the `bw` CLI on the desktop
 and on the notebook and the Bitwarden app on the phone, all three in contact with the server on 2026-12-26,
@@ -62,7 +62,7 @@ Rotating the restic password means updating the item and syncing all three in th
 
 A key file only wraps the repository's master key, so a rotation adds a key and removes the old ones and
 needs no new repository. Whoever already holds an old key file together with its password keeps the master
-key; only a new repository and a `restic copy` end that.
+key, and only a new repository has another one.
 
 ```bash
 cd /opt/docker
@@ -73,7 +73,7 @@ docker exec -e RESTIC_PASSWORD_FILE="$new" restic restic key list
 docker exec -e RESTIC_PASSWORD_FILE="$new" restic restic snapshots --latest 1
 ```
 
-Then store the new value in the item `restic` and sync the desktop, the notebook and the phone. Only after that:
+Then store the new value in the item `restic-v2` and sync the desktop, the notebook and the phone. Only after that:
 
 ```bash
 mv secrets/rotate-restic/restic_password secrets/restic_password
@@ -88,12 +88,10 @@ for 30 days. The service account may not delete for good, so a Manager of the dr
 workstation with `rclone-vault` of bestcodename/ai:
 
 ```bash
-remote="SdWa5-rw,team_drive=<RESTIC_SHARED_DRIVE_ID of the host .env>:restic-backups/keys"
+remote="SdWa5-rw,team_drive=<RESTIC_SHARED_DRIVE_ID of the host .env>:restic-v2/keys"
 rclone-vault run lsjson --drive-trashed-only "$remote"
 rclone-vault run delete --drive-trashed-only --drive-use-trash=false --include "/<old key file>" "$remote"
 ```
-
-Rotated on 2026-11-17.
 
 ## The Vaultwarden database is copied consistently first
 
@@ -109,7 +107,7 @@ an ordinary file. See [monitoring.md](monitoring.md).
 **The two jobs are scheduled in different timezones, and the gap is not ten minutes.** The database
 copy is `50 3 * * *` in `/etc/cron.d/vaultwarden-db-backup`, which is host cron and therefore
 Europe/Berlin, so 01:50 UTC. restic is `0 4 * * *` inside a container with no `TZ`, so 04:00 UTC. The
-real gap is 2 hours 10 minutes, and it is 3 hours 10 minutes under CET. The ordering is correct in
+real gap is 2 hours 10 minutes, and it is 1 hour 10 minutes under CET. The ordering is correct in
 both, so nothing is broken, but it holds by arithmetic that nobody checked rather than by design. Any
 change to either schedule has to be reasoned about in UTC.
 
@@ -130,8 +128,8 @@ change to either schedule has to be reasoned about in UTC.
 
 ## Consistent SQL database archives
 
-`monitoring/database-backup.sh` takes application-database dumps from `dolibarr_db`, `shopware`,
-`chimodiazz_shopware`, `paperless_sdwa5_db` and `paperless_home_db` at **03:40 Europe/Berlin**. Restic's 04:00 UTC run follows in both winter and summer.
+`monitoring/database-backup.sh` takes application-database dumps from `dolibarr_db`, `shopware_db`,
+`paperless_sdwa5_db` and `paperless_home_db` at **03:40 Europe/Berlin**. Restic's 04:00 UTC run follows in both winter and summer.
 The job is silent on success. Failures are logged and recorded for the existing health alert.
 
 Each archive under the gitignored `database-backup/` contains `dump.sql` and `manifest.tsv`. The manifest
@@ -207,8 +205,7 @@ docker compose up -d dolibarr_db
 monitoring/database-backup.sh --dry-run
 monitoring/database-backup.sh
 monitoring/database-restore-check.sh dolibarr_db
-monitoring/database-restore-check.sh shopware
-monitoring/database-restore-check.sh chimodiazz_shopware
+monitoring/database-restore-check.sh shopware_db
 ```
 
 The restore check imports the archive into a new temporary database using the exact image recorded in
@@ -249,16 +246,12 @@ that was removed again right after. A replacement key needs the same override, b
 Organisation Policy Administrator on sdwa5.org. Revoke an old key under the service account's
 **Keys** tab once its replacement works.
 
-Switched on 2026-10-15 at 14:10 CEST by setting `RESTIC_REPOSITORY` in `.env`. Before the switch,
-`restic check --read-data-subset 2%` through the service account found no errors, all 69 snapshots
-were listed, and the vault restore drill passed (integrity `ok`, 6 users, 472 ciphers, 44 seconds with
-a cold cache). The first backup after the switch, snapshot `f65ba272`, took 286 seconds including
-`forget --prune`, and `vps-health.sh --dry-run` reported every check `OK`.
-
-The repository was copied server-side from the owner's My Drive (`rclone copy --drive-server-side-across-configs`,
-22 945 files, 109.17 GiB, 0 errors, 12:41 to 13:59 CEST on 2026-10-15), and `rclone check --one-way`
-compared checksums afterwards with 0 differences. The My Drive copy was moved to the trash with
-`rclone-vault run purge` the same day and was gone from My Drive and its trash on 2026-11-17.
+The repository `restic-v2` was created empty on 2026-12-26 with `restic init`. It has format version 2, which compresses
+and which restic reads from 0.14 on. Moving to another repository means a `restic init` there with a password file of its
+own, one full backup, `restic check --read-data` and the [restore drill](#restore-drill), and only then
+`RESTIC_REPOSITORY` in `.env`, `secrets/restic_password` and a recreated `restic` container. Until then the new password
+file stays outside `/opt/docker`, because everything below it goes into the current repository. The folder of the
+former repository goes into the Shared Drive's trash with `rclone purge`, and Drive deletes it for good 30 days later.
 
 ## Operations
 
@@ -283,7 +276,7 @@ docker exec restic restic check
 ```
 
 A restic restore brings `shopware-html-data/auth.json` back with the rest of `/opt/docker`, since
-only the rootless image stores are excluded, for every snapshot from 2026-10-02 on. A rebuild
+only the rootless image stores and the raw ERP database files are excluded. A rebuild
 from the git repository alone does not, because that file is gitignored. Its composer token for
 `packages.shopware.com` then has to come from Vaultwarden before `composer install`, or the three Store
 plugins fail to download, see [shopware/plugins.md](shopware/plugins.md).
@@ -291,42 +284,11 @@ plugins fail to download, see [shopware/plugins.md](shopware/plugins.md).
 `dolibarr-secrets/` behaves the same way. A restic restore brings BankSync's `paypal.json` back, and
 a rebuild from git alone needs it from Vaultwarden, see [dolibarr.md](dolibarr.md#module-secrets).
 
-## Retention groups, and why there are eleven of them
+## Retention groups
 
-`restic forget` groups snapshots by **`host,paths`** by default, and restic records `os.Hostname()`
-on every snapshot. In a container that is the **container ID**, which changes on every recreation. So
-each time the restic container was recreated, the next backup started a brand-new retention group
-with its own full allowance of 6 daily, 3 weekly, 11 monthly and 2 yearly.
-
-Measured 2026-09-08:
-
-| | |
-|---|---|
-| Distinct hostnames in the repository | **11**, each a past container ID |
-| Snapshots held | 61 |
-| Snapshots one group would hold | 17 |
-| Repository raw-data size | 100.889 GiB across 176 717 blobs |
-| Drive folder size | 106.230 GiB in 22 655 objects |
-| Shared Drive quota | 100 TiB, of which 99.870 TiB free |
-
-`hostname: sdwa5-vps` is now pinned in [docker-compose.yml](../docker-compose.yml), so recreating the
-container no longer starts a group. From here the policy means what it says.
-
-**The 44 extra snapshots are deliberately left alone, and that is a decision rather than an
-oversight.** `--group-by paths` in `RESTIC_FORGET_ARGS` would apply the policy across all eleven
-groups at once, and with `--prune` already in those args it would delete 44 snapshots on the next run.
-It is not worth doing:
-
-* **Storage is not a constraint.** 106 GiB against a 100 TiB quota is a tenth of a percent. The
-  saving would be invisible.
-* **More history is safer than less** for a backup. Deleting 44 restore points to make a policy tidy
-  trades away the only thing the repository exists to provide.
-* The real cost of the extra groups is that `prune` walks more data, so a run takes longer. Runtime is
-  not a constraint here either, at 47 seconds measured.
-
-So the fix is only to stop creating new groups. If the old ones are ever to be merged, that is a
-deliberate one-off `forget --group-by paths` with the snapshot list read first, not a change to the
-cron's arguments.
+`restic forget` groups snapshots by **`host,paths`** by default, and restic records `os.Hostname()` on every snapshot. In a
+container that is the **container ID**, which changes on every recreation, so every recreation would start a new group
+with its own full allowance. `hostname: sdwa5-vps` is therefore pinned in [docker-compose.yml](../docker-compose.yml).
 
 ## Archive snapshots
 
@@ -369,9 +331,7 @@ One item comes back the same way with `--include /archive/<path>`. Deleting the 
 is enough. `shred` guarantees nothing on a journaling filesystem on a virtual disk, and the Contabo
 Auto Backup keeps the old copy until it rotates either way.
 
-| Snapshot | Date | Tags | Holds |
-|---|---|---|---|
-| `bc1b03d1` | 2026-10-16 | `sdwa5-archive`, `sec11` | 19 items, 194 MB: `/root/plugin-migration-2026-10-01`, `/root/platform-security-update-2026-10-01`, `/root/fw-backup-20260908-013958`, `/var/tmp/sec05-evidence.BXHI6S`, `/var/tmp/dolibarr-24-gate.ZXf8z3`, `/var/tmp/dolibarr-24-preserve.jQ0LIv` (the 23.0.4 rollback material), `/var/tmp/sec11-shop-env.iPloaf` (the main shop `.env` before its dedupe), `/opt/docker/.env.bak-cronkey-20261016024541`, `/opt/docker/.env.pre-sec11`, the shops' `.env.before-https-20261015`, `.env.local.before-https-20261015` and `.env.bak-2026-09-15`, the three `/opt/docker/backup/*.pre-git*` files, Vaultwarden's `db_20260207_160721.sqlite3` and two `db.sqlite3.bak-policy-*`, and Dolibarr's `backup-before-upgrade.sql`. All restored identical before the originals were deleted. |
+The repository holds no archive snapshot yet. Each one gets a row here with its ID, date, tags and content.
 
 ## Restore drill
 
@@ -461,12 +421,13 @@ account.
 - The container runs **restic 0.19.1 and rclone 1.75.2** from the pinned
   `creativeprojects/resticprofile:0.33.1-amd64` image since 2026-10-15. Only the binaries are used.
   [`restic/entrypoint.sh`](../restic/entrypoint.sh) writes the crontab and runs crond in the foreground,
-  [`restic/backup.sh`](../restic/backup.sh) runs `backup` and then `forget`, and both keep the log lines
-  of the former `lobaro/restic-backup-docker` image, so `vps-health.sh` reads them unchanged. restic's own
-  output of the last run is in `/var/log/backup-last.log` inside the container.
-- The repository stays at **format version 1**. restic 0.19 reads and writes it without upgrading it.
-  Measured 2026-10-15 on a throwaway repository, restic 0.12.0 still listed, checked and restored it
-  after 0.19.1 had backed up and pruned, so going back to the old image stays possible. `restic migrate
-  upgrade_repo_v2` would end that and needs its own decision.
+  [`restic/backup.sh`](../restic/backup.sh) runs `backup` and then `forget`. Their result lines go to the
+  container log, where `vps-health.sh` reads them, and restic's own output of the last run is in
+  `/var/log/backup-last.log` inside the container.
+- **`forget` waits ten minutes after the backup, because Google Drive lists fresh files late.** `prune` stops with
+  `packs from index missing in repo` when the listing lacks a pack that the index names. It has removed no pack
+  then, and the next run prunes again. `restic check` right after a large upload can report such packs as
+  `does not exist`. Wait 15 minutes and repeat it before repairing anything.
+- The repository has **format version 2**, so reading it needs restic 0.14 or newer.
 - Unlike the old image, nothing here runs `restic init`. lobaro initialised a repository whenever
   `restic snapshots` failed at start-up, so a transient Drive error could have started an empty one.

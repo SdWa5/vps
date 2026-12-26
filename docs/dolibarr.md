@@ -29,14 +29,27 @@ Dolibarr keeps only its hash. Until 2026-10-16 `.env` held the live admin passwo
 knows. An accidental fresh init then creates an admin that nobody can log in as, instead of one with
 the default password.
 
-A password is changed in Dolibarr itself, in the Password field of the user's Modify form
-(`user/card.php?id=<id>&action=edit`). The **Reinit password** button sets a random password instead.
-Saving ends the user's open sessions, so the next request asks for a new login. TODO #23 adds the same
-change through the API.
+A password is changed in the Password field of the user's Modify form (`user/card.php?id=<id>&action=edit`), or from
+the workstation with [`tools/dolibarr/set-password.sh`](../tools/dolibarr/set-password.sh). The script uses the REST API
+with an administrator's key and reads the new password from stdin:
 
-Since 2026-10-16 `MAIN_SECURITY_HASH_ALGO` is `password_hash` (Setup > Other setup, entity 1), so a
-new password is stored as a `$2y$` bcrypt hash. Dolibarr still verifies an older hash under the new
-setting and does not rehash on login, so a user moves to bcrypt only by changing the password.
+```bash
+tools/dolibarr/set-password.sh LOGIN                                      # dry run, names the user
+bw get password ID | tools/dolibarr/set-password.sh --apply LOGIN
+openssl rand -base64 33 | tools/dolibarr/set-password.sh --apply LOGIN    # a value nobody knows
+```
+
+The **Reinit password** button sets a random password instead, and a user with an email address gets a new one through
+the "Password forgotten" link of the login page. Each way ends the user's open sessions, copies the password to the
+linked member and keeps the user's API key. TODO #23 adds an MCP tool.
+
+`MAIN_SECURITY_HASH_ALGO` is `password_hash` since 2026-10-16 (Setup > Other setup, entity 1), so passwords are stored as
+`$2y$` bcrypt hashes.
+
+**"Force password change at next login" stays off on Dolibarr 24.0.x.** It redirects every page of that user to
+`user/changepassword.php`, a file the 24.0 releases do not contain, so the user cannot work until an administrator
+unticks it ([#40324](https://github.com/Dolibarr/dolibarr/issues/40324), fixed for the next major version in
+[#42895](https://github.com/Dolibarr/dolibarr/pull/42895)).
 
 `dolibarr_cron` never reads an admin password, because `DOLI_CRON=1` skips the database init.
 

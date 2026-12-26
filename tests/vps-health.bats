@@ -95,10 +95,31 @@ setup() {
 }
 
 @test "a failed restic run is critical even when a recent snapshot exists" {
-    STUB_RESTIC_LOG="Backup Failed
+    STUB_RESTIC_LOG="Backup Failed with Status 3
 Finished Backup at $(date -u '+%Y-%m-%d %H:%M:%S') after 3 seconds" health
     [ "$(mail_count)" -eq 1 ]
-    [[ "$(mail_body)" == *"reported failure"* ]]
+    [[ "$(mail_body)" == *"reported failure: Backup Failed with Status 3"* ]]
+}
+
+@test "a failed retention step is critical although the backup succeeded" {
+    STUB_RESTIC_LOG="Starting Backup at 2026-01-02 04:00:00
+Backup Successful
+Forget Failed with Status 1
+Finished Backup at 2026-01-02 04:02:00 after 120 seconds" health
+    [ "$(mail_count)" -eq 1 ]
+    # The message ends there. An age in it would change every hour and mail again.
+    [[ "$(mail_body)" == *"reported failure: Forget Failed with Status 1"$'\n'* ]]
+}
+
+@test "a failed restic run followed by a good one is not an alert" {
+    STUB_RESTIC_LOG="Starting Backup at 2026-01-01 04:00:00
+Backup Failed with Status 1
+Finished Backup at 2026-01-01 04:02:00 after 120 seconds
+Starting Backup at 2026-01-02 04:00:00
+Backup Successful
+Forget Successful
+Finished Backup at 2026-01-02 04:02:00 after 120 seconds" health
+    [ "$(mail_count)" -eq 0 ]
 }
 
 # --- DOCKER-USER -----------------------------------------------------------

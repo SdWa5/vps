@@ -138,7 +138,7 @@ because it was the log until 2026-09-08 and that produced two false alarms.
 rather than a claim in a log that a recreation can erase, and its timestamps are RFC3339 with an
 explicit offset so the host's zone cannot misread them. The newest snapshot is taken as the maximum
 of the returned timestamps rather than the last element, so the check does not depend on restic's
-ordering. The log is still read, but only as an early warning for an explicitly failed run, and it can
+ordering. The log is still read, but only as an early warning for a failed backup or retention step, and it can
 no longer raise an alarm by being absent.
 
 The firewall check exists because that failure is silent. Anything that flushes `INPUT`, including

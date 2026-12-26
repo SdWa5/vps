@@ -398,15 +398,10 @@ Items marked `(internal)` are tracked outside this repository.
        resolve, because Caddy retries ACME forever on a name without DNS
     3. the two names in `security-recheck.sh` (HSTS and TLS) and `docs/caddy.md`. `RECHECK_SITES` expects a
        200, so the check has to accept the redirect to PayPal there
-23. **change Dolibarr passwords through the API and the MCP server** ([docs/dolibarr.md](docs/dolibarr.md#mcp-server)).
-    Dolibarr 24 already accepts `pass` in `PUT /users/{id}`, given the `user > password`
-    right or admin (`user/class/api_users.class.php`, read on 2026-10-16). `GET /users/{id}/setPassword`
-    only generates a random password and needs `API_ENABLE_LOGIN_API` and `API_ALLOW_PASSWORD_RESET`, so
-    it does not fit
-    1. a `set-password` command beside [tools/dolibarr/doli.sh](tools/dolibarr/doli.sh) that reads the new
-       password from a file or a pipe such as `<(bw get password ID)` and never prints it
-    2. an MCP tool for the same call through the `addMcpTools` hook of PmTools. Decide first whether an MCP
-       client may change passwords at all, because the `mcp` user would need the password right for it
+23. **change Dolibarr passwords through the MCP server** ([docs/dolibarr.md](docs/dolibarr.md#mcp-server)).
+    [tools/dolibarr/set-password.sh](tools/dolibarr/set-password.sh) does it through the REST API. An MCP tool for the
+    same call would use the `addMcpTools` hook of PmTools. Decide first whether an MCP client may change passwords at
+    all, because the `mcp` user would need the password right for it
 24. **a new UI for Dolibarr that talks to it only over REST**.
     Dolibarr's own UI hides common actions. The password change is the case found on 2026-10-16. Dolibarr 24
     has no button for it, the new password goes into the Password field of the Modify form
@@ -665,3 +660,8 @@ Items marked `(internal)` are tracked outside this repository.
        runs on this host
     3. one small PHP container for the stability and overlap checks. Measure its memory first, because about 2 GB are
        available (item 12)
+70. (proposal) **leave the raw files of the other running databases out of restic**. `shopware-db-data/`,
+    `paperless-home-mariadb-data/` and `paperless-sdwa5-mariadb-data/` hold 1.2 GiB (measured 2026-12-25), which restic
+    copies while the servers write. The ERP's raw files are left out already ([docs/backup.md](docs/backup.md))
+    1. a restore check of each archive from restic with `monitoring/database-restore-check.sh`
+    2. the three paths as `--exclude` in `RESTIC_JOB_ARGS`

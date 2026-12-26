@@ -89,6 +89,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.129.0] - 2026-12-26
+
+### Added
+
+- `tools/shopware/upload-media.sh`: uploads pictures into the media library of the shop and prints their ids
+- `tools/shopware/sync/hardware.json`: a render of the SKRAM on its card of the Hardware page
+- `docs/shopware/content-cms.md`: pictures in the texts, and where those of the Hardware page come from
+
+### Changed
+
+- `tools/shopware/lib.sh`: `sw_media_for`, the upload that `create-products.sh` had for itself
+- `docs/shopware/TODO.md`: item 19 names the script that uploads the flyers
+
 ## [1.128.0] - 2026-12-25
 
 ### Added

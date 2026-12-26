@@ -75,6 +75,7 @@ docker run --rm -v "$REPO_ROOT:/mnt" -w /mnt "$CI_SHELLCHECK_IMAGE" -x \
     tools/shopware/lib.sh \
     tools/shopware/image.sh \
     tools/shopware/update.sh \
+    tools/shopware/upload-media.sh \
     tools/shopware/deploy.sh \
     tools/shopware/create-products.sh \
     tools/shopware/edit-slots.sh \

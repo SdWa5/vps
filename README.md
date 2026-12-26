@@ -201,6 +201,9 @@ tools/shopware/sync-production-cost.sh
 # Replace text in CMS slots or mail templates from an edits file (--apply writes, see docs/shopware/content-cms.md)
 tools/shopware/edit-slots.sh tools/shopware/slot-edits/hardware-m2122.json
 
+# Upload a picture for a text into the media library (--apply writes, see docs/shopware/content-cms.md)
+tools/shopware/upload-media.sh "CMS Media" tools/shopware/sync/sdwa5-hardware-skram.webp
+
 # Correct confirmation/cancellation copy and preview both languages without sending mail
 tools/shopware/edit-slots.sh tools/shopware/slot-edits/order-mail-copy.json
 tools/shopware/check-order-mail.sh ORDER_ID

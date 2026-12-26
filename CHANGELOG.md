@@ -104,6 +104,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.135.0] - 2026-12-26
+
+### Added
+
+- `tests/storefront/docs.spec.ts`: the first tile of the homepage leads into the docs, in both languages
+
+### Changed
+
+- `tools/shopware/sync/docs-and-search.json`: "Docs & Build Plans" is the first tile of the homepage
+- `docs/shopware/content-cms.md`: where the order of the tiles stands
+- `docs/shopware/TODO.md`: item 21, Jami, the modding of the XDJ-RR and later the philosophy of SdWa5 on the homepage
+
+### Fixed
+
+- `tests/storefront/run.sh`: a second run waits for the first instead of taking its files away
+
 ## [1.134.0] - 2026-12-26
 
 ### Changed

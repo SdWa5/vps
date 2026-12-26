@@ -20,6 +20,13 @@ test('an unknown docs page gets the error page of the shop', async ({ page }) =>
   await expect(page.locator('.main-navigation-link').first()).toBeVisible();
 });
 
+for (const [home, docs] of [['/', '/docs/'], ['/de/', '/de/docs/']] as const) {
+  test(`the first tile on ${home} leads into the docs`, async ({ page }) => {
+    await page.goto(home);
+    await expect(page.locator('.sdwa5-tiles .cms-block a').first()).toHaveAttribute('href', docs);
+  });
+}
+
 // The entries of the menu are data of the shop, so nothing else notices when a docs page they name is gone.
 for (const path of ['/', '/de/']) {
   test(`every link from ${path} into the docs opens`, async ({ page, request }) => {

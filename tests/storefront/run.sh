@@ -55,6 +55,10 @@ case "${SDWA5_STOREFRONT_URL:-}" in
     http://localhost* | http://127.0.0.1*) NETWORK=host ;;
 esac
 
+# A run installs node_modules anew and clears test-results, so another one waits.
+exec 9< "$DIR"
+flock 9
+
 # --ipc=host keeps Chromium from running out of shared memory, as Playwright's
 # Docker guide asks.
 docker run --rm --init --ipc=host --network "$NETWORK" \

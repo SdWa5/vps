@@ -480,7 +480,7 @@
         "id": "3c9f01eb1e0d48958bf315afa7eba33a",
         "sectionId": "fe11e555fd554ac69a914c34b0b2093f",
         "type": "text",
-        "position": 5,
+        "position": 0,
         "sectionPosition": "main",
         "marginTop": "20px",
         "marginRight": "20px",
@@ -492,6 +492,26 @@
           "tablet": true,
           "desktop": true
         }
+      },
+      {
+        "id": "c68faf0871044c08805e0232a646b386",
+        "position": 1
+      },
+      {
+        "id": "d3c78617298e4cea85708073d66aa99e",
+        "position": 2
+      },
+      {
+        "id": "75bde27dd7c94d0fb9e85da978efc43a",
+        "position": 3
+      },
+      {
+        "id": "019f14543f4a73f4b5f144502681b05d",
+        "position": 4
+      },
+      {
+        "id": "019f145440ab710cb36f4a96740f01b0",
+        "position": 5
       }
     ]
   },

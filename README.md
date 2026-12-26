@@ -288,14 +288,14 @@ The tree scan flags `minecraft-data/server.properties` when you run it on a depl
 correct and expected: the live file holds a generated `rcon.password`, which is exactly why it is not
 tracked. CI never sees it, because an untracked file is not in the clone.
 
-The storefront suite checks the rendered SdWa5Theme, its brand-colour overrides and the
+The storefront suite checks the rendered SdWa5Theme, its colours and the
 Content-Security-Policy with Playwright inside Docker:
 
 ```bash
 tests/storefront/run.sh                       # against https://sdwa5.org
 SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh   # against the dev mirror
 tests/storefront/run.sh --project csp         # only the Content-Security-Policy check
-tests/storefront/run.sh --project theme-colours   # only the brand-colour override check
+tests/storefront/run.sh --project theme-colours   # only the colours of the theme
 tests/storefront/run.sh --project checkout    # only the guest order, on the dev mirror
 tests/storefront/run.sh --update-snapshots    # after an intended design change
 ```
@@ -306,10 +306,11 @@ screenshots against the baselines in `tests/storefront/layout.spec.ts-snapshots/
 light and dark mode. The CSP spec enforces the storefront policy of the `Caddyfile` on every page of
 both sitemaps, the cart, the account pages, a search and the SoundCloud player, and fails on any
 violation, so it checks a policy change before its deploy. The theme-colours spec fails when the core CSS
-sets the brand green or red as text colour for a selector that the theme does not override. The https spec fails when
-the administration or `robots.txt` names the shop with http. The checkout spec places a guest order with invented data
-and runs only against `localhost`. The suite needs a running Shopware, so it is not part of `tests/run.sh` or CI. Run
-it after a theme or policy deploy, or against the mirror before one.
+sets the brand green or red as text colour for a selector that the theme does not override, or when the core or the
+search window shows a colour of its own in dark mode. The https spec fails when the administration or `robots.txt` names
+the shop with http. The checkout spec places a guest order with invented data and runs only against `localhost`. The
+suite needs a running Shopware, so it is not part of `tests/run.sh` or CI. Run it after a theme or policy deploy, or
+against the mirror before one.
 
 On a slow line, pass `--workers=1 --timeout=120000`, because the Gallery is 11 MB large. Start and stop no
 container during a run. Chromium then aborts open requests with `ERR_NETWORK_CHANGED`, and a page without its

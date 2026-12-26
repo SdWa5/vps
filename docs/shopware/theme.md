@@ -48,17 +48,20 @@ that holds a colour, a dark copy under `:root[data-theme="dark"]` and under
 
 The theme uses that last rule. Its own components read custom properties named `--sdwa5-*-immutable`,
 which DNE never touches, and `_tokens.scss` writes the dark values for them itself, under the same
-selector pair DNE uses. Core Shopware and Bootstrap read the `sw-*` values from `theme.json` instead,
-and those are light values chosen so that DNE's inversion lands on the Chimo Diazz dark colours.
+selector pair DNE uses. Core Shopware and Bootstrap read the `sw-*` values from `theme.json` instead.
+DNE puts each of them into a variable named after the light value, such as `--color-e1e1e9`, and computes
+its dark value. For text and headings the result equals the token. For lines and surfaces it does not, so a
+rule on `body` in `_base-elements.scss` gives those two variables the tokens.
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `bg` | `#f5f5f8` | `#0a0a0f` | page background |
-| `surface` | `#fcfcfd` | `#12121b` | cards, header, also `sw-background-color` |
+| `bg` | `#f5f5f8` | `#08080c` | page background |
+| `surface` | `#fcfcfd` | `#0e0e16` | cards, header, also `sw-background-color` |
 | `text` | `#101018` | `#e8e8f0` | body text, also `sw-text-color` |
 | `headline` | `#0a0a0f` | `#f0f0f5` | headings, also `sw-headline-color` |
 | `muted` | `#55556a` | `#9d9db0` | secondary text, VAT line, copyright |
-| `border` | `#e1e1e9` | `#252532` | also `sw-border-color` |
+| `border` | `#e1e1e9` | `#7e7567` | lines, also `sw-border-color` |
+| `fill` | `#e1e1e9` | `#1e1e28` | quiet ground of code, key hints and the selected search result |
 | `green` | `#1fe51f` | `#1fe51f` | fills only, also `sw-color-brand-primary` |
 | `green-text` | `#0a7d0a` | `#1fe51f` | green text, focus ring, link hover |
 | `red` | `#e5231f` | `#e5231f` | fills and the gradient, also `sw-color-brand-secondary` and `sw-color-buy-button` |
@@ -66,16 +69,18 @@ and those are light values chosen so that DNE's inversion lands on the Chimo Dia
 | `on-green` / `on-red` | `#0a0a0f` / `#ffffff` | the same | text on a green or red fill |
 | `glass`, `share-bg`, `logo-shadow` | alpha colours | alpha colours | sticky header, share bar, logo halo |
 | `close-filter` | `none` | `invert(1)` | the cross of the core's close buttons, which is a black picture |
+| `dark-only`, `light-only` | `none`, `block` | `block`, `none` | which of [two pictures](content-cms.md#pictures-in-the-texts) shows |
 
-The DNE outputs in the `Dark` column were computed from its formula, so `#fcfcfd` becomes `#12121b`,
-`#101018` becomes `#e8e8f0` and `#e1e1e9` becomes `#252532`. `#1fe51f` and `#e5231f` stay
-unchanged. Text on the green or red fill is always set from `on-green` or `on-red`. Before the theme,
-DNE turned the text on `.btn-primary` white in dark mode and the text on `.badge` white in light mode,
-which put white on `#1fe51f` at a contrast of about 1.7:1. The measured WCAG contrasts now are 11.56:1
-for `#0a0a0f` on green, 4.57:1 for white on red and 4.88:1 for
-`green-text` on the light background. **The brand red fails as small text**, at 4.20:1 on the light and
-4.32:1 on the dark background, so links use `red-text` at 5.47:1 (light) and 6.08:1 (dark). Links were the
-Chimo Diazz cyan until 1.1.0, which made the site read green and cyan rather than green and red.
+DNE's formula turns `#101018` into `#e8e8f0` and `#0a0a0f` into `#f0f0f5`, the dark values of `text` and
+`headline`. `#1fe51f` and `#e5231f` stay unchanged. Until 1.3.0 the dark lines and surfaces were DNE's, too,
+`#252532` and `#12121b`. Those lines had a contrast of 1.31:1 on the background, now it is 4.41:1, and WCAG
+1.4.11 asks 3:1 for the frame of a form field. Text on the green or red fill is always set from `on-green`
+or `on-red`. Before the theme, DNE turned the text on `.btn-primary` white in dark mode and the text on
+`.badge` white in light mode, which put white on `#1fe51f` at a contrast of about 1.7:1. The measured WCAG
+contrasts now are 11.56:1 for `#0a0a0f` on green, 4.57:1 for white on red and 4.88:1 for `green-text` on the
+light background. **The brand red fails as small text**, at 4.20:1 on the light and 4.37:1 on the dark
+background, so links use `red-text` at 5.47:1 (light) and 6.16:1 (dark). Links were the Chimo Diazz cyan
+until 1.1.0, which made the site read green and cyan rather than green and red.
 
 Three rules keep this working, and the tests enforce the first two.
 
@@ -97,7 +102,9 @@ selectors, when a rule outside `data-theme` sets the literal green or red as tex
 gives the same selector another colour. Its `COVERED_ELSEWHERE` list holds the four exceptions:
 `.header-cart-total`, which `_header.scss` hides, and three secondary icons, for which WCAG 1.4.11 asks 3:1
 and the red reaches 4.20:1. The cores 6.7.16.0 and 6.7.17.1 added no such rule. After a Shopware update it
-runs with the suite against the mirror, or alone:
+runs with the suite against the mirror. Two more tests open pages in the dark mode. They fail when a form field
+of the core or the selected search result shows a colour that is not the theme's. The last two check that each
+mode shows one of two pictures. All of them alone:
 
 ```bash
 SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh --project theme-colours

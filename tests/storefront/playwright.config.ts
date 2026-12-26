@@ -36,12 +36,12 @@ projects.push({
   testMatch: 'https.spec.ts',
 });
 
-// The brand-colour override check runs once. It reads only the theme CSS
-// bundle and opens no page.
+// The colours of the theme are checked once. One test reads only the theme CSS
+// bundle, the others open a page in one of the two modes.
 projects.push({
   name: 'theme-colours',
   testMatch: 'theme-colours.spec.ts',
-  use: { browserName: 'chromium' as const },
+  use: { browserName: 'chromium' as const, ...viewports.desktop },
 });
 
 // The guest order runs once, and only on the local mirror.

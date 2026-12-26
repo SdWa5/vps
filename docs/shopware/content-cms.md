@@ -111,6 +111,9 @@ A cabinet with a build plan shows the picture of the docs on the Hardware page,
 `/docs/build-plans/<cabinet>/preview-closed.webp`, so a new render appears there with the next build of the docs. The
 SKRAM has no build plan in the docs, so its picture is in the media library.
 
+A picture that comes on a dark and on a light ground stands twice in the text, with the class `dark-only` and with
+`light-only`. The theme shows the one that fits the mode, and with `loading="lazy"` the browser loads no other.
+
 ## Records and fields
 
 Everything that is no text in a slot, such as a menu entry, a tile, a snippet or the title of a page for search

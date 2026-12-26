@@ -81,9 +81,9 @@
            always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
            Jami ID or username goes on the page, decided by the owner on 2026-11-17
     5. (proposal) the checkout header shows Shopware's placeholder "Questions regarding your order? 12345-123456789
-       Daily from 7:30 am to 10:00 pm", in both languages. Seen on the mirror on 2026-12-24, where the template is the
-       same as in 6.7.16.0. The text is the core snippet `header.supportInfo`, so an own snippet with the shop's mail
-       address from the footer replaces it, like `footer.serviceHotline`
+       Daily from 7:30 am to 10:00 pm", in both languages. Seen on the mirror on 2026-12-24 and 2026-12-26, where the
+       template is the same as in 6.7.16.0. The text is the core snippet `header.supportInfo`, so an own snippet with
+       the shop's mail address from the footer replaces it, like `footer.serviceHotline`
     6. (proposal) the Music / Mixes page says "More links coming soon." and links only the social channels, seen on
        2026-12-24. Link the mixes and sets themselves, or take the sentence out
 10. Apply the legal-page wording fixes from the 2026-07-22 review before editing the live

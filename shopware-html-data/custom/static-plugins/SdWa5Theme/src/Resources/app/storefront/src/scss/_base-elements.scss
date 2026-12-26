@@ -10,6 +10,14 @@ body {
   color: var(--sdwa5-text-immutable);
   font-family: $sw-font-family-base;
   -webkit-font-smoothing: antialiased;
+
+  // The core draws its lines and grounds with the values of theme.json. DNE puts each value into a variable named
+  // after it and computes the dark one, which is not the token. So the tokens take their place below :root, in DNE's
+  // variables and in the two of Bootstrap that :root has already resolved.
+  --color-#{str-slice('#{$sw-border-color}', 2)}: var(--sdwa5-border-immutable);
+  --color-#{str-slice('#{$sw-background-color}', 2)}: var(--sdwa5-surface-immutable);
+  --bs-border-color: var(--sdwa5-border-immutable);
+  --bs-body-bg: var(--sdwa5-surface-immutable);
 }
 
 // Thin accent stripe at the top edge from green to red. It is also
@@ -69,6 +77,13 @@ h3, .h3 { font-size: clamp(1.15rem, calc(1.05rem + 0.5vw), 1.375rem); line-heigh
 .btn-close {
   --bs-btn-close-filter: var(--sdwa5-close-filter-immutable);
 }
+
+// -------------------------------------------------------------- Pictures
+//
+// A picture that comes on two grounds stands twice in a text, and each mode
+// shows one of them. The docs use the same two names.
+img.dark-only { display: var(--sdwa5-dark-only-immutable); }
+img.light-only { display: var(--sdwa5-light-only-immutable); }
 
 // ---------------------------------------------------------------- Tables
 //

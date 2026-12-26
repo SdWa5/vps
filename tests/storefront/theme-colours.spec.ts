@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 // Shopware's core CSS sets the theme's brand colours, the primary green and the
 // secondary red, as literal text colours, which fail contrast on the light
@@ -60,4 +60,50 @@ test('every literal brand text colour of the core CSS has a readable override', 
     }
   }
   expect([...missing].sort()).toEqual([]);
+});
+
+// A colour token of the theme, written the way toHaveCSS reads colours.
+function token(page: Page, name: string): Promise<string> {
+  return page.evaluate((name) => {
+    const probe = document.body.appendChild(document.createElement('i'));
+    probe.style.color = `var(--sdwa5-${name}-immutable)`;
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  }, name);
+}
+
+for (const colorScheme of ['dark', 'light'] as const) {
+  test(`the ${colorScheme} mode shows one of the two pictures`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto('/');
+    const pair = '<img class="dark-only"><img class="light-only">';
+    await page.evaluate((html) => document.body.insertAdjacentHTML('beforeend', html), pair);
+    await expect(page.locator('body > img.dark-only')).toHaveCSS('display', colorScheme === 'dark' ? 'block' : 'none');
+    await expect(page.locator('body > img.light-only')).toHaveCSS('display', colorScheme === 'dark' ? 'none' : 'block');
+  });
+}
+
+test.describe('in the dark mode', () => {
+  test.use({ colorScheme: 'dark' });
+
+  // The core reads both colours from variables that the dark mode plugin names and fills, and _base-elements.scss puts
+  // the tokens in their place. An update of the plugin that names them otherwise would bring its own colours back.
+  test('a form field of the core has the line and the ground of the theme', async ({ page }) => {
+    await page.goto('/account/login');
+    const field = page.locator('.login-form input[type="email"], .login-form input[name="username"]').first();
+    await expect(field).toHaveCSS('border-top-color', await token(page, 'border'));
+    await expect(field).toHaveCSS('background-color', await token(page, 'surface'));
+  });
+
+  // Pagefind keeps its light colour for everything the theme does not set, and the title of this result was white on it.
+  test('the selected search result has the quiet ground of the theme', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('.sdwa5-header__search .pf-trigger-btn').click();
+    await page.keyboard.type('flexy');
+    await page.locator('dialog a[href]').first().waitFor();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('.pf-result-card:has([data-pf-selected])'))
+      .toHaveCSS('background-color', await token(page, 'fill'));
+  });
 });

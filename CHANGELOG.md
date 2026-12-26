@@ -89,6 +89,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.131.0] - 2026-12-26
+
+### Added
+
+- SdWa5Theme 1.4.0: the classes `dark-only` and `light-only` show a picture in one mode, for one that comes on two
+  grounds
+- `tests/storefront/theme-colours.spec.ts`: in dark mode the core and the search window have the colours of the theme,
+  and each mode shows one of two pictures
+
+### Changed
+
+- SdWa5Theme 1.4.0: the dark mode has darker grounds and brighter lines, also in the parts of the core
+
+### Fixed
+
+- SdWa5Theme: in dark mode the search result that the arrow keys select is readable
+
 ## [1.130.0] - 2026-12-26
 
 ### Added

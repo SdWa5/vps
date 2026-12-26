@@ -76,7 +76,7 @@
     3. Artists & Friends
         1. add links
         2. asked in SdWa5 Family Whatsapp group who wants to be featured -> wait for responses
-    4. Jami, requested on 2026-11-17 and 2026-12-23
+    4. Jami, requested on 2026-11-17, 2026-12-23 and 2026-12-26 (item 21)
         1. (proposal) what SdWa5 runs for it ([../jami.md](../jami.md), the public OpenDHT node and the
            always-on peer), how members join with their own Jami app, and the upstream swarm admin contribution. No
            Jami ID or username goes on the page, decided by the owner on 2026-11-17
@@ -137,3 +137,8 @@
     and uses the collection of item 19. A calendar with months pays off once dates ahead are announced, and the Events
     pages announce none today. Also open is whether the place is named. An entry links to the page of the docs with rig
     and measurements where there is one
+21. **Homepage**, asked for by the owner on 2026-12-26
+    1. A prominent place for Jami. Item 9.4 holds the page on what SdWa5 runs for it
+    2. A prominent place for the modding of the XDJ-RR, whose page is
+       [sdwa5.org/docs/software/xdj-rr/mods/](https://sdwa5.org/docs/software/xdj-rr/mods/)
+    3. Later the philosophy of SdWa5 beside them, in the owner's words

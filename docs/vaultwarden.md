@@ -35,6 +35,8 @@ diagnostics page, and the local port was closed again as soon as the SSH command
 
 ## Admin token rotation
 
+Root on the host can do this at any time, also when the old token is lost.
+
 ```bash
 # 1. new plaintext token — save it in a password manager first
 openssl rand -base64 48
@@ -44,79 +46,6 @@ echo -n '<token>' | argon2 "$(openssl rand -base64 32)" -e -id -k 65540 -t 3 -p 
 #    VAULTWARDEN_ADMIN_TOKEN='$argon2id$...'
 # 4. recreate container
 cd /opt/docker && docker compose up -d vaultwarden
-```
-
-## The testing image, used briefly on 2026-09-07
-
-**Back on `vaultwarden/server:latest` since 2026-09-07.** The testing image was used for about two
-hours, only to get the master password changed, and the pin is gone again.
-
-### Why it was needed
-
-Changing the master password is broken in the 1.37.2 release. The bundled web vault sends Bitwarden's
-newer payload, with `authenticationData` and `unlockData` carrying `masterPasswordAuthenticationHash`
-and `masterKeyWrappedUserKey`, while the server's handler still expects `newMasterPasswordHash`. The
-request never reaches the database:
-
-```
-POST /api/accounts/password
-Data guard `Json < ChangePassData >` failed: Error("missing field `newMasterPasswordHash`")
-=> 422 Unprocessable Entity
-```
-
-The client shows only "An error has occurred."
-
-Upstream issue [#7659](https://github.com/dani-garcia/vaultwarden/issues/7659), duplicate of
-[#7622](https://github.com/dani-garcia/vaultwarden/issues/7622), fixed by
-[PR #7634](https://github.com/dani-garcia/vaultwarden/pull/7634) around 2026-08-29 and still not in a
-tagged release. The maintainers' answer in the thread is to use the testing image.
-
-Downgrading to 1.37.0 also fixes it and was rejected, because it breaks the browser extensions, which
-is the September 2026 incident recorded further down this file.
-
-### Why coming back was cheap
-
-**The testing build applied no schema migration.** The newest row in `__diesel_schema_migrations` is
-`20260505120000` from 2026-09-01, so the schema was identical to what 1.37.2 expects and the revert
-was a plain tag change rather than a snapshot restore. Check that before any future downgrade:
-
-```bash
-sqlite3 /opt/docker/vaultwarden-data/db.sqlite3 \
-  "SELECT version, run_on FROM __diesel_schema_migrations ORDER BY version DESC LIMIT 5;"
-```
-
-Vaultwarden migrations are forward-only, so a build that *had* applied one would make the revert a
-restore instead, and the master password and KDF changes would be lost with it.
-
-### What stays broken on the release, and what does not
-
-Worth knowing rather than rediscovering:
-
-- **Master password change**: broken. Needs the testing image again, which is a ten minute round trip
-  now that this is documented.
-- **Reset two-step login**: was broken by the same payload change,
-  [#7674](https://github.com/dani-garcia/vaultwarden/issues/7674). Fixed upstream by
-  [#7435](https://github.com/dani-garcia/vaultwarden/pull/7435), which release 1.37.4 contains. Not
-  tested here.
-- **Organisation import into a collection**: broken,
-  [#7698](https://github.com/dani-garcia/vaultwarden/issues/7698). Confirmed with `.kdbx` through the
-  SDK importer, where the payload omits `groups` and `users` that Vaultwarden requires but never
-  reads. That matters for re-importing the SdWa5 org export.
-- **Personal import from a password-protected `.json` export**: unaffected, because a personal export
-  carries no `groups` or `users` fields. This is the disaster-recovery path, so it is the one that
-  matters most.
-
-### Doing it again
-
-```bash
-# to testing, pinned by digest so the daily auto-update cannot drift the vault onto main
-docker pull vaultwarden/server:testing
-docker image inspect -f '{{index .RepoDigests 0}}' vaultwarden/server:testing
-# put that digest in docker-compose.yml AND in IMAGE= in monitoring/vaultwarden-autoupdate.sh,
-# otherwise the daily job compares the wrong image
-cd /opt/docker && docker compose stop vaultwarden \
-  && cp -a vaultwarden-data "vaultwarden-data.bak-$(date +%Y%m%d-%H%M)" \
-  && docker compose pull vaultwarden && docker compose up -d vaultwarden
 ```
 
 ## Client compatibility — keep the server current
@@ -134,11 +63,30 @@ This is handled automatically since 2026-09-01. `monitoring/vaultwarden-autoupda
 container daily and `monitoring/vps-health.sh` warns if a release stays unapplied for longer than 26
 hours. See [monitoring.md](monitoring.md).
 
+**A client with a fixed version, such as the `bw` CLI, has to follow the server.** An account created
+with [1.38.0](https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0) or moved to the new
+encryption needs clients from 2026.10.1 on.
+
 **It was weekly until 2026-09-14, and weekly was not enough.** 1.37.3 was published fourteen hours
 after that week's run, so the server would have stayed on 1.37.2 until the following Sunday while the
 hourly health check mailed about it. The check warns on the age of an unapplied release rather than
 on the existence of a new one, so an ordinary upstream release now costs no mail at all and a warning
 means the update job has stopped working.
+
+### A fix that only the testing image has
+
+A release can break something whose fix is in `vaultwarden/server:testing` first. 1.37.2 could not
+change a master password, for example, and the fix came with 1.37.3. Take the snapshot of the runbook
+below, then pin the testing image by digest in `docker-compose.yml` and in `IMAGE=` of
+`monitoring/vaultwarden-autoupdate.sh`, because the daily job otherwise compares the wrong image.
+
+Going back is a plain tag change only if the testing build ran no migration that the release lacks.
+Otherwise it is a restore of the snapshot. This shows the newest ones:
+
+```bash
+sqlite3 /opt/docker/vaultwarden-data/db.sqlite3 \
+  "SELECT version, run_on FROM __diesel_schema_migrations ORDER BY version DESC LIMIT 5;"
+```
 
 ### Runbook: clients broken, web vault fine
 
@@ -285,8 +233,9 @@ the second step again. These are the paths back, cheapest first.
 2. **The member's own copy of the recovery code**, kept outside the vault. Where it is kept is the
    member's business and not written here.
 3. **The operator.** In `/admin`, Users, the user's row, Remove 2FA. That deletes the second factors,
-   the "remember me" tokens and the stored recovery code. `/admin` needs the admin token, so the
-   break-glass gap further down applies. Without it, as root on the host, after a snapshot:
+   the "remember me" tokens and the stored recovery code. If the admin token is lost, root on the
+   host sets a new one, see "Admin token rotation". Without the panel, as root on the host, after a
+   snapshot:
 
    ```bash
    docker stop vaultwarden
@@ -368,7 +317,7 @@ its own cause.
    **two cold successes on separate days, at least one of them after a night's sleep**, typed with
    nothing visible and without a run-up. Sleep is what turns a typing sequence from something you
    are holding into something you have, so a password typed perfectly twenty times on day zero and
-   lost on day two was never learned. See `~/PhpstormProjects/ai/docs/password-strength.md` for the
+   lost on day two was never learned. See `docs/password-strength.md` of `bestcodename/ai` for the
    schedule, which is roughly ten reps now, five the same day, then day 1, day 3 and day 7.
 
    Type it rather than read it, because the recall that matters is motor rather than visual.
@@ -378,7 +327,7 @@ its own cause.
    which is a verifier rather than a copy:
 
    ```bash
-   cd ~/PhpstormProjects/ai
+   cd ~/PhpstormProjects/private/bestcodename/ai
    scripts/genpass/genpass.py --show --verifier ~/.newpass.verify lower+digit 18
    scripts/genpass/genpass.py --check ~/.newpass.verify
    ```
@@ -435,14 +384,6 @@ below rather than assuming the vault is damaged and rolling anything back.
   says `encrypted`, is worse than a weak master password and no KDF setting helps against it.
 - **Clipboard history.** A password copied out of the vault can persist on disk in the desktop's
   clipboard manager. On KDE that is Klipper, under `~/.local/share/klipper/`.
-
-### Break-glass gap
-
-The admin token's plaintext is documented at the top of this file as living "in the admins' password
-managers", and the password manager is this vault. If the vault is unreachable or the master password
-is lost, `/admin` is unreachable with it, through the tunnel or otherwise. The recovery path is the offline export from step 1 plus a
-restic restore of `vaultwarden-data/`, both of which have to exist before they are needed. Nothing
-else closes the loop today.
 
 ## Organization policies
 

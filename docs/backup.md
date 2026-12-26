@@ -50,12 +50,13 @@ Automated backups via **Restic** + **rclone** to Google Drive.
 | Identity          | service account `restic-backup`, key `/opt/docker/rclone-config/restic-sa.json` (mode 600) |
 
 **Without the restic password the repository cannot be decrypted**, so a copy that dies with the host is
-no copy. The Vaultwarden item `restic` holds the current value (byte compare against the host file on
-2026-11-17). Vaultwarden runs on this host too, so the item is reachable after a host loss only through
-the clients that keep an encrypted offline copy of the vault. Two such copies were synced on 2026-11-17,
-the `bw` CLI on the desktop and the Bitwarden app on the phone, and each opens with the master password
-without the server. Rotating the restic password means updating the item and syncing both
-devices in the same step.
+no copy. The Vaultwarden item `restic` holds the current value (compared by checksum with the host file
+on 2026-12-26). Vaultwarden runs on this host too, so the item is reachable after a host loss only
+through the clients that keep an encrypted offline copy of the vault. Two such copies are the `bw` CLI on
+the notebook, synced on 2026-12-26, and the Bitwarden app on the phone, synced on 2026-11-17, and each
+opens with the master password without the server. A copy lives as long as its login. The server ends a
+login after 30 days without use, or 90 on a phone, and the `bw` CLI deletes its copy at the next call.
+Rotating the restic password means updating the item and syncing both devices in the same step.
 
 ### Rotating the restic password
 

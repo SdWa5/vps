@@ -40,7 +40,7 @@ flowchart LR
         subgraph cron ["cron · /etc/cron.d"]
             HC["vps-health.sh<br/>hourly · mails on fault only"]
             DB["vaultwarden-db-backup.sh<br/>daily 03:50 · consistent sqlite copy"]
-            AU["vaultwarden-autoupdate.sh<br/>Sun 03:00 · pull, snapshot, verify"]
+            AU["vaultwarden-autoupdate.sh<br/>daily 03:00 · pull, snapshot, verify"]
         end
 
         SSHD["sshd :22<br/>key-only · fail2ban"]
@@ -103,7 +103,7 @@ Cron jobs (host, not Docker) — see [monitoring.md](monitoring.md):
 |----------------------------|-----------------------------------------|----------------|
 | Health check               | `monitoring/vps-health.sh`              | hourly, `:17`  |
 | Vaultwarden database copy  | `monitoring/vaultwarden-db-backup.sh`   | daily 03:50    |
-| Vaultwarden auto-update    | `monitoring/vaultwarden-autoupdate.sh`  | Sunday 03:00   |
+| Vaultwarden auto-update    | `monitoring/vaultwarden-autoupdate.sh`  | daily 03:00    |
 | Shopware worker (x2)       | `monitoring/shopware-worker.sh`         | every minute   |
 | Chimo Diazz deploy         | `monitoring/chimodiazz-deploy.sh`       | every five minutes |
 | Docs site update           | `monitoring/docs-deploy.sh`             | every five minutes, see [docs-site.md](docs-site.md) |

@@ -130,7 +130,8 @@
        that have none. Some flyers are only in chats on the owner's phone, and the owner looks for them there
     2. Check each flyer before it goes up: who drew it, and whether it shows a private address or a phone number
     3. Item 14 comes first, because the page loads 11 MB already. New pictures need their small versions
-    4. Newest first, with name and date of the party as description, in both languages
+    4. Newest first, with name and date of the party as description, in both languages.
+       `tools/shopware/upload-media.sh` uploads them into the folder "Flyer" and prints their ids
 20. (decision) **Event calendar that shows past events**, an idea of the owner of 2026-12-25. Whether it comes, and in
     which form. The simplest one is a list by year on the Events pages with date, name and flyer. It needs no extension
     and uses the collection of item 19. A calendar with months pays off once dates ahead are announced, and the Events

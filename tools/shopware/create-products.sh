@@ -77,37 +77,7 @@ done < <(jq -r '.products[].media[]' "$DATA")
 sw_auth
 (( APPLY )) || printf 'Dry run. Nothing is written. Pass --apply to write.\n'
 
-uuid() { tr -d '-' < /proc/sys/kernel/random/uuid; }
-
 FOLDER="$(jq -r .mediaFolderId "$DATA")"
-
-# Prints the id of the media entity for FILE, uploading it first when no media
-# with that file name exists. In a dry run a new file prints "new".
-media_for() {
-    local file="$1" base ext name id mime response
-    base="$(basename "$file")"; ext="${base##*.}"; name="${base%.*}"
-    id="$(sw_api POST /search/media "$(jq -cn --arg n "$name" --arg e "$ext" \
-        '{limit:1,filter:[{type:"equals",field:"fileName",value:$n},{type:"equals",field:"fileExtension",value:$e}]}')" \
-        | jq -r '.data[0].id // empty')"
-    if [[ -n "$id" ]]; then printf '%s' "$id"; return; fi
-    if (( ! APPLY )); then printf 'new'; return; fi
-
-    case "$ext" in
-        jpg|jpeg) mime=image/jpeg ;;
-        png) mime=image/png ;;
-        webp) mime=image/webp ;;
-        *) die "unsupported image $base" ;;
-    esac
-    id="$(uuid)"
-    sw_write_ok "$(sw_api POST /media "$(jq -cn --arg i "$id" --arg f "$FOLDER" '{id:$i,mediaFolderId:$f}')")" "media $base"
-    # sw_api sends text bodies only, so the binary upload calls curl itself.
-    response="$(curl -s --max-time 120 -X POST \
-        "$SW_API_URL/api/_action/media/$id/upload?extension=$ext&fileName=$(jq -rn --arg n "$name" '$n|@uri')" \
-        -H "Authorization: Bearer $SW_TOKEN" -H "Content-Type: $mime" -H 'Accept: application/json' \
-        --data-binary "@$file")"
-    sw_write_ok "$response" "upload $base"
-    printf '%s' "$id"
-}
 
 # product_payload PRODUCT_ID PRODUCT_JSON MEDIA_IDS_JSON prints the create body.
 # Product media rows get ids derived from the product id, so the cover can be
@@ -168,7 +138,7 @@ sync_media() {
 images_of() {
     local rel mid ids="[]"
     while IFS= read -r rel; do
-        mid="$(media_for "$DIR/$rel")"
+        mid="$(sw_media_for "$DIR/$rel" "$FOLDER")"
         printf '           image %s -> %s\n' "$rel" "$mid" >&2
         ids="$(jq -c --arg m "$mid" '. + [$m]' <<<"$ids")"
     done < <(jq -r '.media[]' <<<"$1")

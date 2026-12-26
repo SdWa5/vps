@@ -96,6 +96,21 @@ A link to a page of the shop is written as `124c71d524604ccbad6042edce3ac799/nav
 turns it into the address in the visitor's language, in CMS texts and in snippets. A plain path such as `/Events/`
 always leads to the English page, so the German texts carry none.
 
+### Pictures in the texts
+
+A picture goes into the media library first. `upload-media.sh` prints its id, and a text names it as
+`124c71d524604ccbad6042edce3ac799/mediaId/<media id>#`, which Shopware turns into its address. A picture whose file
+name the library holds is not uploaded again, so a changed picture needs a new name.
+
+```bash
+tools/shopware/upload-media.sh "CMS Media" tools/shopware/sync/sdwa5-hardware-skram.webp            # what is missing
+tools/shopware/upload-media.sh "CMS Media" tools/shopware/sync/sdwa5-hardware-skram.webp --apply    # upload it
+```
+
+A cabinet with a build plan shows the picture of the docs on the Hardware page,
+`/docs/build-plans/<cabinet>/preview-closed.webp`, so a new render appears there with the next build of the docs. The
+SKRAM has no build plan in the docs, so its picture is in the media library.
+
 ## Records and fields
 
 Everything that is no text in a slot, such as a menu entry, a tile, a snippet or the title of a page for search

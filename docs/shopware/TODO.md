@@ -56,8 +56,8 @@
         - Whether Egitlweg 6 is a pick-up place.
         - SKRAM licensing. The model is built from Josh Ricci's CAD, and his package states no terms. A mail
           asking him went out through the jwsound.live contact form on 2026-10-15, with a request to
-          forward it, and the answer is pending. The same question applies to the public `meshes/skram.stl` in
-          `SdWa5/3d`.
+          forward it, and the answer is pending. The same question applies to `meshes/skram.stl`, which
+          `SdWa5/3d` keeps out of its repository until then.
         - (proposal) Print the next tops from `self-built-top-2x12` in `SdWa5/3d` instead of `tecnare-m2122`. It is
           our own design and has a model of its own since 0.161.0. Its solid export at 1:12 measures
           41.4 × 80.0 × 43.3 mm, so the product text stays true.

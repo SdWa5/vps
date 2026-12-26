@@ -107,9 +107,9 @@ tools/shopware/upload-media.sh "CMS Media" tools/shopware/sync/sdwa5-hardware-sk
 tools/shopware/upload-media.sh "CMS Media" tools/shopware/sync/sdwa5-hardware-skram.webp --apply    # upload it
 ```
 
-A cabinet with a build plan shows the picture of the docs on the Hardware page,
-`/docs/build-plans/<cabinet>/preview-closed.webp`, so a new render appears there with the next build of the docs. The
-SKRAM has no build plan in the docs, so its picture is in the media library.
+A cabinet on the Hardware page shows the two pictures of its page in the docs,
+`/docs/build-plans/<cabinet>/preview-closed.webp` and `preview-closed-light.webp`, so a new render appears there with
+the next build of the docs.
 
 A picture that comes on a dark and on a light ground stands twice in the text, with the class `dark-only` and with
 `light-only`. The theme shows the one that fits the mode, and with `loading="lazy"` the browser loads no other.

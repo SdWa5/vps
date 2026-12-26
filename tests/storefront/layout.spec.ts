@@ -125,16 +125,14 @@ test.describe('desktop header', () => {
     });
   }
 
+  // The tiles of a row are as tall as the one with the longest text, so only that one ends at its padding.
   test('homepage tiles end at their padding', async ({ page }) => {
     await openHome(page);
-    const container = page.locator('.cms-section.sdwa5-tiles .cms-block-container').first();
-    const lastParagraph = container.locator('.cms-element-text p:last-child');
+    const gaps = await page.locator('.cms-section.sdwa5-tiles .cms-block-container').evaluateAll(tiles => tiles.map(tile =>
+      tile.getBoundingClientRect().bottom - parseFloat(getComputedStyle(tile).paddingBottom)
+        - tile.querySelector('.cms-element-text p:last-child')!.getBoundingClientRect().bottom));
 
-    const [containerBox, paragraphBox] = [await container.boundingBox(), await lastParagraph.boundingBox()];
-    const padding = await container.evaluate((e) => parseFloat(getComputedStyle(e).paddingBottom));
-    const gap = containerBox!.y + containerBox!.height - (paragraphBox!.y + paragraphBox!.height);
-
-    expect(Math.abs(gap - padding), `gap ${gap} px against padding ${padding} px`).toBeLessThanOrEqual(TOLERANCE);
+    expect(Math.abs(Math.min(...gaps)), `px between text and padding per tile: ${gaps}`).toBeLessThanOrEqual(TOLERANCE);
   });
 });
 

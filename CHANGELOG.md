@@ -104,6 +104,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.137.0] - 2026-12-26
+
+### Changed
+
+- `tools/shopware/sync/hardware.json`: the card of the SKRAM leads to its page in the docs, and every cabinet shows its
+  picture on a light ground in light mode
+- `docs/shopware/content-cms.md`: where the pictures of the cabinets come from
+- `tests/storefront/docs.spec.ts`: every cabinet on the Hardware page shows the picture of its docs page for the mode,
+  and every link from there into the docs opens
+
+### Fixed
+
+- `tools/shopware/sync/hardware.json`: the SKRAM plays from 20 Hz
+- `tests/storefront/layout.spec.ts`: the first tile of the homepage may have a shorter text than the others of its row
+- `docs/shopware/TODO.md`: `SdWa5/3d` keeps the mesh of the SKRAM out of its repository
+
 ## [1.136.0] - 2026-12-26
 
 ### Added

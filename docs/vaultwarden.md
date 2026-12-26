@@ -257,6 +257,44 @@ SELECT t.atype, t.enabled FROM twofactor t JOIN users u ON u.uuid = t.user_uuid
 WHERE u.email = '<address>';
 ```
 
+## Runbook: an invitation ran out
+
+An invitation to the organization is good for 120 hours, the default of `INVITATION_EXPIRATION_HOURS`. The web vault
+sends it again under Members, "Resend invitation". `bw` has no command for it, but the same call works with the sign-in
+that `bw` keeps, on any machine where it is logged in and while the vault stays locked.
+
+```bash
+address='someone@example.org'
+
+bw sync    # renews the sign-in
+server="$(bw config server)"
+token="$(
+    jq -r 'to_entries[] | select(.key | endswith("_token_accessToken")) | .value' \
+        "$HOME/.config/Bitwarden CLI/data.json"
+)"
+
+organization="$(
+    curl -fsS -H "Authorization: Bearer $token" "$server/api/accounts/profile" \
+        | jq -r '.organizations[] | select(.name == "SdWa5") | .id'
+)"
+member="$(
+    curl -fsS -H "Authorization: Bearer $token" "$server/api/organizations/$organization/users" \
+        | jq -r --arg address "$address" '.data[] | select(.email == $address) | .id'
+)"
+
+# 200 means sent. The server refuses it for a member who has accepted already.
+curl -fsS -o /dev/null -w '%{http_code}\n' --data '' \
+    -H "Authorization: Bearer $token" \
+    "$server/api/organizations/$organization/users/${member:?no member with this address}/reinvite"
+```
+
+The server mails the inviter once the person has accepted. An owner then confirms the membership, which needs an
+unlocked vault and the two ids from above.
+
+```bash
+bw confirm org-member "$member" --organizationid "$organization"
+```
+
 ## Master password and KDF
 
 The KDF is a property of the account, stored on the Vaultwarden user row as `client_kdf_type`,

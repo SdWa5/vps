@@ -50,6 +50,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `tools/shopware/slot-edits/events-early-visit.json`: the Events page invites guests to come early on request and see how
+  the system is set up and run, in both languages
 - `tools/shopware/slot-edits/events-wording.json`: the home page and the Events page say "Check your network."
   and no longer "we just show up", in both languages
 - `tools/shopware/sync/docs-and-search.json`: the footer shows info@sdwa5.org in both languages

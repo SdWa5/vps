@@ -9,7 +9,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `docs/shopware/TODO.md`: items 19 and 20, flyers of past parties in the gallery and past events
-- `docs/shopware/TODO.md`: item 18, the wording of the events text
 - `docs/shopware/TODO.md`: item 14 names the largest picture, on the merch pages
 - `docs/shopware/TODO.md`: item 17 proposes a stricter ranking for the search
 - `docs/shopware/TODO.md`: item 9.6, links on the Music / Mixes page
@@ -51,6 +50,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `tools/shopware/slot-edits/events-wording.json`: the home page and the Events page say "Check your network."
+  and no longer "we just show up", in both languages
 - `tools/shopware/sync/docs-and-search.json`: the footer shows info@sdwa5.org in both languages
 - `tests/storefront/layout.spec.ts`: a page may take 2 minutes to load, because the Gallery is 11 MB large
 - `TODO.md`: item 16.1 describes the missing route for the organisation record, item 2.2 names the script

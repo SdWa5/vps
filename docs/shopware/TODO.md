@@ -124,11 +124,6 @@
     begin alike. The tag `pagefind-config` has no attribute for it, but a module script after it in the header of
     SdWa5Theme can call
     `PagefindComponents.configureInstance('default', { ranking: { termSimilarity: 5 } })`, tried in a browser
-18. **Wording of the events text**, noted by the owner on 2026-12-25. The Events pages and the teaser on the home page say
-    "No upcoming events announced — we just show up. Follow the flyers.", in German "Keine angekündigten Events — wir
-    kommen einfach. Follow the flyers."
-    1. "Follow the flyers." becomes "Check your network.", in both languages
-    2. (decision) whether "we just show up" and "wir kommen einfach" stay. The owner is not sure about it
 19. **Flyers of all past parties in the gallery**, asked for by the owner on 2026-12-25. `/Gallery/` shows 11 pictures
     today.
     1. Collect the flyers with name and date of each party in one folder of the media library, and list the parties
@@ -138,6 +133,6 @@
     4. Newest first, with name and date of the party as description, in both languages
 20. (decision) **Event calendar that shows past events**, an idea of the owner of 2026-12-25. Whether it comes, and in
     which form. The simplest one is a list by year on the Events pages with date, name and flyer. It needs no extension
-    and uses the collection of item 19. A calendar with months pays off once dates ahead are announced, which the
-    Events pages rule out today (item 18). Also open is whether the place is named. An entry links to the page of the
-    docs with rig and measurements where there is one
+    and uses the collection of item 19. A calendar with months pays off once dates ahead are announced, and the Events
+    pages announce none today. Also open is whether the place is named. An entry links to the page of the docs with rig
+    and measurements where there is one

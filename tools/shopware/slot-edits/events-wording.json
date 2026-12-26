@@ -1,0 +1,36 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "Home, teaser (en)",
+      "slot": "0e7e9e7290a649fcbe20433c8c34215d",
+      "lang": "en",
+      "old": "No upcoming events announced — we just show up. Follow the flyers.",
+      "new": "No upcoming events announced. Check your network."
+    },
+    {
+      "label": "Home, teaser (de)",
+      "slot": "0e7e9e7290a649fcbe20433c8c34215d",
+      "lang": "de",
+      "old": "Keine angekündigten Events — wir kommen einfach. Follow the flyers.",
+      "new": "Keine angekündigten Events. Check your network."
+    },
+    {
+      "label": "Events (en)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "en",
+      "old": "No upcoming events announced — we just show up. Follow the flyers.",
+      "new": "No upcoming events announced. Check your network."
+    },
+    {
+      "label": "Events (de)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "de",
+      "old": "Keine angekündigten Events — wir kommen einfach. Follow the flyers.",
+      "new": "Keine angekündigten Events. Check your network."
+    }
+  ]
+}

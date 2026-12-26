@@ -89,6 +89,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.130.0] - 2026-12-26
+
+### Added
+
+- `tools/shopware/sync/docs-and-search.json`: "Our sound system", "Acoustics" and "Association" in the menu below
+  "Docs"
+- `tests/storefront/docs.spec.ts`: the menu leads to every section of the docs, in the order of the index
+
+### Changed
+
+- `tools/shopware/sync/docs-and-search.json`: the menu below "Docs" has the order of the index
+- `docs/shopware/content-cms.md`: how the menu follows the index of the docs
+
 ## [1.129.0] - 2026-12-26
 
 ### Added

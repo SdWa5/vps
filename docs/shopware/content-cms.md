@@ -162,7 +162,7 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
 | ↳ Settings, Wiring, Event runbook | /docs/dsp/… | none, links into the [docs](../docs-site.md)            |
 | Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
-| ↳ All docs, Handbook, Build plans, Software | /docs/… | none, links into the docs                         |
+| ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |
 | Gallery            | /Gallery/                | Galerie (11 Flyer images, image-gallery block)            |
 | Requests & Contact | /Requests-Contact/       | Booking & Contact                                         |
 | Clothing & Merch   | /Clothing-Merch/         | → Clothing, Stickers, Accessories, Buttons (last)         |
@@ -172,8 +172,10 @@ Order set via `afterCategoryId` linked-list chain. CMS page names carry no "page
 Music / Mixes, Hardware, Docs & Build Plans.
 
 "Docs" is a category of the type link, which cannot open by itself on a desktop, because the pointer opens its flyout
-and a flyout names its own category only for pages. So "All docs" leads to the index. The links are data in
-[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). "Docs" names a page
+and a flyout names its own category only for pages. So "All docs" leads to the index. The other entries cover the
+sections of the index in its order, with the handbook and the acoustics page for "Learn", and
+`tests/storefront/run.sh --project docs` fails when a section has no entry or the order differs. The links are data
+in [`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). "Docs" names a page
 layout although it shows none, because the readiness check of a [deploy](image.md#deploy) opens the first entry of
 the main menu whose layout is a product list, the default of a new category.
 

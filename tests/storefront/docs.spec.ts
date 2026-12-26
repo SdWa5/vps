@@ -30,6 +30,19 @@ for (const path of ['/', '/de/']) {
   });
 }
 
+// The index comes from SdWa5/docs, so nothing else notices a section that the menu does not lead to.
+test('the menu leads to every section of the docs, in the order of the index', async ({ page }) => {
+  await page.goto('/docs/');
+  const sections = (await page.locator('.sdwa5-docs section').evaluateAll(found => found.map(section => ({
+    name: section.querySelector('h2')!.textContent,
+    links: [...section.querySelectorAll('a')].map(link => link.pathname),
+  })))).filter(({ links }) => links.some(link => link.startsWith('/docs/')));
+  const entries = (await page.locator('.main-navigation-link.active + .dropdown-menu .navigation-flyout-link')
+    .evaluateAll(found => found.map(link => (link as HTMLAnchorElement).pathname))).filter(entry => entry !== '/docs/');
+  const reached = entries.map(entry => sections.find(({ links }) => links.includes(entry))?.name ?? entry);
+  expect([...new Set(reached)]).toEqual(sections.map(({ name }) => name));
+});
+
 // One search over docs, landing pages and products, from every page.
 for (const [path, word, target] of [
   ['/', 'flexy', '/docs/build-plans/flexy-folded-horn-hybrid/'],

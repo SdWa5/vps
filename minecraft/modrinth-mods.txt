@@ -28,3 +28,6 @@ servux
 textile_backup
 xaeros-minimap
 xaeros-world-map
+
+# 2026-12-26: wanted, but it has builds for Forge and NeoForge only, and this server runs Fabric.
+# parcool

@@ -255,7 +255,7 @@ on the account or on any repository, that neither was in an `authorized_keys`, t
 script on this host invokes `ssh`, and that `known_hosts` has only ever held `github.com`.
 
 Client-side detail, including the `~/.ssh/conf.d` layout and where each of the five keys is backed up,
-is documented in `~/PhpstormProjects/ai/docs/ssh-keys.md`, and the replacement procedure with its
+is documented in `docs/ssh-keys.md` of `bestcodename/ai`, and the replacement procedure with its
 ordering is under "The deploy key replacement, and the order that makes it safe".
 
 ## Firewall

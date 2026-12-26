@@ -50,6 +50,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `docs/vaultwarden.md`: the testing image is one short section, because 1.37.3 and 1.37.4 brought the fixes it was
+  used for, and the client versions 1.38.0 needs
+- `docs/vaultwarden.md`: root on the host sets a new admin token at any time
+- `docs/backup.md`: how long an offline copy of the vault lives
+- `docs/infrastructure.md`: the Vaultwarden update runs daily
+- `docs/vaultwarden.md`, `docs/ssh-hardening.md`: files of `bestcodename/ai` by their current place
+- `TODO.md`: items 6.1 and 6.2 are internal
 - `tools/shopware/slot-edits/events-early-visit.json`: the Events page invites guests to come early on request and see how
   the system is set up and run, in both languages
 - `tools/shopware/slot-edits/events-wording.json`: the home page and the Events page say "Check your network."

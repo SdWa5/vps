@@ -70,14 +70,8 @@ Items marked `(internal)` are tracked outside this repository.
        a leak. **one of the five reads like a surname with digits in it**, which is the only one worth
        a second look before this is settled (`decision`)
 6. security follow-ups from the 2026-09-07 ssh hardening ([docs/ssh-hardening.md](docs/ssh-hardening.md))
-    1. move the accounts still on pbkdf2 to argon2id. the kdf is per-account and only its holder can
-       change it, so this is a message to those people rather than an action here. **which accounts
-       they are and what they hold is deliberately not written down**, here or in
-       `sdwa5/docs/services.md`, because read beside a reachable `vault.sdwa5.org` it names the soft
-       target and prices it. the admin panel has it for anybody who should
-    2. finish the emergency access enrolment with the new member, in progress since 2026-09-08, so the
-       org has a recovery path that does not depend on one master password. the grantee count is the
-       thing to check in the admin panel and is not written down here, for the same reason as 6.1
+    1. (internal)
+    2. (internal)
     3. ipv6 drops out for minutes at a time and recovers on its own. the first time was 2026-09-08 and
        the second was 2026-10-15, from at least 01:43 to 01:52 Berlin time. measured during the second:
        the host kept its address and its static default route via `fe80::1`, echo requests and tcp syns

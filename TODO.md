@@ -69,6 +69,18 @@ Items marked `(internal)` are tracked outside this repository.
        rather than real names and no credential, so it is a disclosure decision for the owner and not
        a leak. **one of the five reads like a surname with digits in it**, which is the only one worth
        a second look before this is settled (`decision`)
+    4. (proposal) a server that runs around the clock (owner, 2026-12-26). this VPS cannot carry it: 5.8 GiB
+       of memory, 2.6 GiB of it available, and the server is set to 5 GiB. (decision) host: proposed is a
+       small one of its own, such as the CX33 named in item 12, because mods are foreign code and the shop
+       and the vault run here. with 12 GB, the Cloud VPS 6 of item 12 has room for this or for GitLab, not
+       for both. after that: copy the world, start with the list file for the first time
+       ([docs/minecraft.md](docs/minecraft.md)), back up outside the host, add a monitor
+    5. (proposal) ParCool in the default list (owner, 2026-12-26). it has builds for Forge and NeoForge only
+       and the server runs Fabric, so it stands commented in `minecraft/modrinth-mods.txt`. a change to
+       NeoForge 1.21.4 brings ParCool 3.4.3.3 and keeps seven of the 15 mods. `fabric-api` is not needed there.
+       `c2me-fabric`, `carpet`, `carpet-extra`, `inventory-sorting`, `scalablelux`, `servux` and
+       `textile_backup` have no build for it, so backups need another way. every player installs ParCool too.
+       closest on Fabric 1.21.4 is `enhanced-movement` (MIT) with double jump, dash and a nudge over ledges
 6. security follow-ups from the 2026-09-07 ssh hardening ([docs/ssh-hardening.md](docs/ssh-hardening.md))
     1. (internal)
     2. (internal)

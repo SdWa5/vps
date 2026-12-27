@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/shopware/TODO.md`: item 22, a touch of the comic look of Borderlands for the theme
 - `docs/vaultwarden.md`: runbook for an invitation that ran out, with the call to send it again
 - `docs/ssh-hardening.md`: which one-time code the Contabo panel takes, and what two wrong ones start
 - `TODO.md`: items 5.4 and 5.5, a Minecraft server around the clock and ParCool in its mod list

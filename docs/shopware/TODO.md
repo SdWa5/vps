@@ -74,7 +74,7 @@
         1. grouped overview
         2. use everything useful from my firefox bookmarks
     3. Artists & Friends
-        1. add links
+        1. add links to the 6 friends without one
         2. asked in SdWa5 Family Whatsapp group who wants to be featured -> wait for responses
     4. Jami, requested on 2026-11-17, 2026-12-23 and 2026-12-26. The tile on the homepage leads to jami.net until
        this page exists

@@ -62,6 +62,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `docs/dolibarr.md`: where the PayPal API secret and the API key are kept
 - `docs/infrastructure.md`: the Vaultwarden update runs daily
 - `docs/vaultwarden.md`, `docs/ssh-hardening.md`: files of `bestcodename/ai` by their current place
+- `TODO.md`: item 12 records the decision on the host, one server for the association and a private one for the owner,
+  and item 5.4 follows it
 - `TODO.md`: items 6.1 and 6.2 are internal
 - `tools/shopware/slot-edits/events-early-visit.json`: the Events page invites guests to come early on request and see how
   the system is set up and run, in both languages

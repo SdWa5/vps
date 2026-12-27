@@ -134,6 +134,19 @@ test.describe('desktop header', () => {
 
     expect(Math.abs(Math.min(...gaps)), `px between text and padding per tile: ${gaps}`).toBeLessThanOrEqual(TOLERANCE);
   });
+
+  // The class goes onto the last tile, so the rule is measured on a shop without such a tile too.
+  test('a homepage tile with a picture has a row of its own', async ({ page }) => {
+    await openHome(page);
+    const missing = await page.locator('.cms-section.sdwa5-tiles .cms-block').last().evaluate(tile => {
+      tile.classList.add('cms-block-image-text');
+      const row = getComputedStyle(tile.parentElement!);
+      return tile.parentElement!.clientWidth - parseFloat(row.paddingLeft) - parseFloat(row.paddingRight)
+        - tile.getBoundingClientRect().width;
+    });
+
+    expect(Math.abs(missing), `${missing} px missing to the whole row`).toBeLessThanOrEqual(TOLERANCE);
+  });
 });
 
 test.describe('offcanvas menu', () => {

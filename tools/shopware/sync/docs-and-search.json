@@ -473,6 +473,23 @@
     ]
   },
   {
+    "entity": "media",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "fae243eba759484c98bb6fe97e794ae7",
+        "translations": {
+          "en-GB": {
+            "alt": "A wall of speakers in 3D with a person beside it for scale"
+          },
+          "de-DE": {
+            "alt": "Eine Boxenwand in 3D, daneben eine Person als Maßstab"
+          }
+        }
+      }
+    ]
+  },
+  {
     "entity": "cms_block",
     "action": "upsert",
     "payload": [
@@ -546,6 +563,23 @@
       {
         "id": "019f145440ab710cb36f4a96740f01b0",
         "position": 7
+      },
+      {
+        "id": "f29ae0b01d3b468f8b3bb91cb8c69a75",
+        "sectionId": "fe11e555fd554ac69a914c34b0b2093f",
+        "type": "image-text",
+        "position": 8,
+        "sectionPosition": "main",
+        "marginTop": "20px",
+        "marginRight": "20px",
+        "marginBottom": "20px",
+        "marginLeft": "20px",
+        "backgroundMediaMode": "cover",
+        "visibility": {
+          "mobile": true,
+          "tablet": true,
+          "desktop": true
+        }
       }
     ]
   },
@@ -620,6 +654,102 @@
               "content": {
                 "source": "static",
                 "value": "<h3 align=\"center\"><a href=\"/de/docs/software/xdj-rr/mods/\">XDJ-RR Modding</a></h3><p align=\"center\">Alle 8 Beat FX, 12 weitere Color FX, Slip und Stems auf dem Pioneer XDJ-RR. RRMODS läuft vom USB-Stick und installiert nichts.</p><p align=\"center\"><a href=\"/de/docs/software/xdj-rr/mods/\">Anleitung auf Englisch →</a></p>"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "9f3c1be8f7e14f0f8a0b7e6e4bd2c3a1",
+        "blockId": "f29ae0b01d3b468f8b3bb91cb8c69a75",
+        "type": "image",
+        "slot": "left",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "media": {
+                "source": "static",
+                "value": "fae243eba759484c98bb6fe97e794ae7"
+              },
+              "displayMode": {
+                "source": "static",
+                "value": "standard"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
+              },
+              "url": {
+                "source": "static",
+                "value": "https://github.com/SdWa5/3d"
+              },
+              "newTab": {
+                "source": "static",
+                "value": true
+              },
+              "ariaLabel": {
+                "source": "static",
+                "value": "Speaker Simulator 5"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "media": {
+                "source": "static",
+                "value": "fae243eba759484c98bb6fe97e794ae7"
+              },
+              "displayMode": {
+                "source": "static",
+                "value": "standard"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
+              },
+              "url": {
+                "source": "static",
+                "value": "https://github.com/SdWa5/3d"
+              },
+              "newTab": {
+                "source": "static",
+                "value": true
+              },
+              "ariaLabel": {
+                "source": "static",
+                "value": "Speaker Simulator 5"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "0b86dc5dc1c24b7c9b6a57e23dfd3f48",
+        "blockId": "f29ae0b01d3b468f8b3bb91cb8c69a75",
+        "type": "text",
+        "slot": "right",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"https://github.com/SdWa5/3d\" target=\"_blank\" rel=\"noreferrer noopener\">Speaker Simulator 5</a></h3><p align=\"center\">Build your own speaker wall in the browser, in 3D and with real speakers to scale. In the works.</p><p align=\"center\"><a href=\"https://github.com/SdWa5/3d\" target=\"_blank\" rel=\"noreferrer noopener\">The project →</a></p>"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "content": {
+                "source": "static",
+                "value": "<h3 align=\"center\"><a href=\"https://github.com/SdWa5/3d\" target=\"_blank\" rel=\"noreferrer noopener\">Speaker Simulator 5</a></h3><p align=\"center\">Bau deine eigene Boxenwand im Browser, in 3D und mit echten Boxen im richtigen Maßstab. In Arbeit.</p><p align=\"center\"><a href=\"https://github.com/SdWa5/3d\" target=\"_blank\" rel=\"noreferrer noopener\">Zum Projekt →</a></p>"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
               }
             }
           }

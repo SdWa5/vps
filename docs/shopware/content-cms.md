@@ -161,7 +161,7 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | Events             | /Events/                 | Events                                                    |
 | ↳ Event Inquiry    | /Events/Event-Inquiry/   | Contact form + what-to-include checklist (bilingual)      |
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |
-| Artists & Friends  | /Artists-Friends/        | 🚧 in progress — DJs (MEQ1) + Friends incl. darkbloc 🇹🇷; PSL (IG) + Scheiterhaufen (FB) linked (bilingual) |
+| Artists & Friends  | /Artists-Friends/        | 🚧 in progress — DJs (MEQ1) + 12 Friends, 6 of them with a link (bilingual) |
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
 | Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
 | ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |

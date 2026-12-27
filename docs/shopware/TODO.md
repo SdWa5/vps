@@ -154,12 +154,14 @@
 23. **The 5 of the header logo pulses green on the homepage**, like a kick drum at 190 bpm, an idea of the owner of
     2026-12-27
     1. (proposal) Draft it on the mirror with CSS only. A second copy of `sdwa5-logo.webp` lies above the first, cut to
-       the 5 and turned green. It jumps up at each kick, every 316 ms, and falls off until the next one
-    2. 190 bpm are 3.2 pulses a second. [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)
+       the 5 and turned green. It jumps up at each kick, every 316 ms, and falls off until the next one. The pattern
+       is a list of sixteenths of 79 ms, so it also holds what a free tekno kick does beside the straight beat, such as
+       a roll at the end of the last bar, a double kick and a beat left out
+    2. 190 bpm are 3.2 pulses a second, and a roll has 12.7. [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)
        allows more than 3 only on a small area, a quarter of 341 × 256 CSS pixels. The whole logo has 107 × 44
     3. [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) asks for a way to stop what moves
-       for more than 5 seconds. So it kicks for three bars, 3.8 seconds, when the page opens and again under the
-       pointer, or it runs on beside a button that stops it. It stands still with `prefers-reduced-motion`
+       for more than 5 seconds. So it kicks for three bars with the roll, 3.8 seconds, when the page opens and again
+       under the pointer, or it runs on beside a button that stops it. It stands still with `prefers-reduced-motion`
 24. **Share bar with Jami first**, asked for by the owner on 2026-12-27. Jami takes the place of Telegram, maybe Instagram
     joins, and the rest goes behind an expandable "More"
     1. Look up in Jami's source which links its apps open. Instagram documents no share link for web pages, so only the

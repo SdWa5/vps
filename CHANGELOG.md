@@ -104,6 +104,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.139.0] - 2026-12-27
+
+### Added
+
+- SdWa5Theme 1.5.0: a homepage tile with a picture beside its text has a row of its own
+- `tools/shopware/sync/docs-and-search.json`: tile "Speaker Simulator 5" on the homepage, with a picture of a wall
+- `tests/storefront/layout.spec.ts`: a homepage tile with a picture spans its row
+
 ## [1.138.0] - 2026-12-26
 
 ### Added

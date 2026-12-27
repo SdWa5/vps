@@ -171,8 +171,11 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 
 Order set via `afterCategoryId` linked-list chain. CMS page names carry no "page" suffix (renamed "Music / Mixes page"
 → "Music / Mixes", "Booking & Contact page" → "Booking & Contact"). Homepage has link tiles: Docs & Build Plans,
-Jami, XDJ-RR Modding, About, Events, Merch, Music / Mixes, Hardware. Their order is the position of their blocks in
-[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json).
+Jami, XDJ-RR Modding, About, Events, Merch, Music / Mixes, Hardware and Speaker Simulator 5. Their order is the
+position of their blocks in
+[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). The last one is the
+core's block `image-text`, a picture beside a text, and [the theme](theme.md#homepage-hero-and-tiles) gives it a row
+of its own. The alternative text of its picture stands in the same file.
 
 "Docs" is a category of the type link, which cannot open by itself on a desktop, because the pointer opens its flyout
 and a flyout names its own category only for pages. So "All docs" leads to the index. The other entries cover the

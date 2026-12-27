@@ -70,10 +70,9 @@ Items marked `(internal)` are tracked outside this repository.
        a leak. **one of the five reads like a surname with digits in it**, which is the only one worth
        a second look before this is settled (`decision`)
     4. (proposal) a server that runs around the clock (owner, 2026-12-26). this VPS cannot carry it: 5.8 GiB
-       of memory, 2.6 GiB of it available, and the server is set to 5 GiB. (decision) host: proposed is a
-       small one of its own, such as the CX33 named in item 12, because mods are foreign code and the shop
-       and the vault run here. with 12 GB, the Cloud VPS 6 of item 12 has room for this or for GitLab, not
-       for both. after that: copy the world, start with the list file for the first time
+       of memory, 2.6 GiB of it available, and the server is set to 5 GiB. host: the private server of item 12,
+       in a sandbox of its own, because mods are foreign code. with 12 GB there is room for this or for GitLab,
+       not for both. after that: copy the world, start with the list file for the first time
        ([docs/minecraft.md](docs/minecraft.md)), back up outside the host, add a monitor
     5. (proposal) ParCool in the default list (owner, 2026-12-26). it has builds for Forge and NeoForge only
        and the server runs Fabric, so it stands commented in `minecraft/modrinth-mods.txt`. a change to
@@ -291,28 +290,26 @@ Items marked `(internal)` are tracked outside this repository.
     Sizing basis measured 2026-11-17 with 2343 MB available before: an idle rootless daemon costs ca. 111 MiB
     (`user-1001.slice` `MemoryCurrent`), the running dockware shop ca. 575 MiB anonymous plus 63 MiB shmem;
     the slice's 1536M cap filled with reclaimable page cache without an OOM kill.
-    Headroom measured 2026-11-17 18:43: 2.4 GiB RAM available of 5.8 GiB, 45 GB disk free of 99 GB, load 0.5 on
-    4 cores. GitLab needs more RAM than that, Forgejo or Gitea fits. GitLab's docs ask for 16 GB, for at least 8 GB, and
-    for 2.5 GB only in the small-memory setup. The current VPS 1 NVMe has 4 cores, 6 GB and 100 GB NVMe. Contabo's
-    larger plans, read on 2026-12-22: Cloud VPS 6 with 6 cores, 12 GB and either 200 GB SSD or 100 GB NVMe; Cloud VPS
-    Plus 4 with 4 cores, 8 GB and 150 GB NVMe; Storage VPS 30 with 6 cores, 18 GB and 1 TB SSD, without snapshots and
-    Auto Backup. An upgrade in place keeps the IP address and takes up to 48 hours. Live migration keeps the data only
-    while the disk type stays NVMe, so an upgrade to an SSD plan wipes the server
-    ([Contabo](https://help.contabo.com/en/support/solutions/articles/103000269700-how-to-make-changes-to-your-vps-or-vds-plan)).
-    Downgrades are impossible.
-    - **GitLab CE**, decided on 2026-11-21 over Forgejo. Measured the same day: 2178 MiB available,
-      so GitLab's memory-constrained minimum (2.5 GB) does not fit without more RAM. Consequences for the plan: pull mirroring is a Premium feature, so GitLab becomes the
-      primary and push-mirrors to GitHub; 10 private repos have 18 GitHub workflows to port or keep on the GitHub
-      mirror; upgrades must pass the required stops x.2, x.5, x.8 and x.11
-    - (decision) **Host**, open since 2026-11-21. Options: an own Hetzner Cloud CX33 (4 vCPU, 8 GB, 80 GB, billed
-      hourly, separate from Vaultwarden); this VPS upgraded in place to Cloud VPS 6 NVMe (data kept, irreversible); or a
-      new Cloud VPS 6 SSD that replaces this VPS (200 GB, new IP address, so the A records change; this server stays as
-      fallback until the new one is checked). On the last two GitLab runs in a rootless sandbox next to Vaultwarden,
-      omnibus rootless untested. Amounts (internal). The plan follows the choice
-    - (proposal) Take the new Cloud VPS 6 SSD and order it on the day its move starts. Until GitLab comes this server
-      is enough: ca. 2 GB RAM available, swap unused and 44 GB disk free on 2026-12-22. Order sooner once less than
-      1 GB RAM or 20 GB disk stays free. Sequence: written move plan; order; move, with the new address
-      in `tools/dns/dnsconfig.js`, and check; cancel this server; GitLab
+    GitLab's docs ask for 16 GB, for at least 8 GB, and for 2.5 GB only in the small-memory setup.
+    - **Host**, decided on 2026-12-27: two servers. This one stays with the association and is not upgraded, and a new
+      one becomes the owner's private server
+        - here stay Shopware, Dolibarr, the association's Paperless, the docs, the DHT node and Vaultwarden
+        - to the private server move the household's Paperless and Jami Web
+        - GitLab and Minecraft (item 5.4) start there afterwards. (proposal) Each gets a sandbox of its own, because the
+          household's Paperless runs next to them. GitLab omnibus and Minecraft in a rootless sandbox are untested
+    - (proposal) Size of the private server: 6 cores, 12 GB and 200 GB SSD (Contabo Cloud VPS 6). Next to the two
+      services that move, ca. 9.9 GB stay free (estimated from readings of 2026-12-27). That is enough for GitLab or for
+      Minecraft, not for both. 8 GB are too small for GitLab, 24 GB hold both. Amounts (internal)
+    - Order: order the server; firewall, updates, backup and monitoring; move the two services, with the new address of
+      `paper.ripper` in `tools/dns/dnsconfig.js`; take them out of this repository; then GitLab or Minecraft. What it
+      waits for is internal
+    - This server is enough for what stays: 2.5 GB RAM available, 47 GB disk free and load 0.1 on 2026-12-27. (proposal)
+      An upgrade in place comes up again once less than 1 GB RAM or 20 GB disk stays free. It keeps the IP address, it
+      keeps the data only while the disk type stays NVMe, and it cannot be undone
+      ([Contabo](https://help.contabo.com/en/support/solutions/articles/103000269700-how-to-make-changes-to-your-vps-or-vds-plan))
+    - **GitLab CE**, decided on 2026-11-21 over Forgejo. Consequences for the plan: pull mirroring is a Premium feature,
+      so GitLab becomes the primary and push-mirrors to GitHub; 10 private repos have 18 GitHub workflows to port or
+      keep on the GitHub mirror; upgrades must pass the required stops x.2, x.5, x.8 and x.11
 13. **host the DNS of sdwa5.org ourselves later** ([docs/dns.md](docs/dns.md)) (priority medium). The move to deSEC
     is finished since 2026-12-24.
     1. (internal)

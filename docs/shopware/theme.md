@@ -21,7 +21,7 @@ replaces the Shopware default Storefront theme, whose stored config stays as the
 | `…/_hero.scss` | homepage hero crop, hero text, link tiles |
 | `…/_footer.scss` | footer, donation line, share bar |
 | `…/_donation.scss` | donation price box on the product page, card line, cart note |
-| `…/_pages.scss`, `_docs.scss` | thumbnails of a product, error and maintenance page; cards and headings of the docs |
+| `…/_pages.scss`, `_docs.scss` | cards of the listing, thumbnails of a product, error and maintenance page; cards and headings of the docs |
 | `app/storefront/src/assets/` | fonts with their OFL licence, `logo/sdwa5-logo.webp`, the drawings in `art/` and `illustration/` |
 | `views/storefront/` | Twig overrides, each block calls `parent()` unless it replaces it on purpose |
 | `views/storefront/component/product/card/` | listing cards without empty boxes, see [Product cards](#product-cards) |
@@ -147,7 +147,8 @@ own and nothing in it is traced or copied.
   empty box, `§` and `¦` are blank, so these four come from Space Grotesk, the next font of the list.
 - **The figure** wears a respirator with speaker cones, a level meter over the eyes and an unplugged cable. It lies
   under the names of two core pictures, `illustration/404_error.svg` and `maintenance_mode.svg`. A theme file of the
-  same name wins, so no template changes. It stands only where nobody has to read or buy.
+  same name wins, so no template changes. Shopware shows the two pages itself, as long as Basic information assigns
+  no layout to them. The figure stands only where nobody has to read or buy.
 - **The splatters** show from 1200 px. Below that the text needs the whole width.
 - **`clamp()` needs `calc()` around a sum.** The scssphp of the server otherwise adds the units itself and stops with
   "Incompatible units".

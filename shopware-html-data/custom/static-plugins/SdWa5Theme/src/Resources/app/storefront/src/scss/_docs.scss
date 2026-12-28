@@ -4,6 +4,13 @@
 // rule, so the body in front decides here. The frames cannot move over there,
 // because the address of a drawing would resolve in the wrong place.
 
+// The pages of the rig have a style sheet of their own. Their many small headings
+// stay as they are, only the title goes with its brush stroke.
+body .sdwa5-rig h1 {
+  font-family: $sw-font-family-headline;
+  letter-spacing: 0.015em;
+}
+
 body .sdwa5-docs {
   --display: #{$sw-font-family-headline};
 

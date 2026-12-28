@@ -1,4 +1,14 @@
-// Single pages: the pictures of a product, the error and the maintenance page.
+// Single pages: the product listing, the pictures of a product, the error and the
+// maintenance page.
+
+.product-box {
+  @include sdwa5-frame(var(--sdwa5-frame-a-immutable), 30px);
+
+  &:hover,
+  &:focus-within {
+    border-image-source: var(--sdwa5-frame-hover-immutable);
+  }
+}
 
 .gallery-slider-thumbnails-item-inner {
   @include sdwa5-frame(var(--sdwa5-frame-b-immutable), 20px);

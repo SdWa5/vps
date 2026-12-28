@@ -542,7 +542,7 @@ def figure():
     line("".join(ink([a, ((a[0] + b[0]) / 2 + 2, (a[1] + b[1]) / 2), b], 7) for a, b in sparks), "#e8c21f")
 
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="860" height="760" viewBox="-90 -140 860 760">'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="860" height="800" viewBox="-90 -180 860 800">'
         + "".join(parts) + "</svg>\n"
     )
 

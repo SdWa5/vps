@@ -123,6 +123,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - SdWa5Theme 1.6.0: headlines in "SdWa5 Headline", made from Londrina Solid Black, with a second print in red
+- `docs/shopware/TODO.md`: items 25 and 26, the contrast of the share bar and the phone header of the shop pages
 
 ## [1.139.0] - 2026-12-27
 

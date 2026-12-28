@@ -61,5 +61,5 @@ test('the error page shows the figure', async ({ page }) => {
   const figure = page.locator('img[src*="/illustration/404_error"]');
   await expect(figure).toBeVisible();
   // The core's own picture under this name has other proportions.
-  expect(await figure.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([860, 760]);
+  expect(await figure.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight])).toEqual([860, 800]);
 });

@@ -41,7 +41,9 @@
 #   SDWA5_SHOPWARE_DEV_IMAGE     application image, default the shopware service's,
 #                                set it to rehearse an update
 #   SDWA5_SHOPWARE_DEV_DB_IMAGE  database image, default the shopware_db service's
-#   SDWA5_SHOPWARE_DEV_DIR       data directory, default ~/.local/share/sdwa5-shopware-dev
+#   SDWA5_SHOPWARE_DEV_NAME      name of the mirror, default sdwa5-shopware-dev. With a name
+#                                and a port of its own a second one runs beside the first
+#   SDWA5_SHOPWARE_DEV_DIR       data directory, default ~/.local/share/ and the name
 #   SDWA5_SHOPWARE_DEV_PORT      local port, default 8090
 #   SDWA5_SHOPWARE_SSH           production host, default root@sdwa5.org
 #   SDWA5_SHOPWARE_DATA          shop data on the host, default /opt/docker/shopware-data
@@ -55,7 +57,7 @@ set -euo pipefail
 umask 077
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-PREFIX="sdwa5-shopware-dev"
+PREFIX="${SDWA5_SHOPWARE_DEV_NAME:-sdwa5-shopware-dev}"
 DEV_DIR="${SDWA5_SHOPWARE_DEV_DIR:-$HOME/.local/share/$PREFIX}"
 DEV_PORT="${SDWA5_SHOPWARE_DEV_PORT:-8090}"
 DEV_SSH="${SDWA5_SHOPWARE_SSH:-root@sdwa5.org}"
@@ -64,7 +66,7 @@ DEV_DATA_PATHS="${SDWA5_SHOPWARE_DATA_PATHS:-files media thumbnail sitemap ../do
 DEV_ARCHIVE_REMOTE="${SDWA5_SHOPWARE_ARCHIVE:-/opt/docker/database-backup/shopware_db.tar.gz}"
 APP="$PREFIX"
 # The _db suffix lets monitoring/database-backup.sh run against it.
-DB="sdwa5_shopware_dev_db"
+DB="${PREFIX//-/_}_db"
 PROXY="$PREFIX-proxy"
 NETWORK="$PREFIX"
 WEB_NETWORK="$PREFIX-web"

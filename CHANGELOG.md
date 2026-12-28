@@ -8,8 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the pulsing 5 was drafted and
+  what the owner decided about it, with a slider for tempo and one for pitch
 - `docs/shopware/TODO.md`: items 23 and 24, a 5 in the header logo that pulses like a free tekno kick, and a share bar
-  with Jami first
+  with Jami first and what Jami's apps can take
 - `docs/shopware/TODO.md`: item 22, a touch of the comic look of Borderlands for the theme
 - `docs/vaultwarden.md`: runbook for an invitation that ran out, with the call to send it again
 - `docs/ssh-hardening.md`: which one-time code the Contabo panel takes, and what two wrong ones start
@@ -71,8 +73,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the system is set up and run, in both languages
 - `tools/shopware/slot-edits/events-wording.json`: the home page and the Events page say "Check your network."
   and no longer "we just show up", in both languages
-- `tools/shopware/slot-edits/artists-and-friends.json`: the page Artists & Friends names SUB CIRCUS, 2Pain3, GehLekTek
-  and E23N42SF with a link each, in both languages
+- `tools/shopware/slot-edits/artists-and-friends.json`: the page Artists & Friends names SUB CIRCUS, 2Pain3
+  (Resolut), GehLekTek and E23N42SF with a link each, in both languages
 - `tools/shopware/sync/docs-and-search.json`: the footer shows info@sdwa5.org in both languages
 - `tests/storefront/run.sh`: only the mirror is asked over the network of the host, so containers that start meanwhile
   no longer break a run against the live shop
@@ -105,13 +107,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`, `docs/shopware/TODO.md` and this file: inline effort estimates (public repo)
 - `TODO.md` item 51, done
 
+### Fixed
+
+- `tests/shopware-deploy.bats`: no longer fails now and then because the backup of its stub looks older than the deploy
+
 ### Security
 
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
-## [1.140.0] - 2026-12-28
+## [1.141.0] - 2026-12-28
 
 ### Added
 
@@ -124,11 +130,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - SdWa5Theme 1.6.0: headlines in "SdWa5 Headline", made from Londrina Solid Black, and titles in green with a second print
   in red
-- `docs/shopware/TODO.md`: items 25 and 26, the contrast of the share bar and the phone header of the shop pages
+- `docs/shopware/TODO.md`: items 24.3 and 25.3, the contrast of the share bar and the phone header of the shop pages
+
+## [1.140.0] - 2026-12-28
+
+### Added
+
+- `tools/shopware/sync/main-menu.json`: order of the main menu of sdwa5.org
+- `tools/shopware/dev-instance.sh`: a second mirror beside the first with `SDWA5_SHOPWARE_DEV_NAME`
+- `tests/storefront/layout.spec.ts`: the main menu takes one row at 992 px
+
+### Changed
+
+- sdwa5.org: the docs come second in the main menu, Artists & Friends stands below Music / Mixes, and "Home" is gone
+
+## [1.139.1] - 2026-12-28
 
 ### Fixed
 
-- `tools/secrets/write-secret-files.sh`: a value was reported missing when `docker inspect` still wrote after it
+- `tools/secrets/write-secret-files.sh`: no longer says at random that a container has no such variable. Its test failed
+  now and then for the same reason.
 
 ## [1.139.0] - 2026-12-27
 

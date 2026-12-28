@@ -259,6 +259,9 @@ tools/shopware/dev-instance.sh console ARGS
 tools/shopware/dev-instance.sh purge      # remove volumes and fetched copies
 ```
 
+With `SDWA5_SHOPWARE_DEV_NAME` and `SDWA5_SHOPWARE_DEV_PORT` a second mirror runs beside the first, in containers,
+volumes and a folder of its own.
+
 `restore` unpacks the data and the docs into six volumes, starts the database on an internal network, imports the archive, ends
 a maintenance that the archive carries from a core update, runs the same helper call as `deploy.sh` with `SHOPWARE_DEPLOYMENT_STAGING=1`, asserts the result in the database,
 starts the application, runs `system:check --context=pre_rollout` and only then starts the proxy on

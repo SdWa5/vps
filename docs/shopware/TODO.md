@@ -180,3 +180,8 @@
        to 383 px, the same in Chromium, WebKit and Firefox, measured on 2026-12-28 with SdWa5Theme 1.6.0. The shop pages do
        so at 360 and 390 px as well, because account and cart stand beside search and donation button there, measured on
        2026-12-27
+26. (proposal) **A test image never takes the place of the rollback image**. `prune_shop_images` in `tools/shopware/lib.sh`
+    keeps the two last tags by `sort -V`, and a tag that begins with a letter, such as `round-logo`, sorts behind every
+    version. So `update.sh live` would remove the previous release from the workstation and keep the test image. Seen on
+    2026-12-28 and avoided by removing the test image first. Count only tags that begin with a digit, with a case in
+    `tests/shopware-update.bats`

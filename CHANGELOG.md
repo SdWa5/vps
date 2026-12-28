@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/shopware/TODO.md`: item 26, a test image that would push out the one for a rollback
 - `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the kicking 5 was drafted,
   what the owner decided about it, and that visitors shall play for each other later
 - `docs/shopware/TODO.md`: items 23 and 24, a 5 in the header logo that pulses like a free tekno kick, and a share bar

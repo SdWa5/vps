@@ -107,6 +107,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `TODO.md`, `docs/shopware/TODO.md` and this file: inline effort estimates (public repo)
 - `TODO.md` item 51, done
 
+### Fixed
+
+- `tests/shopware-deploy.bats`: no longer fails now and then because the backup of its stub looks older than the deploy
+
 ### Security
 
 - restic password rotated

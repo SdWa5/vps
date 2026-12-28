@@ -1,0 +1,22 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "Events, calendar (en)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "en",
+      "old": "<p><em>No upcoming events announced. Check your network.</em></p>",
+      "new": "<p><em>No upcoming events announced. Check your network.</em></p>\n<p>Parties by other crews, most of them in Czechia, are in <a href=\"https://www.jiripetrak.cz/en/tekno-parties-freetekno-kalendar-udalosti-42/\" target=\"_blank\" rel=\"noopener noreferrer\">Jiří Petrák's free tekno calendar</a>.</p>"
+    },
+    {
+      "label": "Events, calendar (de)",
+      "slot": "44ac4d9704cc4b988fcdff7244304b24",
+      "lang": "de",
+      "old": "<p><em>Keine angekündigten Events. Check your network.</em></p>",
+      "new": "<p><em>Keine angekündigten Events. Check your network.</em></p>\n<p>Partys anderer Crews, die meisten davon in Tschechien, stehen im <a href=\"https://www.jiripetrak.cz/en/tekno-parties-freetekno-kalendar-udalosti-42/\" target=\"_blank\" rel=\"noopener noreferrer\">Freetekno-Kalender von Jiří Petrák</a>.</p>"
+    }
+  ]
+}

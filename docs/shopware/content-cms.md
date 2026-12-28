@@ -161,10 +161,10 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
 | ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
-| Events             | /Events/                 | Events                                                    |
+| Events             | /Events/                 | Events, with a link to the free tekno calendar of Jiří Petrák (bilingual) |
 | ↳ Event Inquiry    | /Events/Event-Inquiry/   | Contact form + what-to-include checklist (bilingual)      |
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |
-| ↳ Artists & Friends | /Music-Mixes/Artists-Friends/ | DJs (MEQ1) + 12 Friends in alphabetical order, 6 of them with a link (bilingual) |
+| ↳ Artists & Friends | /Music-Mixes/Artists-Friends/ | DJs (MEQ1) + 12 Friends in alphabetical order, each with links to their pages where known (bilingual) |
 | Gallery            | /Gallery/                | Galerie (11 Flyer images, image-gallery block)            |
 | Requests & Contact | /Requests-Contact/       | Booking & Contact                                         |
 | Clothing & Merch   | /Clothing-Merch/         | → Clothing, Stickers, Accessories, Buttons (last)         |

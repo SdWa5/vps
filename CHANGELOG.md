@@ -75,9 +75,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the system is set up and run, in both languages
 - `tools/shopware/slot-edits/events-wording.json`: the home page and the Events page say "Check your network."
   and no longer "we just show up", in both languages
+- `tools/shopware/slot-edits/events-calendar.json`: the Events page links a calendar with the parties of other crews, in
+  both languages
 - `tools/shopware/slot-edits/artists-and-friends.json`: the page Artists & Friends lists its friends by name, among
-  them SUB CIRCUS, 2Pain3 (Resolut), GehLekTek and E23N42SF with a link each, and no longer says that it is still being
-  built, in both languages
+  them SUB CIRCUS, 2Pain3 (Resolut), GehLekTek and E23N42SF. The links stand behind a name and say where they lead,
+  such as SoundCloud or a website. The page no longer says that it is still being built, in both languages
 - `tools/shopware/sync/docs-and-search.json`: the footer shows info@sdwa5.org in both languages
 - `tests/storefront/run.sh`: only the mirror is asked over the network of the host, so containers that start meanwhile
   no longer break a run against the live shop

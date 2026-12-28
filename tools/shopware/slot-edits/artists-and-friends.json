@@ -5,18 +5,32 @@
   },
   "edits": [
     {
-      "label": "Artists & Friends (en)",
+      "label": "Artists & Friends, sorted by name (en)",
       "slot": "019f14544470726a9bb5fed6b70fdbe3",
       "lang": "en",
-      "old": "<li><b>JetziiiPirate23</b>&nbsp;🇦🇹</li>",
-      "new": "<li><b>JetziiiPirate23</b>&nbsp;🇦🇹</li><li><strong><a href=\"https://soundcloud.com/subcircus23\" target=\"_blank\" rel=\"noopener\">SUB CIRCUS</a></strong> 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/2pain3\" target=\"_blank\" rel=\"noopener\">2Pain3</a></strong> (Resolut) 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/gehlektek\" target=\"_blank\" rel=\"noopener\">GehLekTek</a></strong> 🇦🇹</li><li><strong><a href=\"https://e23n42sf.com/\" target=\"_blank\" rel=\"noopener\">E23N42SF</a></strong> 🇧🇬</li>"
+      "old": "<ul><li><strong><a href=\"https://www.instagram.com/psl_soundsystem/\" target=\"_blank\" rel=\"noopener\">PSL</a></strong> 🇩🇪</li><li><strong>Schubschamane</strong> (PSL) 🇩🇪</li><li><strong><a href=\"https://www.facebook.com/ScheiterhaufenSoundsystem/\" target=\"_blank\" rel=\"noopener\">Scheiterhaufen</a></strong> 🇩🇪</li><li><strong>Let It Slide</strong> 🇷🇴</li><li><strong>BJ Sound</strong> 🇩🇪</li><li><strong>darkbloc</strong> 🇹🇷</li><li><b>GMSS</b> 🇧🇬<br></li><li><b>JetziiiPirate23</b>&nbsp;🇦🇹</li><li><strong><a href=\"https://soundcloud.com/subcircus23\" target=\"_blank\" rel=\"noopener\">SUB CIRCUS</a></strong> 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/2pain3\" target=\"_blank\" rel=\"noopener\">2Pain3</a></strong> (Resolut) 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/gehlektek\" target=\"_blank\" rel=\"noopener\">GehLekTek</a></strong> 🇦🇹</li><li><strong><a href=\"https://e23n42sf.com/\" target=\"_blank\" rel=\"noopener\">E23N42SF</a></strong> 🇧🇬</li></ul>",
+      "new": "<ul><li><strong><a href=\"https://soundcloud.com/2pain3\" target=\"_blank\" rel=\"noopener\">2Pain3</a></strong> (Resolut) 🇦🇹</li><li><strong>BJ Sound</strong> 🇩🇪</li><li><strong>darkbloc</strong> 🇹🇷</li><li><strong><a href=\"https://e23n42sf.com/\" target=\"_blank\" rel=\"noopener\">E23N42SF</a></strong> 🇧🇬</li><li><strong><a href=\"https://soundcloud.com/gehlektek\" target=\"_blank\" rel=\"noopener\">GehLekTek</a></strong> 🇦🇹</li><li><b>GMSS</b> 🇧🇬<br></li><li><b>JetziiiPirate23</b>&nbsp;🇦🇹</li><li><strong>Let It Slide</strong> 🇷🇴</li><li><strong><a href=\"https://www.instagram.com/psl_soundsystem/\" target=\"_blank\" rel=\"noopener\">PSL</a></strong> 🇩🇪</li><li><strong><a href=\"https://www.facebook.com/ScheiterhaufenSoundsystem/\" target=\"_blank\" rel=\"noopener\">Scheiterhaufen</a></strong> 🇩🇪</li><li><strong>Schubschamane</strong> (PSL) 🇩🇪</li><li><strong><a href=\"https://soundcloud.com/subcircus23\" target=\"_blank\" rel=\"noopener\">SUB CIRCUS</a></strong> 🇦🇹</li></ul>"
     },
     {
-      "label": "Artists & Friends (de)",
+      "label": "Artists & Friends, sorted by name (de)",
       "slot": "019f14544470726a9bb5fed6b70fdbe3",
       "lang": "de",
-      "old": "<li><b>JetziiiPirate23</b>&nbsp;🇦🇹<br></li>",
-      "new": "<li><b>JetziiiPirate23</b>&nbsp;🇦🇹<br></li><li><strong><a href=\"https://soundcloud.com/subcircus23\" target=\"_blank\" rel=\"noopener\">SUB CIRCUS</a></strong> 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/2pain3\" target=\"_blank\" rel=\"noopener\">2Pain3</a></strong> (Resolut) 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/gehlektek\" target=\"_blank\" rel=\"noopener\">GehLekTek</a></strong> 🇦🇹</li><li><strong><a href=\"https://e23n42sf.com/\" target=\"_blank\" rel=\"noopener\">E23N42SF</a></strong> 🇧🇬</li>"
+      "old": "<ul><li><strong><a href=\"https://www.instagram.com/psl_soundsystem/\" target=\"_blank\" rel=\"noopener\">PSL</a></strong> 🇩🇪</li><li><strong>Schubschamane</strong> (PSL) 🇩🇪</li><li><strong><a href=\"https://www.facebook.com/ScheiterhaufenSoundsystem/\" target=\"_blank\" rel=\"noopener\">Scheiterhaufen</a></strong> 🇩🇪</li><li><strong>Let It Slide</strong> 🇷🇴</li><li><strong>BJ Sound</strong> 🇩🇪</li><li><strong>darkbloc</strong> 🇹🇷</li><li><b>GMSS</b>&nbsp;🇧🇬</li><li><b>JetziiiPirate23</b>&nbsp;🇦🇹<br></li><li><strong><a href=\"https://soundcloud.com/subcircus23\" target=\"_blank\" rel=\"noopener\">SUB CIRCUS</a></strong> 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/2pain3\" target=\"_blank\" rel=\"noopener\">2Pain3</a></strong> (Resolut) 🇦🇹</li><li><strong><a href=\"https://soundcloud.com/gehlektek\" target=\"_blank\" rel=\"noopener\">GehLekTek</a></strong> 🇦🇹</li><li><strong><a href=\"https://e23n42sf.com/\" target=\"_blank\" rel=\"noopener\">E23N42SF</a></strong> 🇧🇬</li></ul>",
+      "new": "<ul><li><strong><a href=\"https://soundcloud.com/2pain3\" target=\"_blank\" rel=\"noopener\">2Pain3</a></strong> (Resolut) 🇦🇹</li><li><strong>BJ Sound</strong> 🇩🇪</li><li><strong>darkbloc</strong> 🇹🇷</li><li><strong><a href=\"https://e23n42sf.com/\" target=\"_blank\" rel=\"noopener\">E23N42SF</a></strong> 🇧🇬</li><li><strong><a href=\"https://soundcloud.com/gehlektek\" target=\"_blank\" rel=\"noopener\">GehLekTek</a></strong> 🇦🇹</li><li><b>GMSS</b>&nbsp;🇧🇬</li><li><b>JetziiiPirate23</b>&nbsp;🇦🇹<br></li><li><strong>Let It Slide</strong> 🇷🇴</li><li><strong><a href=\"https://www.instagram.com/psl_soundsystem/\" target=\"_blank\" rel=\"noopener\">PSL</a></strong> 🇩🇪</li><li><strong><a href=\"https://www.facebook.com/ScheiterhaufenSoundsystem/\" target=\"_blank\" rel=\"noopener\">Scheiterhaufen</a></strong> 🇩🇪</li><li><strong>Schubschamane</strong> (PSL) 🇩🇪</li><li><strong><a href=\"https://soundcloud.com/subcircus23\" target=\"_blank\" rel=\"noopener\">SUB CIRCUS</a></strong> 🇦🇹</li></ul>"
+    },
+    {
+      "label": "Artists & Friends, no box \"Work in progress\" (de)",
+      "slot": "019f14544470726a9bb5fed6b70fdbe3",
+      "lang": "de",
+      "old": "<div style=\"border:1px solid #888;border-radius:4px;padding:0.75em 1em;margin-bottom:1.5em;\">🚧 <strong>In Arbeit</strong> — diese Seite wird noch gebaut. Mehr Artists, Links und Infos folgen bald.</div>",
+      "new": ""
+    },
+    {
+      "label": "Artists & Friends, no box \"Work in progress\" (en)",
+      "slot": "019f14544470726a9bb5fed6b70fdbe3",
+      "lang": "en",
+      "old": "<div style=\"border:1px solid #888;border-radius:4px;padding:0.75em 1em;margin-bottom:1.5em;\">🚧 <strong>Work in progress</strong> — this page is still being built. More artists, links and info coming soon.</div>",
+      "new": ""
     }
   ]
 }

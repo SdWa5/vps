@@ -10,7 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - `docs/shopware/TODO.md`: item 26, a test image that would push out the one for a rollback
 - `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the kicking 5 was drafted,
-  what the owner decided about it, and that visitors shall play for each other later
+  what the owner decided about it, that visitors shall play for each other later, and that the round emblem may become
+  a play button
 - `docs/shopware/TODO.md`: items 23 and 24, a 5 in the header logo that pulses like a free tekno kick, and a share bar
   with Jami first and what Jami's apps can take
 - `docs/shopware/TODO.md`: item 22, a touch of the comic look of Borderlands for the theme

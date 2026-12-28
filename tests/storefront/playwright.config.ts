@@ -44,6 +44,13 @@ projects.push({
   use: { browserName: 'chromium' as const, ...viewports.desktop },
 });
 
+// Drawings and headline font. 1280 px is wide enough for the splatters.
+projects.push({
+  name: 'look',
+  testMatch: 'look.spec.ts',
+  use: { browserName: 'chromium' as const, ...viewports.desktop },
+});
+
 // The guest order runs once, and only on the local mirror.
 projects.push({
   name: 'checkout',

@@ -1,0 +1,16 @@
+// Single pages: the pictures of a product, the error and the maintenance page.
+
+.gallery-slider-thumbnails-item-inner {
+  @include sdwa5-frame(var(--sdwa5-frame-b-immutable), 20px);
+}
+
+.gallery-slider-thumbnails-item.tns-nav-active .gallery-slider-thumbnails-item-inner {
+  border-image-source: var(--sdwa5-frame-hover-immutable);
+}
+
+// The figure takes the place of the core's two pictures by their file names, so no
+// template changes. The core shows them at three quarters of the page.
+img[src*='/illustration/404_error'],
+img[src*='/illustration/maintenance_mode'] {
+  max-width: 34rem;
+}

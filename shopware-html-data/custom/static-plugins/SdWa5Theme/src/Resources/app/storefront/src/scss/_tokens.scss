@@ -13,6 +13,10 @@
 // background), so each has a text variant: green-text for focus and hover,
 // red-text for links, outline buttons and paging. The brand values stay for
 // fills and the gradient.
+//
+// The frames are drawings and carry their colour in the file, so each mode names
+// its own. A url() in a custom property resolves in the style sheet that uses it,
+// so no other style sheet can read these three, see _docs.scss.
 
 $sdwa5-light: (
   'bg': #f5f5f8,
@@ -33,6 +37,11 @@ $sdwa5-light: (
   'share-bg': rgba(252, 252, 253, 0.88),
   'logo-shadow': rgba(255, 255, 255, 0),
   'close-filter': none,
+  'ink': #0a0a0f,
+  'paper': #d9d3c6,
+  'frame-a': url('#{$app-css-relative-asset-path}/art/frame-a-light.svg'),
+  'frame-b': url('#{$app-css-relative-asset-path}/art/frame-b-light.svg'),
+  'frame-hover': url('#{$app-css-relative-asset-path}/art/frame-hover.svg'),
   'dark-only': none,
   'light-only': block
 );
@@ -56,6 +65,11 @@ $sdwa5-dark: (
   'share-bg': rgba(14, 14, 22, 0.82),
   'logo-shadow': rgba(255, 255, 255, 0.08),
   'close-filter': invert(1),
+  'ink': #cfc8ba,
+  'paper': #d9d3c6,
+  'frame-a': url('#{$app-css-relative-asset-path}/art/frame-a-dark.svg'),
+  'frame-b': url('#{$app-css-relative-asset-path}/art/frame-b-dark.svg'),
+  'frame-hover': url('#{$app-css-relative-asset-path}/art/frame-hover.svg'),
   'dark-only': block,
   'light-only': none
 );

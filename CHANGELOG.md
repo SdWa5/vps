@@ -111,6 +111,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.140.0] - 2026-12-28
+
+### Added
+
+- SdWa5Theme 1.6.0: ink frames, hatched shadows, a torn homepage picture with splatters of paint, and a figure on the
+  error and the maintenance page
+- `tools/shopware/theme-art/`: the scripts that make the drawings and the headline font
+- `tests/storefront/look.spec.ts`: drawings and headline font arrive in the browser
+
+### Changed
+
+- SdWa5Theme 1.6.0: headlines in "SdWa5 Headline", made from Londrina Solid Black, with a second print in red
+
 ## [1.139.0] - 2026-12-27
 
 ### Added

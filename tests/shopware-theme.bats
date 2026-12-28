@@ -65,11 +65,49 @@ snippet_keys() {
 
 @test "every font the SCSS loads ships with the theme, and so does its licence" {
     fonts="$(grep -oE "/fonts/[a-z0-9-]+\.woff2" "$SCSS/_fonts.scss" | sort -u)"
-    [ "$(echo "$fonts" | wc -l)" -eq 3 ]
+    [ "$(echo "$fonts" | wc -l)" -eq 4 ]
     for f in $fonts; do
         [ -s "$RES/app/storefront/src/assets$f" ] || { echo "$f missing"; return 1; }
     done
     grep -q 'SIL Open Font License' "$RES/app/storefront/src/assets/fonts/LICENSE.md"
+}
+
+# A missing drawing leaves a mask that hides its element, and nothing reports it.
+@test "every drawing the SCSS loads ships with the theme, and none is left over" {
+    used="$(grep -ohE "/art/[a-z-]+\.svg" "$SCSS"/*.scss | sort -u)"
+    [ -n "$used" ]
+    run diff <(echo "$used") <(cd "$RES/app/storefront/src/assets" && find art -name '*.svg' | sed 's#^#/#' | sort)
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+}
+
+# The theme shows its figure by a file name of the core, see docs/shopware/theme.md.
+@test "the figure takes the place of both core pictures" {
+    for name in 404_error maintenance_mode; do
+        [ -s "$RES/app/storefront/src/assets/illustration/$name.svg" ] || { echo "$name.svg missing"; return 1; }
+        grep -qF "/illustration/$name'" "$SCSS/_pages.scss"
+    done
+}
+
+# A drawing that loads something from outside would tell a stranger who visits.
+@test "no drawing refers to anything outside itself" {
+    run grep -rlE 'href|<script|<style|url\([^#]' "$RES/app/storefront/src/assets/art" "$RES/app/storefront/src/assets/illustration"
+    [ -z "$output" ] || { echo "$output"; return 1; }
+}
+
+# A drawing changed by hand would be lost at the next run of its script.
+@test "the drawings are the ones their script draws" {
+    run python3 "$REPO_ROOT/tools/shopware/theme-art/art.py" "$BATS_TEST_TMPDIR"
+    [ "$status" -eq 0 ]
+    for dir in art illustration; do
+        diff -r "$BATS_TEST_TMPDIR/$dir" "$RES/app/storefront/src/assets/$dir"
+    done
+}
+
+# The licence of the font reserves its name, and the theme ships a changed version.
+@test "the headline font carries its own name everywhere" {
+    grep -q "font-family: 'SdWa5 Headline'" "$SCSS/_fonts.scss"
+    [[ "$(jq -r '.config.fields["sw-font-family-headline"].value' "$RES/theme.json")" == "'SdWa5 Headline',"* ]]
+    ! grep -riE 'font-family:.*londrina' "$SCSS" "$RES/theme.json" || false
 }
 
 @test "the header logo the template references ships with the theme" {

@@ -1,10 +1,10 @@
 # Fonts: origin and licence
 
-The three fonts ship as `woff2` inside the theme so that the shop's own server delivers them. Loading them
+The four fonts ship as `woff2` inside the theme so that the shop's own server delivers them. Loading them
 from `fonts.googleapis.com` would send every visitor's IP address to Google on every page view, which a
 German court has ruled unlawful (LG München I, 20.01.2022, 3 O 17493/20).
 
-Each file is the **Latin subset** of the variable font. Latin covers U+0000-00FF, so umlauts and ß are
+Each file is a **Latin subset**, of a variable font except for the headline font. Latin covers U+0000-00FF, so umlauts and ß are
 included.
 
 | File | Font | Axes | Fetched from |
@@ -12,8 +12,11 @@ included.
 | `space-grotesk.woff2` | Space Grotesk | `wght` 300-700 | fonts.gstatic.com, v22 |
 | `dm-sans.woff2` | DM Sans | `opsz` 9-40, `wght` 100-1000 | fonts.gstatic.com, v17 |
 | `jetbrains-mono.woff2` | JetBrains Mono | `wght` 100-800 | fonts.gstatic.com, v24 |
+| `sdwa5-headline.woff2` | SdWa5 Headline, made from Londrina Solid Black | none | github.com/google/fonts |
 
-The files are byte-identical copies of the ones in the ChimodiazzTheme. All three are licensed under the
+The first three are byte-identical copies of the ones in the ChimodiazzTheme. The headline font is a changed
+version: `tools/shopware/theme-art/headline-font.sh` cuts it down to Latin and renames it, because "Londrina
+Solid" is a Reserved Font Name. All four are licensed under the
 **SIL Open Font License, Version 1.1**, which allows redistribution as long as this file travels with them.
 
 ## Copyright
@@ -24,6 +27,8 @@ The files are byte-identical copies of the ones in the ChimodiazzTheme. All thre
   (https://github.com/googlefonts/dm-fonts)
 - Copyright 2020 The JetBrains Mono Project Authors
   (https://github.com/JetBrains/JetBrainsMono)
+- Copyright (c) 2011 by The Londrina Solid Authors
+  (https://github.com/marcelommp/Londrina-Typeface), with Reserved Font Name "Londrina Solid"
 
 ---
 

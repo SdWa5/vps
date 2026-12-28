@@ -299,6 +299,7 @@ tests/storefront/run.sh                       # against https://sdwa5.org
 SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh   # against the dev mirror
 tests/storefront/run.sh --project csp         # only the Content-Security-Policy check
 tests/storefront/run.sh --project theme-colours   # only the colours of the theme
+tests/storefront/run.sh --project look        # only the drawings and the headline font
 tests/storefront/run.sh --project checkout    # only the guest order, on the dev mirror
 tests/storefront/run.sh --update-snapshots    # after an intended design change
 ```
@@ -312,7 +313,8 @@ search and the SoundCloud player, and fails on any violation, so it checks a pol
 theme-colours spec fails when the core CSS
 sets the brand green or red as text colour for a selector that the theme does not override, when a text of ten pages
 or of the search window misses the contrast of WCAG AA in light or dark mode, or when a form field shows a colour of the
-core in dark mode. The https spec fails when the administration or `robots.txt` names the shop with http. The checkout spec places a guest order with invented data and runs only against `localhost`. The
+core in dark mode. The look spec fails when a drawing or the headline font does not arrive, and when the error page
+lacks its figure. The https spec fails when the administration or `robots.txt` names the shop with http. The checkout spec places a guest order with invented data and runs only against `localhost`. The
 suite needs a running Shopware, so it is not part of `tests/run.sh` or CI. Run it after a theme or policy deploy, or
 against the mirror before one.
 

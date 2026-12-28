@@ -44,6 +44,33 @@
     object-position: var(--sdwa5-hero-focus);
     aspect-ratio: auto !important;
   }
+
+  // The picture is torn at the top and at the bottom. The paper shows as a bright
+  // fibre between the picture and the page.
+  .cms-image-container::before,
+  .cms-image-container::after {
+    content: '';
+    position: absolute;
+    inset: -3px 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .cms-image-container::before {
+    background: var(--sdwa5-paper-immutable);
+    @include sdwa5-mask((
+      url('#{$app-css-relative-asset-path}/art/torn-paper.svg') 0 100% / 1200px 44px repeat-x,
+      url('#{$app-css-relative-asset-path}/art/torn-top-paper.svg') 0 0 / 1200px 44px repeat-x
+    ));
+  }
+
+  .cms-image-container::after {
+    background: var(--sdwa5-bg-immutable);
+    @include sdwa5-mask((
+      url('#{$app-css-relative-asset-path}/art/torn.svg') 0 100% / 1200px 44px repeat-x,
+      url('#{$app-css-relative-asset-path}/art/torn-top.svg') 0 0 / 1200px 44px repeat-x
+    ));
+  }
 }
 
 // -------------------------------------------------------------- Hero text
@@ -54,9 +81,13 @@
 .cms-section.sdwa5-hero-text {
   h1 {
     margin-bottom: 1rem;
-    font-size: clamp(2.25rem, calc(1rem + 5vw), 4.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
+    font-size: clamp(2rem, 9.7vw, 5.4rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+
+    &::after {
+      margin-inline: auto;
+    }
   }
 
   p {
@@ -80,7 +111,7 @@
     display: inline-block;
     margin-top: 0.75rem;
     font-family: $sw-font-family-headline;
-    font-size: clamp(1rem, calc(0.9rem + 0.6vw), 1.375rem);
+    font-size: clamp(1.2rem, calc(1.05rem + 0.7vw), 1.65rem);
     font-weight: 700;
     letter-spacing: 0.04em;
     color: var(--sdwa5-red-text-immutable);
@@ -110,13 +141,16 @@
     flex: 0 0 100%;
     margin: 0 !important;
     background: var(--sdwa5-surface-immutable);
-    border: 1px solid var(--sdwa5-border-immutable);
-    border-radius: 2px;
-    transition: border-color 0.15s ease;
+    border: 4px solid transparent;
+    @include sdwa5-frame(var(--sdwa5-frame-a-immutable), 40px);
+
+    &:nth-child(even) {
+      border-image-source: var(--sdwa5-frame-b-immutable);
+    }
 
     &:hover,
     &:focus-within {
-      border-color: var(--sdwa5-green-immutable);
+      border-image-source: var(--sdwa5-frame-hover-immutable);
     }
   }
 

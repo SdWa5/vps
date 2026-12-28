@@ -5,9 +5,6 @@
    [content-cms.md](content-cms.md#order-mail-copy-and-verification). Other templates remain to be reviewed.
     1. dont get too fancy (e.g. with corporate or blogging style expressions)
     2. en and de
-2. Layout for 404 pages Assign layout...
-3. Shop page layout for maintenance pages Select layout. Since 2026-11-04 `deploy.sh` shows that page for about a
-   minute on every core update
 5. Merch / Products
     1. Make use of variants and other product related shopware features
     2. Add missing product images, remove background / opacity from existing images.
@@ -143,14 +140,6 @@
     2. (proposal) a flatter picture on top, `clamp(12rem, 42vw, 20rem)` in `_hero.scss` of SdWa5Theme. The first row of
        tiles then ends at 957 px instead of 1181 px on a window 1440 px wide, so a full HD screen shows it without
        scrolling. For the next release of the theme
-22. (decision) **A touch of the comic look of Borderlands** for the theme, in the manner of its Psychos, an idea of the
-    owner of 2026-12-27. How strong it gets and where it shows are open
-    1. (proposal) Draft it on the mirror in two strengths, on the homepage, a product page and a page of the docs, light
-       and dark. The light one has ink outlines around cards and buttons, hatched shadows and a hand-lettered font for
-       headlines. The strong one adds paint splatters, torn edges on the hero and a masked figure of our own
-    2. Every drawing is our own. The game's masks, logo and artwork are protected, so nothing is traced or copied
-    3. The contrasts in [theme.md](theme.md#colours-and-the-dark-mode-plugin) stay, colours live in `_tokens.scss` only,
-       body text keeps its font, and the headline font needs a free licence, umlauts and ß
 23. **The 5 of the header logo pulses green on the homepage**, like the kick drum of a free tekno set, an idea of the
     owner of 2026-12-27
     1. Drafted on 2026-12-28 on a copy of the homepage. A picture of 2.7 KB holds the 5 in green with its dark rim and
@@ -174,7 +163,13 @@
        (`navigator.share`). It is also the only way to Instagram, which documents no share link for web pages. On a
        computer the link has to be copied
     2. Draft it on the mirror for the bar and the row, then release it with the theme
-25. **The homepage on a phone**, seen at 412 px on 2026-12-28
-    1. (proposal) The headline leaves its 5 alone on the second line. `text-wrap: balance` would even the two lines
+    3. (proposal) Its links miss the contrast of WCAG AA over the homepage picture. They reach 4.44 to 4.47:1 in the light
+       mode, measured on 2026-12-27 at 1024 px, and small text needs 4.5:1. The bar is half transparent. A less
+       transparent `share-bg` in `_tokens.scss` settles it
+25. **The shop on a phone**
+    1. (proposal) The headline of the homepage leaves its 5 alone on the second line, seen at 412 px on 2026-12-28.
+       `text-wrap: balance` would even the two lines
     2. (proposal) The open menu carries the core's title "Categories" and leads back with "Show all categories", words of
        a shop. "Menu" would fit a website whose entries are pages
+    3. (proposal) The header of the shop pages breaks into two rows. With account and cart beside search and donation
+       button it was 104 px high at 390 px, against 64 px on the other pages, measured on 2026-12-27

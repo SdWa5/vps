@@ -1,0 +1,27 @@
+// The hand-drawn look: frames, lines and torn edges, see docs/shopware/theme.md.
+//
+// The drawings come from tools/shopware/theme-art/art.py. A frame is a border-image,
+// because that paints outside the box and moves nothing. Everything else is a mask
+// over a token, so one file serves both modes.
+
+// $frame is one of the frame tokens. The hatched shadow lies right and below.
+@mixin sdwa5-frame($frame, $width) {
+  border-image: #{$frame} 40 / #{$width} / #{$width * 0.2} #{$width * 0.4} #{$width * 0.4} #{$width * 0.2} round;
+}
+
+@mixin sdwa5-mask($mask) {
+  -webkit-mask: $mask;
+  mask: $mask;
+}
+
+// An uneven line across the whole width. The parent needs a position.
+@mixin sdwa5-ink-line {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  pointer-events: none;
+  background: var(--sdwa5-ink-immutable);
+  @include sdwa5-mask(url('#{$app-css-relative-asset-path}/art/rule.svg') 0 0 / 960px 8px repeat-x);
+}

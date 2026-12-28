@@ -12,7 +12,8 @@
 # colour and the theme has no readable override for that selector, when a text
 # has too little contrast in one of the two modes, and when the core or the
 # search window shows colours of its own in the dark mode.
-# https.spec.ts fails when the administration or robots.txt names the shop with
+# look.spec.ts fails when a drawing or the headline font of the theme does not arrive, and when the error page lacks
+# the figure. https.spec.ts fails when the administration or robots.txt names the shop with
 # http. checkout.spec.ts places one guest order with invented data, on the local
 # mirror only.
 #
@@ -26,6 +27,7 @@
 #   tests/storefront/run.sh --update-snapshots    rewrite the baselines after an intended design change
 #   tests/storefront/run.sh --project csp         only the Content-Security-Policy check
 #   tests/storefront/run.sh --project theme-colours   only the colours of the theme
+#   tests/storefront/run.sh --project look        only the drawings and the headline font
 #   tests/storefront/run.sh --project checkout    only the test order, on the mirror
 #   tests/storefront/run.sh --project phone-dark  any other playwright test argument
 #

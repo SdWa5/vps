@@ -5,7 +5,16 @@
 // the compiled CSS and the assets live under two different ids below theme/, and
 // the browser then falls back to the system font without any error.
 //
-// They are variable fonts, so one file covers the whole weight range.
+// They are variable fonts, so one file covers the whole weight range. The headline
+// font has one weight only, which stands for all of them, so no browser thickens it.
+
+@font-face {
+  font-family: 'SdWa5 Headline';
+  src: url('#{$app-css-relative-asset-path}/fonts/sdwa5-headline.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'Space Grotesk';

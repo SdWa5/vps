@@ -6,8 +6,14 @@
 // which is SdWa5 green and unreadable on a light background.
 
 .footer-main {
+  position: relative;
   background-color: transparent;
-  border-top-color: var(--sdwa5-border-immutable);
+  border-top-color: transparent;
+
+  &::before {
+    @include sdwa5-ink-line;
+    top: -4px;
+  }
 }
 
 .footer-column {

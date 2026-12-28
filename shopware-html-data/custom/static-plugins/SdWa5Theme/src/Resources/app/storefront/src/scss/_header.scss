@@ -13,7 +13,12 @@
   top: 0;
   z-index: 1020;
   background: var(--sdwa5-surface-immutable);
-  border-bottom: 1px solid var(--sdwa5-border-immutable);
+  border-bottom: 1px solid transparent;
+
+  &::after {
+    @include sdwa5-ink-line;
+    bottom: -5px;
+  }
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -157,7 +162,12 @@ pagefind-modal-trigger {
 }
 
 // Pagefind resets its elements with a rule that only !important beats, and its
-// English label starts with a small letter.
+// English label starts with a small letter. The mixin cannot carry !important,
+// so the frame is written out.
+.pf-trigger-btn {
+  border-image: var(--sdwa5-frame-b-immutable) 40 / 22px / 4.4px 8.8px 8.8px 4.4px round !important;
+}
+
 .pf-trigger-text {
   text-transform: capitalize !important;
 }
@@ -301,14 +311,15 @@ pagefind-modal-trigger {
 // On narrow phones the label wraps onto two lines instead of getting shorter.
 @media (max-width: 575.98px) {
   .sdwa5-donate-btn {
-    --bs-btn-padding-x: 0.5rem;
-    max-width: 8.5rem;
+    --bs-btn-padding-x: 0.4rem;
+    max-width: 8rem;
     white-space: normal;
     letter-spacing: 0.06em;
   }
 
+  // Room for the shadow of the search button.
   .sdwa5-header__donate {
-    margin-left: 0.25rem;
+    margin-left: 0.65rem;
   }
 }
 

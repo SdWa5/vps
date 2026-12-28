@@ -137,7 +137,7 @@
           "en-GB": "Headline font"
         },
         "type": "fontFamily",
-        "value": "'Space Grotesk', 'DM Sans', sans-serif",
+        "value": "'SdWa5 Headline', 'Space Grotesk', 'DM Sans', sans-serif",
         "editable": true,
         "block": "typography",
         "order": 200

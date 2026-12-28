@@ -15,12 +15,14 @@ replaces the Shopware default Storefront theme, whose stored config stays as the
 | `theme.json` | views `[@Storefront, @Plugins, @SdWa5Theme]`, the `sw-*` colours and fonts, `sdwa5-donation-url` |
 | `app/storefront/src/scss/base.scss` | entry point, imports the partials below |
 | `…/_tokens.scss` | **every colour literal of the theme**, as light and dark token maps |
+| `…/_ink.scss` | mixins for frames, masks and ink lines, see [The hand-drawn look](#the-hand-drawn-look) |
 | `…/_fonts.scss`, `_base-elements.scss` | fonts, body, headings, links, buttons, badges, tables, offcanvas |
 | `…/_header.scss` | sticky glass header, logo, donation button, shop context |
 | `…/_hero.scss` | homepage hero crop, hero text, link tiles |
 | `…/_footer.scss` | footer, donation line, share bar |
 | `…/_donation.scss` | donation price box on the product page, card line, cart note |
-| `app/storefront/src/assets/` | fonts with their OFL licence, `logo/sdwa5-logo.webp` |
+| `…/_pages.scss`, `_docs.scss` | cards of the listing, thumbnails of a product, error and maintenance page; cards and headings of the docs |
+| `app/storefront/src/assets/` | fonts with their OFL licence, `logo/sdwa5-logo.webp`, the drawings in `art/` and `illustration/` |
 | `views/storefront/` | Twig overrides, each block calls `parent()` unless it replaces it on purpose |
 | `views/storefront/component/product/card/` | listing cards without empty boxes, see [Product cards](#product-cards) |
 | `views/storefront/component/sdwa5/` | the donation price and the donation note, see [Merch as a donation](#merch-as-a-donation) |
@@ -64,13 +66,16 @@ rule on `body` in `_base-elements.scss` gives those two variables the tokens.
 | `fill` | `#e1e1e9` | `#1e1e28` | quiet ground of code in the [docs](../docs-site.md) |
 | `hover` | `#eeeeee` | `#1e1e28` | ground of key hints and of a search result that is hovered or selected |
 | `green` | `#1fe51f` | `#1fe51f` | fills only, also `sw-color-brand-primary` |
-| `green-text` | `#0a7d0a` | `#1fe51f` | green text, focus ring, link hover |
+| `green-text` | `#0a7d0a` | `#1fe51f` | titles, green text, focus ring, link hover |
 | `red` | `#e5231f` | `#e5231f` | fills and the gradient, also `sw-color-brand-secondary` and `sw-color-buy-button` |
 | `red-text` | `#c41c18` | `#ff4f4a` | links, tile and share links, outline buttons, paging, hero slogan |
 | `on-green` / `on-red` | `#0a0a0f` / `#ffffff` | the same | text on a green or red fill |
 | `glass`, `share-bg`, `logo-shadow` | alpha colours | alpha colours | sticky header, share bar, logo halo |
 | `close-filter` | `none` | `invert(1)` | the cross of the core's close buttons, which is a black picture |
 | `dark-only`, `light-only` | `none`, `block` | `block`, `none` | which of [two pictures](content-cms.md#pictures-in-the-texts) shows |
+| `ink` | `#0a0a0f` | `#cfc8ba` | uneven lines below the header, above the footer |
+| `paper` | `#d9d3c6` | the same | torn edge of the homepage picture |
+| `frame-a`, `frame-b`, `frame-hover` | drawings | drawings | frames of cards, buttons and thumbnails |
 
 DNE's formula turns `#101018` into `#e8e8f0` and `#0a0a0f` into `#f0f0f5`, the dark values of `text` and
 `headline`. `#1fe51f` and `#e5231f` stay unchanged. Until 1.3.0 the dark lines and surfaces were DNE's, too,
@@ -122,6 +127,32 @@ has the same space above and below. An expanded column has as much space below i
 under its title.
 The three Contact lines are evenly spaced, because the links get even margins and the `<br>`
 after a link is hidden.
+
+## The hand-drawn look
+
+Since 1.6.0 the theme has a touch of a comic: ink frames with a hatched shadow, a hand-cut headline font, a torn
+picture on the homepage, and a masked figure on the error page. Every drawing is our
+own and nothing in it is traced or copied.
+
+- **The drawings come from a script**, `tools/shopware/theme-art/art.py`, which computes them from numbers with
+  fixed seeds. A change goes into the script, and a test compares its output with the files.
+- **A frame is a `border-image`**, because that paints outside the box and moves nothing. It carries its colour in
+  the file, so each mode has its own. Lines, brush stroke and torn edge are masks over a token, so one
+  file serves both modes.
+- **The address of a drawing in a custom property resolves in the style sheet that uses it**, not in the one that
+  sets it. So the frames of the docs stand in `_docs.scss` and not in the style sheet of `SdWa5/docs`. That one
+  comes later, and the `body` in front of our selectors decides.
+- **The headline font** "SdWa5 Headline" is Londrina Solid Black, cut down to Latin by
+  `tools/shopware/theme-art/headline-font.sh`. Its licence reserves the original name. `!` reads as an I, `×` is an
+  empty box, `§` and `¦` are blank, so these four come from Space Grotesk, the next font of the list.
+- **The figure** wears a respirator with speaker cones, a level meter over the eyes and an unplugged cable. It lies
+  under the names of two core pictures, `illustration/404_error.svg` and `maintenance_mode.svg`. A theme file of the
+  same name wins, so no template changes. Shopware shows the two pages itself, as long as Basic information assigns
+  no layout to them. The figure stands only where nobody has to read or buy.
+- **The title of a page**, its `h1`, is green with a second print in red. It takes `green-text`, because the brand
+  green is unreadable on the light ground. The smaller headings keep `headline`.
+- **`clamp()` needs `calc()` around a sum.** The scssphp of the server otherwise adds the units itself and stops with
+  "Incompatible units".
 
 ## Header, logo and navigation
 
@@ -182,7 +213,8 @@ products only and is gone from the header. Its result page `/search` stays reach
 title, the description, the preview picture and the styles from the head of the page and shows its body as the content.
 Such a page is `<body class="sdwa5-docs">` or `<body class="sdwa5-rig">`, and its styles name that class in every rule,
 so they do not reach the frame. The other way round, core styles reach the texts, and the style sheets of both
-repositories set what differs. Nothing is cached, because the rig pages change every five minutes.
+repositories set what differs. Only the [hand-drawn look](#the-hand-drawn-look) of cards and headings comes from the
+theme. Nothing is cached, because the rig pages change every five minutes.
 
 ## Voluntary donation
 
@@ -351,6 +383,7 @@ plugin author, for the global decoration, or to Shopware, for the fragile valida
 - every `sdwa5.*` snippet a template uses exists in both languages
 - the plugin version, the root require, the lock and the meta marker agree
 - the views order, the fonts with their licence, and the logo file
+- every drawing a rule names ships, is the one its script draws and refers to nothing outside itself
 - colour literals only in `_tokens.scss`, equal light and dark token sets, dark blocks with tokens only
 - the donation copy, its label, its default URL and `rel` on every external link
 - merch shows as a donation in both languages, every donation template keys on price 0 with a list price,
@@ -359,6 +392,9 @@ plugin author, for the global decoration, or to Shopware, for the fragile valida
 
 `tests/storefront/theme-colours.spec.ts` checks the compiled CSS for core rules with a brand colour as text
 colour and no override, and the contrast of every text, see [Colours](#colours-and-the-dark-mode-plugin).
+
+`tests/storefront/look.spec.ts` checks in the browser that drawings and headline font arrive, that the docs get the
+frames and that the error page shows the figure.
 
 `tests/shopware-homepage-sections.bats` covers the sections script, including that the classes it sets
 are the ones `_hero.scss` styles.

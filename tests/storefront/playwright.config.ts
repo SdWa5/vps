@@ -44,6 +44,13 @@ projects.push({
   use: { browserName: 'chromium' as const, ...viewports.desktop },
 });
 
+// Drawings, headline font and titles.
+projects.push({
+  name: 'look',
+  testMatch: 'look.spec.ts',
+  use: { browserName: 'chromium' as const, ...viewports.desktop },
+});
+
 // The guest order runs once, and only on the local mirror.
 projects.push({
   name: 'checkout',

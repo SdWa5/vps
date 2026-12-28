@@ -134,7 +134,8 @@
     which form. The simplest one is a list by year on the Events pages with date, name and flyer. It needs no extension
     and uses the collection of item 19. A calendar with months pays off once dates ahead are announced, and the Events
     pages announce none today. Also open is whether the place is named. An entry links to the page of the docs with rig
-    and measurements where there is one
+    and measurements where there is one. The entry of SdWa5 in the free tekno calendar of
+    [jiripetrak.cz](https://www.jiripetrak.cz/cs/sdwa5-3348/) lists six past events, seen on 2026-12-28
 21. **Homepage**, asked for by the owner on 2026-12-26
     1. Later the philosophy of SdWa5 as one more tile, in the owner's words
     2. (proposal) a flatter picture on top, `clamp(12rem, 42vw, 20rem)` in `_hero.scss` of SdWa5Theme. The first row of
@@ -178,6 +179,13 @@
     3. (proposal) Its links miss the contrast of WCAG AA over the homepage picture. They reach 4.44 to 4.47:1 in the light
        mode, measured on 2026-12-27 at 1024 px, and small text needs 4.5:1. The bar is half transparent. A less
        transparent `share-bg` in `_tokens.scss` settles it
+    4. **Entries of their own for Instagram, maybe Snapchat and Facebook**, asked for by the owner on 2026-12-28 for later.
+       All of them fit behind "More" without a script of these companies
+       - Snapchat documents a plain link for its website, `https://www.snapchat.com/share?link=` and the encoded address
+       - Facebook documents a link only with an app ID. `https://www.facebook.com/sharer/sharer.php?u=` led to its share
+         page without one on 2026-12-28
+       - Instagram has no link. On a phone the share sheet reaches it, and on a computer an entry can only copy the
+         address and open Instagram
 25. **The shop on a phone**
     1. (proposal) The open menu carries the core's title "Categories" and leads back with "Show all categories", words of
        a shop. "Menu" would fit a website whose entries are pages

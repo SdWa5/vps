@@ -8,8 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the pulsing 5 was drafted and
-  what the owner decided about it, with a slider for tempo and one for pitch
+- `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the kicking 5 was drafted,
+  what the owner decided about it, and that visitors shall play for each other later
 - `docs/shopware/TODO.md`: items 23 and 24, a 5 in the header logo that pulses like a free tekno kick, and a share bar
   with Jami first and what Jami's apps can take
 - `docs/shopware/TODO.md`: item 22, a touch of the comic look of Borderlands for the theme

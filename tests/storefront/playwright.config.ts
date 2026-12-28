@@ -44,7 +44,7 @@ projects.push({
   use: { browserName: 'chromium' as const, ...viewports.desktop },
 });
 
-// Drawings and headline font. 1280 px is wide enough for the splatters.
+// Drawings, headline font and titles.
 projects.push({
   name: 'look',
   testMatch: 'look.spec.ts',

@@ -118,44 +118,6 @@
   }
 }
 
-// Two splatters of paint beside the text. They run over the torn edge, and the
-// text stays above them. Below 1200 px it needs the whole width.
-@media (min-width: 1200px) {
-  .cms-section.sdwa5-hero-text {
-    position: relative;
-    overflow-x: clip;
-
-    > .cms-section-default {
-      position: relative;
-      z-index: 2;
-    }
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      z-index: 1;
-      width: 27rem;
-      height: 27rem;
-      pointer-events: none;
-    }
-
-    &::before {
-      top: -8rem;
-      left: calc(50% - 47rem);
-      background: var(--sdwa5-green-immutable);
-      @include sdwa5-mask(url('#{$app-css-relative-asset-path}/art/splat-a.svg') center / contain no-repeat);
-    }
-
-    &::after {
-      top: -6rem;
-      right: calc(50% - 46rem);
-      background: var(--sdwa5-red-immutable);
-      @include sdwa5-mask(url('#{$app-css-relative-asset-path}/art/splat-b.svg') center / contain no-repeat);
-    }
-  }
-}
-
 // ------------------------------------------------------------------ Tiles
 //
 // Each tile is its own CMS block, so the section's inner element becomes a

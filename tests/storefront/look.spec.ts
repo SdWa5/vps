@@ -25,7 +25,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
       await page.goto('/');
       const urls = await drawings(page);
       expect(names(urls)).toEqual(expect.arrayContaining([
-        'brush', `frame-a-${colorScheme}`, `frame-b-${colorScheme}`, 'rule', 'splat-a', 'splat-b',
+        'brush', `frame-a-${colorScheme}`, `frame-b-${colorScheme}`, 'rule',
         'torn', 'torn-paper', 'torn-top', 'torn-top-paper',
       ]));
       const answers = await Promise.all(urls.map(async (url) => {
@@ -43,6 +43,25 @@ for (const colorScheme of ['dark', 'light'] as const) {
       await expect(card).toHaveCSS('border-top-width', '4px');
       await expect(page.locator('.sdwa5-docs h1')).toHaveCSS('font-family', /^"?SdWa5 Headline/);
     });
+  });
+}
+
+// The docs and the rig bring style sheets of their own, which set a colour for their titles. The core colours the
+// name of a product and the card for a new password by their class.
+for (const path of [
+  '/', '/Clothing-Merch/', '/Black-Hoodie-with-1-Colour-Print-white/SDWA5-PU-003', '/account/recover', '/docs/',
+  '/docs/dsp/event-runbook.html', '/there-is-no-such-page',
+]) {
+  test(`the title of ${path} is green in the headline font`, async ({ page }) => {
+    await page.goto(path);
+    const green = await page.evaluate(() => {
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.color = 'var(--sdwa5-green-text-immutable)';
+      return getComputedStyle(probe).color;
+    });
+    const title = page.locator('h1').first();
+    await expect(title).toHaveCSS('color', green);
+    await expect(title).toHaveCSS('font-family', /^"?SdWa5 Headline/);
   });
 }
 

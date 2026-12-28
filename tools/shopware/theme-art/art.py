@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the frames, lines, splatters and the figure of SdWa5Theme from numbers.
+"""Draws the frames, lines and the figure of SdWa5Theme from numbers.
 
 Every drawing is our own, nothing is traced or copied. The seeds are fixed, so a run without a
 change writes the same files again. Needs Python only. Writes into the theme, or into another folder:
@@ -229,17 +229,6 @@ def splat_path(rng, cx, cy, radius, arms):
             parts.append(blob(x, y, size * rng.uniform(1, 2.4), size, angle, 6))
 
     return "".join(parts)
-
-
-def splat(seed, arms):
-    """A splatter with a drawn highlight left open, used as a mask."""
-    rng = random.Random(seed)
-    shape = splat_path(rng, 200, 200, 76, arms)
-    shine = ink([(146, 196), (152, 170), (172, 150), (197, 143)], 9) + ink([(143, 222), (142, 211)], 7)
-    return svg(400, 400, (
-        f'<mask id="m"><path fill="#fff" d="M0 0h400v400H0z"/><path d="{shine}"/></mask>'
-        f'<path mask="url(#m)" d="{shape}"/>'
-    ))
 
 
 # ------------------------------------------------------------------- Ink pen
@@ -561,8 +550,6 @@ def write_all(target):
         "torn-paper.svg": torn(9, 13),
         "torn-top.svg": torn(14, 24, True),
         "torn-top-paper.svg": torn(19, 17, True),
-        "splat-a.svg": splat(12, 19),
-        "splat-b.svg": splat(44, 17),
     }
     files = {f"art/{name}": content for name, content in files.items()}
 

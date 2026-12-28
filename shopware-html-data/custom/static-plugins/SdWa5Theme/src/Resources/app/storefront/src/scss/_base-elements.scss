@@ -59,8 +59,16 @@ h1, .h1 { font-size: clamp(2.3rem, calc(1.5rem + 3.4vw), 3.9rem); line-height: 1
 h2, .h2 { font-size: clamp(1.7rem, calc(1.3rem + 1.7vw), 2.35rem); line-height: 1.1; }
 h3, .h3 { font-size: clamp(1.35rem, calc(1.2rem + 0.6vw), 1.65rem); line-height: 1.15; }
 
-// The title of a page is printed twice, the second time in red and out of place,
-// and stands on a dry brush stroke.
+// The title of a page is green and printed twice, the second time in red and out of
+// place, and stands on a dry brush stroke. The brand green is unreadable on the light
+// ground, so the title takes the green for texts. The core colours two titles by their
+// class: the product name and the cards for guest login and password.
+h1,
+h1.product-detail-name,
+h1.card-title {
+  color: var(--sdwa5-green-text-immutable);
+}
+
 h1 {
   text-shadow:
     0.045em 0.045em 0 var(--sdwa5-bg-immutable),

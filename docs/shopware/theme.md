@@ -66,7 +66,7 @@ rule on `body` in `_base-elements.scss` gives those two variables the tokens.
 | `fill` | `#e1e1e9` | `#1e1e28` | quiet ground of code in the [docs](../docs-site.md) |
 | `hover` | `#eeeeee` | `#1e1e28` | ground of key hints and of a search result that is hovered or selected |
 | `green` | `#1fe51f` | `#1fe51f` | fills only, also `sw-color-brand-primary` |
-| `green-text` | `#0a7d0a` | `#1fe51f` | green text, focus ring, link hover |
+| `green-text` | `#0a7d0a` | `#1fe51f` | titles, green text, focus ring, link hover |
 | `red` | `#e5231f` | `#e5231f` | fills and the gradient, also `sw-color-brand-secondary` and `sw-color-buy-button` |
 | `red-text` | `#c41c18` | `#ff4f4a` | links, tile and share links, outline buttons, paging, hero slogan |
 | `on-green` / `on-red` | `#0a0a0f` / `#ffffff` | the same | text on a green or red fill |
@@ -131,13 +131,13 @@ after a link is hidden.
 ## The hand-drawn look
 
 Since 1.6.0 the theme has a touch of a comic: ink frames with a hatched shadow, a hand-cut headline font, a torn
-picture and two splatters of paint on the homepage, and a masked figure on the error page. Every drawing is our
+picture on the homepage, and a masked figure on the error page. Every drawing is our
 own and nothing in it is traced or copied.
 
 - **The drawings come from a script**, `tools/shopware/theme-art/art.py`, which computes them from numbers with
   fixed seeds. A change goes into the script, and a test compares its output with the files.
 - **A frame is a `border-image`**, because that paints outside the box and moves nothing. It carries its colour in
-  the file, so each mode has its own. Lines, brush stroke, torn edge and splatters are masks over a token, so one
+  the file, so each mode has its own. Lines, brush stroke and torn edge are masks over a token, so one
   file serves both modes.
 - **The address of a drawing in a custom property resolves in the style sheet that uses it**, not in the one that
   sets it. So the frames of the docs stand in `_docs.scss` and not in the style sheet of `SdWa5/docs`. That one
@@ -149,7 +149,8 @@ own and nothing in it is traced or copied.
   under the names of two core pictures, `illustration/404_error.svg` and `maintenance_mode.svg`. A theme file of the
   same name wins, so no template changes. Shopware shows the two pages itself, as long as Basic information assigns
   no layout to them. The figure stands only where nobody has to read or buy.
-- **The splatters** show from 1200 px. Below that the text needs the whole width.
+- **The title of a page**, its `h1`, is green with a second print in red. It takes `green-text`, because the brand
+  green is unreadable on the light ground. The smaller headings keep `headline`.
 - **`clamp()` needs `calc()` around a sum.** The scssphp of the server otherwise adds the units itself and stops with
   "Incompatible units".
 

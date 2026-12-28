@@ -12,7 +12,7 @@ setup() {
 #!/usr/bin/env bash
 [[ "$*" == *' db'* || "$*" == *' db '* ]] || exit 1
 case "$1" in
-    inspect) printf '%s\n' "$STUB_ENV" ;;
+    inspect) printf '%s\n' "$STUB_ENV"; sleep "${STUB_PAUSE:-0}"; printf 'LAST=\n' ;;
     exec)
         if [[ -n "${STUB_PROCESS_VALUE:-}" ]]; then printf '%s\n' "$STUB_PROCESS_VALUE"; exit 0; fi
         printf '%s\n' "$STUB_ENV" | awk -v k="$4" 'index($0, k "=") == 1 { print substr($0, length(k) + 2); f = 1 } END { exit !f }'
@@ -40,6 +40,13 @@ write() {
     [ "$(wc -c < "$SECRETS/db_password")" -eq 10 ]
     [ "$(stat -c %a "$SECRETS/db_password")" = 400 ]
     [ "$(stat -c %a "$SECRETS")" = 700 ]
+}
+
+@test "a value is read although docker inspect still writes after it" {
+    export STUB_PAUSE=0.2
+    write db_password=db:DB_PW
+    [ "$status" -eq 0 ]
+    [ "$(cat "$SECRETS/db_password")" = 'a$b "c" =d' ]
 }
 
 @test "a random value has 43 URL-safe characters and a second run keeps it" {

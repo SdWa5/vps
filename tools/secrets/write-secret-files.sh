@@ -31,10 +31,11 @@ usage() {
 }
 
 # config_value CONTAINER VARIABLE: the value from docker inspect, written to
-# stdout without a newline. Fails when the variable is absent.
+# stdout without a newline. Fails when the variable is absent. awk reads to the
+# end, because pipefail turns the broken pipe of a writer cut short into a failure.
 config_value() {
     docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$1" \
-        | awk -v k="$2" 'index($0, k "=") == 1 { printf "%s", substr($0, length(k) + 2); f = 1; exit }
+        | awk -v k="$2" '!f && index($0, k "=") == 1 { printf "%s", substr($0, length(k) + 2); f = 1 }
             END { exit !f }'
 }
 

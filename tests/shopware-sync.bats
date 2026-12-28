@@ -158,6 +158,14 @@ written() {
     [ -z "$output" ]
 }
 
+# Shopware sorts a level by these references. It appends an entry that names one twice or none that exists.
+@test "the main menu is one chain" {
+    jq -e '.[0].payload | map(select(has("parentId") | not)) as $entries
+        | [limit($entries | length; {id: null} | recurse(.id as $last | $entries[] | select(.afterCategoryId == $last))
+            | .id | values)] == ($entries | map(.id)) and ($entries | length) == 8' \
+        "$REPO_ROOT/tools/shopware/sync/main-menu.json"
+}
+
 # The payment page has no entry in the navigation, only this link.
 @test "the footer line on VAT keeps its link to the payment page" {
     jq -e '[.[] | select(.entity == "snippet") | .payload[] | select(.translationKey == "footer.includeVatTextPage")]

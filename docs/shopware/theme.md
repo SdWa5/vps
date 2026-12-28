@@ -22,7 +22,7 @@ replaces the Shopware default Storefront theme, whose stored config stays as the
 | `…/_footer.scss` | footer, donation line, share bar |
 | `…/_donation.scss` | donation price box on the product page, card line, cart note |
 | `…/_pages.scss`, `_docs.scss` | cards of the listing, thumbnails of a product, error and maintenance page; cards and headings of the docs |
-| `app/storefront/src/assets/` | fonts with their OFL licence, `logo/sdwa5-logo.webp`, the drawings in `art/` and `illustration/` |
+| `app/storefront/src/assets/` | fonts with their OFL licence, both logos in `logo/`, the drawings in `art/` and `illustration/` |
 | `views/storefront/` | Twig overrides, each block calls `parent()` unless it replaces it on purpose |
 | `views/storefront/component/product/card/` | listing cards without empty boxes, see [Product cards](#product-cards) |
 | `views/storefront/component/sdwa5/` | the donation price and the donation note, see [Merch as a donation](#merch-as-a-donation) |
@@ -151,6 +151,12 @@ own and nothing in it is traced or copied.
   no layout to them. The figure stands only where nobody has to read or buy.
 - **The title of a page**, its `h1`, is green with a second print in red. It takes `green-text`, because the brand
   green is unreadable on the light ground. The smaller headings keep `headline`.
+- **The round emblem** of the association stands as a stamp on the torn edge of the homepage picture, and in the
+  footer as a column between Contact and the next menu. Below 1200 px Contact gets a third of the width, because its
+  lines would break in a quarter. Below 768 px the menus are a folded list, so the emblem stands above them. Both are backgrounds of a `::before` from the mixin `sdwa5-emblem`, so no template changes and screen
+  readers pass over it. `assets/logo/sdwa5-emblem.webp` has 432×432 px, three times its largest size, and comes
+  from the medium `03_SocialMedia_SdWa5_FreeTeknoSoundSystem_1080x1080px.png` of the shop with
+  `magick … -resize 432x432 -strip -quality 90 -define webp:alpha-quality=95 -define webp:method=6`.
 - **`clamp()` needs `calc()` around a sum.** The scssphp of the server otherwise adds the units itself and stops with
   "Incompatible units".
 

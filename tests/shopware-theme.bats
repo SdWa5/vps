@@ -80,6 +80,15 @@ snippet_keys() {
     [ "$status" -eq 0 ] || { echo "$output"; return 1; }
 }
 
+# A missing emblem leaves an empty stamp and an empty footer column, and nothing reports it.
+@test "the round emblem ships with the theme and stands on the homepage and in the footer" {
+    grep -qF '/logo/sdwa5-emblem.webp' "$SCSS/_ink.scss"
+    [ -s "$RES/app/storefront/src/assets/logo/sdwa5-emblem.webp" ]
+    for file in _hero _footer; do
+        grep -qF '@include sdwa5-emblem;' "$SCSS/$file.scss" || { echo "$file has no emblem"; return 1; }
+    done
+}
+
 # The theme shows its figure by a file name of the core, see docs/shopware/theme.md.
 @test "the figure takes the place of both core pictures" {
     for name in 404_error maintenance_mode; do

@@ -338,5 +338,5 @@ and its mods, including 27 LuckPerms translation files. It carries its vendors' 
 Shopware plugin source is tracked since 2026-10-01, because every plugin installs through composer.
 
 The theme carries two exceptions to the MIT grant. Its fonts DM Sans, Space Grotesk and JetBrains Mono are
-under the SIL Open Font License 1.1, see the theme's `assets/fonts/LICENSE.md`. The SdWa5 logo in
-`assets/logo/` is the association's mark and is not licensed at all.
+under the SIL Open Font License 1.1, see the theme's `assets/fonts/LICENSE.md`. The SdWa5 logos in
+`assets/logo/` are the association's marks and are not licensed at all.

@@ -117,6 +117,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.143.0] - 2026-12-28
+
+### Added
+
+- SdWa5Theme 1.7.0: the round emblem of the association as a stamp on the homepage and between the menus of the
+  footer
+
 ## [1.142.0] - 2026-12-28
 
 ### Changed

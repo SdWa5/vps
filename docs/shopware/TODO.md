@@ -159,8 +159,9 @@
        early kick, a beat left out and a roll at the end of the fourth bar
     2. Decided by the owner on 2026-12-28: it kicks for three bars when the page opens and again under the pointer, and
        the 5 of the headline stays as it is. A speaker beside the logo turns on the sound. Then the visitor can change
-       tempo and pattern, and the pattern repeats until the speaker is clicked again
-    3. (decision) Tempo and pattern. 190 bpm were a little fast for the owner, and the draft now opens at 160
+       pattern, tempo and pitch, and the pattern repeats until the speaker is clicked again
+    3. The draft opens at 160 bpm, because 190 were a little fast for the owner. The visitor's slider goes from 120 to
+       250, and the owner asked for at least 230. The pitch moves by an octave down or up
     4. A roll has more than 3 pulses a second. [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)
        allows that only on a small area, a quarter of 341 × 256 CSS pixels. The whole logo has 107 × 44
     5. [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) asks for a way to stop what moves

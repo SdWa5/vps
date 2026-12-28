@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   what the owner decided about it, that visitors shall play for each other later, and that the round emblem may become
   a play button
 - `docs/shopware/TODO.md`: items 23 and 24, a 5 in the header logo that pulses like a free tekno kick, and a share bar
-  with Jami first and what Jami's apps can take
+  with Jami first, what Jami's apps can take, and later entries for Instagram, Snapchat and Facebook
 - `docs/shopware/TODO.md`: item 22, a touch of the comic look of Borderlands for the theme
 - `docs/vaultwarden.md`: runbook for an invitation that ran out, with the call to send it again
 - `docs/ssh-hardening.md`: which one-time code the Contabo panel takes, and what two wrong ones start

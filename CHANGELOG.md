@@ -112,6 +112,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.139.1] - 2026-12-28
+
+### Fixed
+
+- `tools/secrets/write-secret-files.sh`: no longer says at random that a container has no such variable. Its test failed
+  now and then for the same reason.
+
 ## [1.139.0] - 2026-12-27
 
 ### Added

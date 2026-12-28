@@ -60,6 +60,20 @@
   }
 }
 
+// A quarter of a tablet is too narrow for the lines of Contact.
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .footer-columns {
+    &::before,
+    > .footer-column {
+      width: 22%;
+    }
+
+    > .footer-column:first-child {
+      width: 34%;
+    }
+  }
+}
+
 // Below 768 px the columns collapse into rows with a toggle. The core pads only
 // the Contact column with pb-4 (24px), which also applies while it is collapsed.
 // The headline is a flex row with the default stretch, so the title text sits

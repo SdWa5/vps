@@ -109,6 +109,26 @@ test('the emblem stands between Contact and the next menu', async ({ page }) => 
   }
 });
 
+// A narrow Contact column left the arrow of the German link alone on a line.
+test('the lines of Contact do not break on a tablet', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  for (const path of ['/', '/de/']) {
+    await page.goto(path);
+    const rows = await page.locator('.footer-contact-hotline').evaluate((hotline) => {
+      const walker = document.createTreeWalker(hotline, NodeFilter.SHOW_TEXT);
+      const counts: number[] = [];
+      while (walker.nextNode()) {
+        if (!walker.currentNode.textContent!.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(walker.currentNode);
+        counts.push(new Set([...range.getClientRects()].map((box) => Math.round(box.top))).size);
+      }
+      return counts;
+    });
+    expect(rows, path).toEqual([1, 1, 1]);
+  }
+});
+
 test('the emblem stands above the folded menus on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

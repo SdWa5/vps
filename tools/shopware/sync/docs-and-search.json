@@ -27,7 +27,6 @@
       {
         "id": "11163699ef604bcc9c8484c416aebc84",
         "parentId": "019c36d7497172cfb7b2e3668d0bef8f",
-        "afterCategoryId": "4edaf90711a040c5ba72bfa8ad3346b8",
         "type": "link",
         "cmsPageId": "019c36d7852973adad5cae98ff60723f",
         "active": true,
@@ -402,8 +401,7 @@
             "metaTitle": "SdWa5 Galerie: Flyer und Events",
             "metaDescription": "Hier siehst du Flyer und Bilder von Events mit dem SdWa5 Sound System."
           }
-        },
-        "afterCategoryId": "11163699ef604bcc9c8484c416aebc84"
+        }
       },
       {
         "id": "d522e2824bfe48a1a37d076c3be968fc",

@@ -221,6 +221,16 @@ compose_service_image() {
     grep -qx 'tar -xzf /import/data.tar.gz -C /data && chown -R 82:82 /data && chmod 755 /data/docs-src' <<<"$args"
 }
 
+@test "a second mirror has its own containers, networks and volumes" {
+    fake_docker
+    run env SDWA5_SHOPWARE_DEV_NAME=sdwa5-shopware-second "$DEV_SCRIPT" purge
+    [ "$status" -eq 0 ]
+    grep -qx 'CALL rm -f sdwa5-shopware-second-proxy sdwa5-shopware-second sdwa5_shopware_second_db' "$DOCKER_LOG"
+    grep -qx 'CALL network rm sdwa5-shopware-second sdwa5-shopware-second-web' "$DOCKER_LOG"
+    grep -q '^CALL volume rm --force sdwa5-shopware-second-files ' "$DOCKER_LOG"
+    run ! grep -q -E 'sdwa5[-_]shopware[-_]dev' "$DOCKER_LOG"
+}
+
 @test "the database is only on the internal network and stops cleanly" {
     fetched_copy
     fake_docker

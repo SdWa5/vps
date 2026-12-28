@@ -158,24 +158,28 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | About SdWa5        | /About-SdWa5/            | About SdWa5                                               |
 | ↳ Membership       | /About-SdWa5/Membership/ | Membership info + contact form (bilingual)                |
 | ↳ Statutes         | /docs/association/statutes/ | none, a link into the docs                             |
+| Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
+| ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |
+| Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
 | Events             | /Events/                 | Events                                                    |
 | ↳ Event Inquiry    | /Events/Event-Inquiry/   | Contact form + what-to-include checklist (bilingual)      |
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |
-| Artists & Friends  | /Artists-Friends/        | 🚧 in progress — DJs (MEQ1) + 12 Friends, 6 of them with a link (bilingual) |
-| Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
-| Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
-| ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |
+| ↳ Artists & Friends | /Music-Mixes/Artists-Friends/ | 🚧 in progress — DJs (MEQ1) + 12 Friends, 6 of them with a link (bilingual) |
 | Gallery            | /Gallery/                | Galerie (11 Flyer images, image-gallery block)            |
 | Requests & Contact | /Requests-Contact/       | Booking & Contact                                         |
 | Clothing & Merch   | /Clothing-Merch/         | → Clothing, Stickers, Accessories, Buttons (last)         |
 
-Order set via `afterCategoryId` linked-list chain. CMS page names carry no "page" suffix (renamed "Music / Mixes page"
-→ "Music / Mixes", "Booking & Contact page" → "Booking & Contact"). Homepage has link tiles: Docs & Build Plans,
-Jami, XDJ-RR Modding, About, Events, Merch, Music / Mixes, Hardware and Speaker Simulator 5. Their order is the
-position of their blocks in
+The order and the place of an entry are data in
+[`tools/shopware/sync/main-menu.json`](../../tools/shopware/sync/main-menu.json), a chain of `afterCategoryId`. The
+file also turns off the core's entry "Home", because the logo leads there. The address of a page follows its place, and
+Shopware redirects the old one. In English the eight entries fill the row at 992 px, its narrowest width, but for 31 px.
+
+CMS page names carry no "page" suffix (renamed "Music / Mixes page" → "Music / Mixes", "Booking & Contact page" →
+"Booking & Contact"). Homepage has link tiles: Docs & Build Plans, Jami, XDJ-RR Modding, About, Events, Merch, Music /
+Mixes, Hardware and Speaker Simulator 5. Their order is the position of their blocks in
 [`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). The last one is the
-core's block `image-text`, a picture beside a text, and [the theme](theme.md#homepage-hero-and-tiles) gives it a row
-of its own. The alternative text of its picture stands in the same file.
+core's block `image-text`, a picture beside a text, and [the theme](theme.md#homepage-hero-and-tiles) gives it a row of
+its own. The alternative text of its picture stands in the same file.
 
 "Docs" is a category of the type link, which cannot open by itself on a desktop, because the pointer opens its flyout
 and a flyout names its own category only for pages. So "All docs" leads to the index. The other entries cover the

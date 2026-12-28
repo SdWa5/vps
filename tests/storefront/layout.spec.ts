@@ -113,6 +113,15 @@ test.describe('desktop header', () => {
     await expect(settings).toHaveScreenshot('header-settings.png');
   });
 
+  // The entries are data of the shop. At 992 px the row begins, and there it is narrowest.
+  test('the main menu takes one row at 992 px', async ({ page }) => {
+    await page.setViewportSize({ width: 992, height: 800 });
+    await openHome(page);
+    const rows = await page.locator('.main-navigation-link').evaluateAll(entries =>
+      [...new Set(entries.map(entry => Math.round(entry.getBoundingClientRect().top)))]);
+    expect(rows).toHaveLength(1);
+  });
+
   // The share bar pads the content between 992 and 1400 px, and the hero image
   // stopped 36 px short of the right edge until SdWa5Theme 1.2.7.
   for (const width of [1024, 1280]) {

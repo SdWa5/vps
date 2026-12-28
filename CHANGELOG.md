@@ -8,9 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the pulsing 5 was drafted
+- `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the pulsing 5 was drafted and
+  what the owner decided about it
 - `docs/shopware/TODO.md`: items 23 and 24, a 5 in the header logo that pulses like a free tekno kick, and a share bar
-  with Jami first
+  with Jami first and what Jami's apps can take
 - `docs/shopware/TODO.md`: item 22, a touch of the comic look of Borderlands for the theme
 - `docs/vaultwarden.md`: runbook for an invitation that ran out, with the call to send it again
 - `docs/ssh-hardening.md`: which one-time code the Contabo panel takes, and what two wrong ones start
@@ -111,6 +112,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.140.0] - 2026-12-28
+
+### Added
+
+- `tools/shopware/sync/main-menu.json`: order of the main menu of sdwa5.org
+- `tools/shopware/dev-instance.sh`: a second mirror beside the first with `SDWA5_SHOPWARE_DEV_NAME`
+- `tests/storefront/layout.spec.ts`: the main menu takes one row at 992 px
+
+### Changed
+
+- sdwa5.org: the docs come second in the main menu, Artists & Friends stands below Music / Mixes, and "Home" is gone
 
 ## [1.139.1] - 2026-12-28
 

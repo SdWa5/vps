@@ -1,0 +1,27 @@
+[
+  {
+    "entity": "category",
+    "action": "upsert",
+    "payload": [
+      { "id": "bbff9a6ffc5a493c840cfee55040fb1a", "afterCategoryId": null },
+      { "id": "11163699ef604bcc9c8484c416aebc84", "afterCategoryId": "bbff9a6ffc5a493c840cfee55040fb1a" },
+      { "id": "4edaf90711a040c5ba72bfa8ad3346b8", "afterCategoryId": "11163699ef604bcc9c8484c416aebc84" },
+      { "id": "2d2be85bcea24702999a59267cc60d65", "afterCategoryId": "4edaf90711a040c5ba72bfa8ad3346b8" },
+      { "id": "3048f3430c7946828e790a0bb36d2aa1", "afterCategoryId": "2d2be85bcea24702999a59267cc60d65" },
+      { "id": "c16312062d764655afeb38fcd46e4907", "afterCategoryId": "3048f3430c7946828e790a0bb36d2aa1" },
+      { "id": "d522e2824bfe48a1a37d076c3be968fc", "afterCategoryId": "c16312062d764655afeb38fcd46e4907" },
+      { "id": "cae39b7948ee4791a232083d81a236ec", "afterCategoryId": "d522e2824bfe48a1a37d076c3be968fc" },
+      { "id": "bcbdc3bbf03b4dd8bd3f678a18c7288a", "parentId": "3048f3430c7946828e790a0bb36d2aa1", "afterCategoryId": null }
+    ]
+  },
+  {
+    "entity": "sales_channel",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "019c36d914f7706bbebf391b033a74d0",
+        "translations": { "en-GB": { "homeEnabled": false }, "de-DE": { "homeEnabled": false } }
+      }
+    ]
+  }
+]

@@ -3984,16 +3984,16 @@
         },
         {
             "name": "masterminds/html5",
-            "version": "2.13.1",
+            "version": "2.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "9ee45debb39abe8b56c581c6f2d3e41e330ef4b1"
+                "reference": "c5f3b76a93ceee2344b916078e0eda8e2f1118ff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/9ee45debb39abe8b56c581c6f2d3e41e330ef4b1",
-                "reference": "9ee45debb39abe8b56c581c6f2d3e41e330ef4b1",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/c5f3b76a93ceee2344b916078e0eda8e2f1118ff",
+                "reference": "c5f3b76a93ceee2344b916078e0eda8e2f1118ff",
                 "shasum": ""
             },
             "require": {
@@ -4046,10 +4046,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.13.1"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.14.0"
             },
-            "time": "2026-12-28T12:11:48+00:00",
-            "published-time": "2026-12-28T12:12:40+00:00"
+            "time": "2026-12-28T16:04:39+00:00",
+            "published-time": "2026-12-28T16:06:13+00:00"
         },
         {
             "name": "mcp/sdk",

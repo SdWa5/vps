@@ -117,6 +117,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.142.0] - 2026-12-28
+
+### Changed
+
+- shop image 6.7.17.1-5: `frosh/mail-platform-archive` 3.11.0, 6 more packages, new base images
+
 ## [1.141.1] - 2026-12-28
 
 ### Changed

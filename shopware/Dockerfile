@@ -17,7 +17,7 @@ RUN --mount=type=secret,id=composer_auth,dst=/src/auth.json \
 # Shopware's own guard against its web installer, besides SHOPWARE_SKIP_WEBINSTALLER.
 RUN touch install.lock
 
-FROM ghcr.io/shopware/docker-base:8.5-frankenphp@sha256:4b8377dd31e8a6f7113c109b4473af69b2bb3ef93d7d7da66fa43ce6eecc3b34
+FROM ghcr.io/shopware/docker-base:8.5-frankenphp@sha256:0c3a431a9062ade57f9e8752d35642a1f9612f29d6e100b8e6ea9c746eb226bc
 USER root
 # The shop listens on 8000, so frankenphp needs no file capability, and with one it
 # cannot start under cap_drop: [ALL]. Caddy on the host writes the access log with

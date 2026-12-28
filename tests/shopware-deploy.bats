@@ -30,7 +30,8 @@ printf 'CALL backup %s\n' "$DATABASE_BACKUP_CONTAINERS" >> "$DOCKER_LOG"
 if [[ "${BACKUP_OLD:-0}" == 1 ]]; then
     touch -d '2020-01-01' "$DATABASE_BACKUP_DIR/shopware_db.tar.gz"
 else
-    touch "$DATABASE_BACKUP_DIR/shopware_db.tar.gz"
+    # The time a file gets by itself is up to 4 ms behind the clock, so it can lie in the second before.
+    touch -d "@$(date +%s)" "$DATABASE_BACKUP_DIR/shopware_db.tar.gz"
 fi
 STUB
     chmod +x "$COMPOSE_DIR/monitoring/database-backup.sh"

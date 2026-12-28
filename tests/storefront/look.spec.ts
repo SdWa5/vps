@@ -80,6 +80,43 @@ for (const path of ['/', '/Gallery/', '/there-is-no-such-page']) {
   });
 }
 
+// The address of the emblem in a pseudo-element.
+const emblem = (page: Page, selector: string) => page.locator(selector).evaluate((element) =>
+  getComputedStyle(element, '::before').backgroundImage.replace(/^url\("?|"?\)$/g, ''));
+
+for (const selector of ['.cms-section.sdwa5-hero-text', '.footer-columns']) {
+  test(`the round emblem arrives in ${selector}`, async ({ page, request }) => {
+    await page.goto('/');
+    const url = await emblem(page, selector);
+    expect(url).toContain('/logo/sdwa5-emblem.webp');
+    const response = await request.get(url);
+    expect([response.status(), response.headers()['content-type']]).toEqual([200, 'image/webp']);
+  });
+}
+
+// The emblem has no box of its own to ask for, so the free space beside or above the menus tells where it is.
+test('the emblem stands between Contact and the next menu', async ({ page }) => {
+  await page.goto('/');
+  const menus = await page.locator('.footer-column').evaluateAll((columns) => columns.map((column) => {
+    const { left, top, width } = column.getBoundingClientRect();
+    return { left, top, width };
+  }));
+  expect(menus.length).toBe(3);
+  const { left, top, width } = menus[0];
+  for (const [index, columnsBefore] of [0, 2, 3].entries()) {
+    expect(Math.abs(menus[index].top - top)).toBeLessThan(1);
+    expect(Math.abs(menus[index].left - left - columnsBefore * width)).toBeLessThan(1);
+  }
+});
+
+test('the emblem stands above the folded menus on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const free = await page.locator('.footer-columns').evaluate((columns) =>
+    columns.querySelector('.footer-column')!.getBoundingClientRect().top - columns.getBoundingClientRect().top);
+  expect(free).toBeGreaterThan(128);
+});
+
 test('the headline font arrives', async ({ page }) => {
   await page.goto('/');
   const states = await page.evaluate(async () => {

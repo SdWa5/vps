@@ -25,3 +25,11 @@
   background: var(--sdwa5-ink-immutable);
   @include sdwa5-mask(url('#{$app-css-relative-asset-path}/art/rule.svg') 0 0 / 960px 8px repeat-x);
 }
+
+// The round emblem of the association. It only decorates, so it is a background and
+// screen readers pass over it.
+@mixin sdwa5-emblem {
+  content: '';
+  display: block;
+  background: url('#{$app-css-relative-asset-path}/logo/sdwa5-emblem.webp') center / contain no-repeat;
+}

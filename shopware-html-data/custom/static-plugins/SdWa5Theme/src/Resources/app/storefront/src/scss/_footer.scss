@@ -33,6 +33,33 @@
   }
 }
 
+// The emblem is a column of its own between Contact and the next menu. Below 768 px
+// the menus are a folded list, and it stands above them.
+.footer-columns::before {
+  @include sdwa5-emblem;
+  width: 8rem;
+  height: 8rem;
+  margin: 1.5rem auto;
+}
+
+@media (min-width: 768px) {
+  .footer-columns {
+    &::before {
+      width: 25%;
+      height: 9rem;
+      margin: 1.5rem 0 0;
+    }
+
+    > .footer-column {
+      width: 25%;
+    }
+
+    > .footer-column:first-child {
+      order: -1;
+    }
+  }
+}
+
 // Below 768 px the columns collapse into rows with a toggle. The core pads only
 // the Contact column with pb-4 (24px), which also applies while it is collapsed.
 // The headline is a flex row with the default stretch, so the title text sits

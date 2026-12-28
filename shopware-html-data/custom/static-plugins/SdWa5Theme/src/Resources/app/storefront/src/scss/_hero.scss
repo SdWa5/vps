@@ -79,6 +79,16 @@
 // inline font-size, the power figures, and the slogan in <strong>.
 
 .cms-section.sdwa5-hero-text {
+  // A stamp on the torn edge of the picture above.
+  &::before {
+    @include sdwa5-emblem;
+    position: relative;
+    z-index: 1;
+    width: 9rem;
+    height: 9rem;
+    margin: -5.5rem auto 0.5rem;
+  }
+
   h1 {
     margin-bottom: 1rem;
     font-size: clamp(2rem, 9.7vw, 5.4rem);

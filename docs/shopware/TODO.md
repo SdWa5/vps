@@ -163,6 +163,11 @@
        sound itself. The list names tempo and note instead of a text a visitor types, so nobody has to moderate it. The
        shop's image holds the [Mercure](https://frankenphp.dev/docs/mercure/) hub of FrankenPHP, which can pass the
        settings on and is not turned on yet
+    7. Later, maybe, an idea of the owner of 2026-12-28: under the pointer the drawing in the middle of the round emblem
+       turns into a play button, and a click opens the step sequencer, as the speaker beside the logo does. (proposal)
+       Only the stamp on the homepage does it, because the footer shows the emblem on pages without a sequencer. The
+       stamp is a background of a `::before` and has to become a button with a name, which also works with the keyboard.
+       A touch screen has no pointer, so the play button has to show there from the start
 24. **Share bar with Jami first**, asked for by the owner on 2026-12-27. Jami takes the place of Telegram, maybe Instagram
     joins, and the rest goes behind an expandable "More"
     1. No app of Jami opens a link that shares a text, read in their source on 2026-12-28. `jami:` finds a contact on

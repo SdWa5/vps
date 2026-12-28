@@ -140,22 +140,29 @@
     2. (proposal) a flatter picture on top, `clamp(12rem, 42vw, 20rem)` in `_hero.scss` of SdWa5Theme. The first row of
        tiles then ends at 957 px instead of 1181 px on a window 1440 px wide, so a full HD screen shows it without
        scrolling. For the next release of the theme
-23. **The 5 of the header logo pulses green on the homepage**, like the kick drum of a free tekno set, an idea of the
-    owner of 2026-12-27
+23. **The 5 of the header logo kicks on the homepage**, like the drum of a free tekno set, an idea of the owner of
+    2026-12-27
     1. Drafted on 2026-12-28 on a copy of the homepage. A picture of 2.7 KB holds the 5 in green with its dark rim and
        lies above the logo on the same canvas. It jumps up at each kick and falls off until the next one. The pattern is
        a list of 64 sixteenths, so it also holds what a free tekno kick does beside the straight beat: a double kick, an
        early kick, a beat left out and a roll at the end of the fourth bar
-    2. Decided by the owner on 2026-12-28: it kicks for three bars when the page opens and again under the pointer, and
-       the 5 of the headline stays as it is. A speaker beside the logo turns on the sound. Then the visitor can change
-       pattern, tempo and pitch, and the pattern repeats until the speaker is clicked again
-    3. The draft opens at 160 bpm, because 190 were a little fast for the owner. The visitor's slider goes from 120 to
-       250, and the owner asked for at least 230. The pitch moves by an octave down or up
+    2. Decided by the owner on 2026-12-28: it kicks for three bars when the page opens and again under the pointer. The
+       headline swells with each kick and keeps its colours. A speaker beside the logo turns on the sound. Then the
+       visitor can change pattern, tempo, pitch, sound and waveform, add distortion or squeeze the kick, and the pattern
+       repeats until the speaker is clicked again
+    3. It opens with 175 bpm, G#0 (26 Hz) and a square wave, as the owner set it on 2026-12-28. The tempo goes from 120
+       to 250 bpm and the pitch from C0 to C4
     4. A roll has more than 3 pulses a second. [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)
-       allows that only on a small area, a quarter of 341 × 256 CSS pixels. The whole logo has 107 × 44
+       allows that only on a small area, a quarter of 341 × 256 CSS pixels. The whole logo has 107 × 44, and the headline
+       that swells by 6 % changes at most two thirds of that area, measured at 412, 768 and 1440 px
     5. [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) asks for a way to stop what moves
-       for more than 5 seconds. Three bars with the kick they land on take 4.9 seconds at 160 bpm, so a tempo below 158
-       needs a shorter opening. The 5 stands still with `prefers-reduced-motion`
+       for more than 5 seconds. Three bars with the kick they land on take 4.5 seconds at 175 bpm, so a tempo below 158
+       needs a shorter opening. The 5 and the headline stand still with `prefers-reduced-motion`
+    6. Later, asked for by the owner on 2026-12-28: "go live" plays a visitor's kick for others, and "listen to others
+       currently playing" shows who plays and joins in. (proposal) Only the settings travel, and each browser makes the
+       sound itself. The list names tempo and note instead of a text a visitor types, so nobody has to moderate it. The
+       shop's image holds the [Mercure](https://frankenphp.dev/docs/mercure/) hub of FrankenPHP, which can pass the
+       settings on and is not turned on yet
 24. **Share bar with Jami first**, asked for by the owner on 2026-12-27. Jami takes the place of Telegram, maybe Instagram
     joins, and the rest goes behind an expandable "More"
     1. No app of Jami opens a link that shares a text, read in their source on 2026-12-28. `jami:` finds a contact on

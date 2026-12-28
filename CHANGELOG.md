@@ -117,6 +117,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.141.1] - 2026-12-28
+
+### Changed
+
+- `docs/shopware/TODO.md`: item 25 names the widths at which the header breaks into two rows, and no longer the headline,
+  which fits on one line since the new look
+
+### Fixed
+
+- SdWa5Theme 1.6.0: the brush stroke stands below the middle of a title that its page centres with an attribute, as in the
+  gallery
+
 ## [1.141.0] - 2026-12-28
 
 ### Added

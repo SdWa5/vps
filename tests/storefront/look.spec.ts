@@ -65,6 +65,21 @@ for (const path of [
   });
 }
 
+// The core centres a title with a class, the text editor of the shop with an attribute.
+for (const path of ['/', '/Gallery/', '/there-is-no-such-page']) {
+  test(`the brush stroke of ${path} stands below the middle of the title`, async ({ page }) => {
+    await page.goto(path);
+    const title = page.locator('h1').first();
+    await expect(title).toHaveCSS('text-align', 'center');
+    const [left, free] = await title.evaluate((element) => {
+      const stroke = getComputedStyle(element, '::after');
+      return [parseFloat(stroke.marginLeft), element.clientWidth - parseFloat(stroke.width)];
+    });
+    expect(free, 'room beside the stroke').toBeGreaterThan(100);
+    expect(Math.abs(left - free / 2)).toBeLessThan(2);
+  });
+}
+
 test('the headline font arrives', async ({ page }) => {
   await page.goto('/');
   const states = await page.evaluate(async () => {

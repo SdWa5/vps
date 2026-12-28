@@ -167,9 +167,9 @@
        mode, measured on 2026-12-27 at 1024 px, and small text needs 4.5:1. The bar is half transparent. A less
        transparent `share-bg` in `_tokens.scss` settles it
 25. **The shop on a phone**
-    1. (proposal) The headline of the homepage leaves its 5 alone on the second line, seen at 412 px on 2026-12-28.
-       `text-wrap: balance` would even the two lines
-    2. (proposal) The open menu carries the core's title "Categories" and leads back with "Show all categories", words of
+    1. (proposal) The open menu carries the core's title "Categories" and leads back with "Show all categories", words of
        a shop. "Menu" would fit a website whose entries are pages
-    3. (proposal) The header of the shop pages breaks into two rows. With account and cart beside search and donation
-       button it was 104 px high at 390 px, against 64 px on the other pages, measured on 2026-12-27
+    2. The header breaks into two rows, 104 px high instead of 64 px. The homepage does so from 320 to 355 px and from 380
+       to 383 px, the same in Chromium, WebKit and Firefox, measured on 2026-12-28 with SdWa5Theme 1.6.0. The shop pages do
+       so at 360 and 390 px as well, because account and cart stand beside search and donation button there, measured on
+       2026-12-27

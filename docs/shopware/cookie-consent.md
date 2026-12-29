@@ -77,6 +77,9 @@ cookie, so returning visitors auto-load. No plugin, no consent-manager entry nee
 allows the inline script and frames from `https://w.soundcloud.com`, see
 [docs/caddy.md](../caddy.md#hardening). A facade for another host needs that host in the policy first.
 
+The box of [the kicking 5](theme.md#the-kicking-5) keeps its settings in `sessionStorage`, only for a visitor who opened
+it and only until the tab closes.
+
 ## Third-party CMP decision threshold
 
 Native Shopware consent + per-embed facades remain sufficient as long as:

@@ -89,8 +89,9 @@ $sdwa5-dark: (
   color-scheme: light;
 
   // Height of the sticky header. The bar and every scroll-margin-top read it,
-  // because two separate values drift apart at the first adjustment.
-  --sdwa5-nav-h: 7.5rem;
+  // because two separate values drift apart at the first adjustment. kick.js sets
+  // what the box of the kick adds while it is open.
+  --sdwa5-nav-h: calc(7.5rem + var(--sdwa5-kick-h, 0px));
   --sdwa5-font-mono: #{$sdwa5-font-family-mono};
   --sdwa5-hero-focus: 50% 30%;
 }
@@ -109,6 +110,6 @@ $sdwa5-dark: (
 
 @media (max-width: 991.98px) {
   :root {
-    --sdwa5-nav-h: 4.5rem;
+    --sdwa5-nav-h: calc(4.5rem + var(--sdwa5-kick-h, 0px));
   }
 }

@@ -149,9 +149,22 @@
        settings on and is not turned on yet
     2. Maybe, an idea of the owner of 2026-12-28: under the pointer the drawing in the middle of the round emblem turns
        into a play button, and a click opens the step sequencer, as the speaker beside the logo does. (proposal) Only the
-       stamp on the homepage does it, because the footer shows the emblem on pages without a sequencer. The stamp is a
-       background of a `::before` and has to become a button with a name, which also works with the keyboard. A touch
-       screen has no pointer, so the play button has to show there from the start
+       stamp on the homepage does it, because the footer shows the emblem on the cart, the checkout and the account as
+       well, which have no sequencer. The stamp is a background of a `::before` and has to become a button with a name,
+       which also works with the keyboard. A touch screen has no pointer, so the play button has to show there from the
+       start
+    3. Asked for by the owner on 2026-12-29, in this order:
+       - Share the current settings of the sequencer and synthesizer. (proposal) A link carries them, because 64 steps,
+         four faders and three choices fit behind a `#` in the address. So the server stores nothing, and the
+         [share links](theme.md#share-links) can pass it on
+       - Later: save settings and listen to those of others. This needs a place on the server and a decision on who may
+         publish there
+       - Much later and maybe: voting or liking, and score lists
+    4. Asked for by the owner on 2026-12-29 for later: sequencer and synthesizer as an app to install, as an APK for
+       Android, as a PWA, and for Linux, Windows and Apple. (proposal) The PWA comes first, and a look at each system
+       then shows where a package of its own is still worth it
+    5. Asked for by the owner on 2026-12-29 for later: a button that a visitor taps in time sets the tempo. (proposal) A
+       key does the same, a pause starts a new count, and the result stays between the 120 and 250 bpm of the fader
 24. **Entries of their own for Instagram, maybe Snapchat and Facebook** in the [share links](theme.md#share-links), asked
     for by the owner on 2026-12-28 for later. All of them fit behind "More" without a script of these companies
     - Snapchat documents a plain link for its website, `https://www.snapchat.com/share?link=` and the encoded address
@@ -175,3 +188,6 @@
     added in the administration, such as `minHeight` of a picture, would go without a line in the dry run, and `--undo`
     would not hold it either. Shown on 2026-12-29 with invented data. No such setting is known in the shop. For a JSON
     field compare and save the whole object, with a case in the Bats tests
+28. (proposal) **Report the sorted list of products to Shopware**. A visitor who sorts the merch and goes back gets the
+    address without the sorting, and the list stays sorted. Measured on 2026-12-29 in 6.7.17.1 with the engines of
+    Chrome, Firefox and Safari, without the script of the kick

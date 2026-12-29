@@ -1,21 +1,26 @@
-// The 5 in the logo kicks like a bass drum: three bars when the homepage opens, and again while the mouse rests on the
-// logo. The headline swells with it. The speaker beside the logo turns the sound on and opens the box in which a
-// visitor changes pattern, tempo, pitch and sound. With the sound on the pattern repeats until the speaker is pressed
-// again. The parts come from layout/kick/kick.html.twig.
+// The 5 in the logo kicks like a bass drum: three bars when the homepage opens, and on every page while the mouse
+// rests on the logo. The headline of the homepage swells with it. The speaker beside the logo turns the sound on and
+// opens the box in which a visitor changes pattern, tempo, pitch and sound. With the sound on the pattern repeats until
+// the speaker is pressed again. The parts come from layout/kick/kick.html.twig, and stay.js keeps the box from page to
+// page.
 
 const parts = document.importNode(document.querySelector('#sdwa5-kick').content, true);
 const five = parts.querySelector('.sdwa5-logo-five');
 const speaker = parts.querySelector('.sdwa5-kick-switch');
 const box = parts.querySelector('.sdwa5-kick-box');
 const link = document.querySelector('.header-logo-main-link');
-const headline = document.querySelector('.sdwa5-hero-text h1');
 const steps = [...box.querySelectorAll('[type="checkbox"]')];
 const { tempo, pitch, distortion, squeeze, way, kick, wave } = box.elements;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
+const wide = matchMedia('(min-width: 992px)');
+const headline = () => document.querySelector('.sdwa5-hero-text h1'); // stay.js may have exchanged the page
 
 link.append(five);
 link.after(speaker);
 document.querySelector('.header-row').after(box);
+// What has to stay clear of the sticky header reads there how much the box adds to it.
+new ResizeObserver(() => document.documentElement.style.setProperty('--sdwa5-kick-h', `${box.offsetHeight}px`))
+  .observe(box);
 
 let next = 0; // the sixteenth to come, counted from the start of the pattern
 let last = 0; // the sixteenth after which the 5 rests
@@ -98,8 +103,12 @@ function drum(at) {
   tone.stop(end + 0.5);
 }
 
+// Stops at once, so kicks that are planned but not to be seen yet are off as well.
 function halt() {
   clearInterval(timer);
+  [five, headline()].flatMap(part => part?.getAnimations() ?? [])
+    .filter(planned => planned.startTime > performance.now())
+    .forEach(planned => planned.cancel());
 }
 
 function move(count) {
@@ -120,7 +129,8 @@ function tick() {
     if (step.checked) {
       if (!still.matches) {
         five.animate(fall, 4.5 * sixteenth()).startTime = seen;
-        if (headline) headline.animate(swell, 4.5 * sixteenth()).startTime = seen;
+        const animation = headline()?.animate(swell, 4.5 * sixteenth());
+        if (animation) animation.startTime = seen;
       }
       if (sound) drum(due / 1000);
     }
@@ -130,7 +140,7 @@ function tick() {
     }
     move(1);
   }
-  if (next > last) halt();
+  if (next > last) clearInterval(timer);
 }
 
 function run(from, until = Infinity, wait = 100) {
@@ -142,7 +152,14 @@ function run(from, until = Infinity, wait = 100) {
   tick();
 }
 
-speaker.addEventListener('click', () => {
+// Once a visitor has opened the box, the tab keeps all of it for a page that loads anew.
+function keep() {
+  const pattern = steps.map(step => step.checked);
+  const chosen = Object.fromEntries(new FormData(box));
+  sessionStorage.setItem('sdwa5-kick', JSON.stringify({ open: !box.hidden, pattern, chosen }));
+}
+
+function toggle() {
   box.hidden = !box.hidden;
   speaker.setAttribute('aria-pressed', !box.hidden);
   if (box.hidden) {
@@ -152,8 +169,10 @@ speaker.addEventListener('click', () => {
   } else {
     openSound();
     run(0);
+    addEventListener('pagehide', keep);
   }
-});
+}
+speaker.addEventListener('click', toggle);
 
 function show() {
   box.elements.bpm.value = `${tempo.value} bpm`;
@@ -164,11 +183,6 @@ function show() {
 }
 show();
 box.addEventListener('input', show);
-// Whoever picks a way to squeeze wants to hear it.
-way.forEach(choice => choice.addEventListener('click', () => {
-  if (squeeze.value === '0') squeeze.value = 70;
-  show();
-}));
 box.addEventListener('reset', () => setTimeout(show));
 
 link.addEventListener('pointerenter', event => {
@@ -179,8 +193,25 @@ link.addEventListener('pointerleave', () => {
 });
 
 // Bars two to four and the kick the last roll lands on. They end within five seconds.
-const opening = () => run(16, steps.length, 600);
-addEventListener('load', () => {
-  if (document.hidden) document.addEventListener('visibilitychange', opening, { once: true });
-  else opening();
-});
+const opening = () => {
+  if (!sound) run(16, steps.length, 600);
+};
+if (document.body.classList.contains('is-active-route-frontend-home-page')) {
+  addEventListener('load', () => {
+    if (document.hidden) document.addEventListener('visibilitychange', opening, { once: true });
+    else opening();
+  });
+}
+
+// Firefox and Safari let a page sound only after a click or a key on it.
+['pointerup', 'keydown'].forEach(name => addEventListener(name, () => sound?.resume().catch(() => {})));
+
+// On a wide screen the box is open again on the next page. On a phone it would cover half of the page that was asked for.
+const kept = JSON.parse(sessionStorage.getItem('sdwa5-kick'));
+if (kept) {
+  addEventListener('pagehide', keep);
+  steps.forEach((step, at) => { step.checked = kept.pattern[at]; });
+  Object.entries(kept.chosen).forEach(([name, value]) => { box.elements[name].value = value; });
+  show();
+  if (kept.open && wide.matches) toggle();
+}

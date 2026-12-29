@@ -1,10 +1,8 @@
-{# The kicking 5 of the homepage: a green 5 for the logo, a speaker beside it and
-   the box in which a visitor plays the kick drum, see docs/shopware/theme.md.
+{# The kicking 5: a green 5 for the logo, a speaker beside it and the box in which
+   a visitor plays the kick drum, see docs/shopware/theme.md.
 
-   The header is an ESI sub-request that is cached once for all pages and never
-   knows which one asks for it. So its new parts come with the homepage itself,
-   and kick.js puts them into the header. Without a script they stay unseen in
-   the template element.
+   kick.js puts the parts into the header. Without a script they stay unseen in
+   the template element. stay.js keeps the box open from page to page.
 
    The pattern is 64 sixteenths, four bars. An X is a kick. #}
 {% set sdwa5Pattern = 'X...X...X...X...X...X...X...X.X.X...X..XX...X...X...X.......XXXX' %}
@@ -12,8 +10,8 @@
 {% set sdwa5Faders = [
     { name: 'tempo', label: 'sdwa5.kick.tempo'|trans, shown: 'bpm', from: 120, to: 250, value: 175 },
     { name: 'pitch', label: 'sdwa5.kick.pitch'|trans, shown: 'note', from: 0, to: 48, value: 8 },
-    { name: 'distortion', label: 'sdwa5.kick.distortion'|trans, shown: 'distorted', from: 0, to: 100, value: 0 },
-    { name: 'squeeze', label: 'sdwa5.kick.squeeze'|trans, shown: 'squeezed', from: 0, to: 100, value: 0 },
+    { name: 'distortion', label: 'sdwa5.kick.distortion'|trans, shown: 'distorted', from: 0, to: 100, value: 15 },
+    { name: 'squeeze', label: 'sdwa5.kick.squeeze'|trans, shown: 'squeezed', from: 0, to: 100, value: 70 },
 ] %}
 
 {% set sdwa5Choices = [
@@ -26,7 +24,7 @@
         deep: { label: 'sdwa5.kick.deep'|trans },
         hard: { label: 'sdwa5.kick.hard'|trans },
     } },
-    { name: 'wave', label: 'sdwa5.kick.waveform'|trans, value: 'square', options: {
+    { name: 'wave', label: 'sdwa5.kick.waveform'|trans, value: 'sine', options: {
         sine: { label: 'sdwa5.kick.sine'|trans, shape: 'M1 6c3-7 6-7 9 0s6 7 9 0' },
         triangle: { label: 'sdwa5.kick.triangle'|trans, shape: 'M1 6l4.5-5 9 10L19 6' },
         sawtooth: { label: 'sdwa5.kick.sawtooth'|trans, shape: 'M1 6l9-5v10l9-5' },
@@ -108,3 +106,4 @@
 </template>
 
 <script type="module" src="{{ asset('assets/js/kick.js', 'theme') }}"></script>
+<script type="module" src="{{ asset('assets/js/stay.js', 'theme') }}"></script>

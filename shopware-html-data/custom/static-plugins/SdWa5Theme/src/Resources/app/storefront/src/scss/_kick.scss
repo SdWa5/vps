@@ -1,5 +1,5 @@
-// The kicking 5 of the homepage, see layout/kick/kick.html.twig. kick.js puts its
-// parts into the header, so no other page has them.
+// The kicking 5, see layout/kick/kick.html.twig. kick.js puts its parts into the
+// header.
 
 // -------------------------------------------------------------------- Logo
 //
@@ -35,7 +35,15 @@
   border: 1px solid var(--sdwa5-border-immutable);
   border-radius: 50%;
 
-  &:hover,
+  // Only "on" fills it. The mouse still rests on it after the click that turns it off, and a touch screen keeps the
+  // hover of the last tap.
+  @media (hover: hover) {
+    &:hover {
+      color: var(--sdwa5-green-text-immutable);
+      border-color: currentColor;
+    }
+  }
+
   &[aria-pressed='true'] {
     color: var(--sdwa5-on-green-immutable);
     background: var(--sdwa5-green-immutable);

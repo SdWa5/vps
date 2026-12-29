@@ -443,7 +443,7 @@ body:not(.sdwa5-shop-context) {
 
 // Beside a cart the whole donation button fits from 610 px on. Below that only its
 // heart shows, and screen readers still get the label. Beside account and cart
-// the heart fits from 349 px on.
+// the heart fits from 358 px on.
 @media (max-width: 609.98px) {
   body:is(.sdwa5-shop-context, :has(.header-cart-badge)) .header-row .sdwa5-donate-btn__label {
     position: absolute;
@@ -455,7 +455,7 @@ body:not(.sdwa5-shop-context) {
   }
 }
 
-@media (max-width: 348.98px) {
+@media (max-width: 357.98px) {
   .sdwa5-shop-context .sdwa5-header__donate {
     display: none;
   }

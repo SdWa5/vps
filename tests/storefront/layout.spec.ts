@@ -117,7 +117,7 @@ for (const [path, cart] of [
       await page.setViewportSize({ width, height: 844 });
       const seen = await page.locator('.header-row').evaluate((row) => {
         const box = (part: Element) => part.getBoundingClientRect();
-        // The homepage has the speaker of the kick at the corner of the logo.
+        // The speaker of the kick stands at the corner of the logo.
         const left = [...row.querySelectorAll('.header-logo-main :is(img, button)')].map((part) => box(part).right);
         return {
           height: box(row).height,

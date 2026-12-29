@@ -121,6 +121,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.147.0] - 2026-12-29
+
+### Added
+
+- SdWa5Theme 1.9.0: the 5 of the logo, its speaker and the box of the kick are on every page but the cart, the checkout
+  and the account
+- SdWa5Theme 1.9.0: on a wide screen the box stays open from page to page and the kick plays on
+- SdWa5Theme 1.9.0: the tab keeps pattern and faders until it closes, only for a visitor who opened the box
+- `tests/storefront/kick.spec.ts`: links followed with the box open, and exchanged pages compared with loaded ones
+- `docs/shopware/TODO.md`: items 23.3 to 23.5, settings of the kick that visitors share, save and rate, the sequencer as
+  an app to install, and a tempo that a visitor taps
+- `docs/shopware/TODO.md`: item 28, a list of products that stays sorted on the way back
+
+### Changed
+
+- SdWa5Theme 1.9.0: the kick starts as a sine wave with 15 % distortion and 70 % pump
+- SdWa5Theme 1.9.0: with account and cart in the header the heart of the donation link is gone below 358 px instead of
+  349 px, because the speaker needs the room
+
+### Fixed
+
+- SdWa5Theme 1.9.0: the speaker beside the logo is filled green only while the sound is on, no longer after a tap or
+  under the mouse
+- SdWa5Theme 1.9.0: the 5 stops together with the sound
+
 ## [1.146.0] - 2026-12-29
 
 ### Changed

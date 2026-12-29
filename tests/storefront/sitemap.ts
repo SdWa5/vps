@@ -32,3 +32,14 @@ export async function sitemapPages(request: APIRequestContext): Promise<string[]
   }
   return pages;
 }
+
+// The path of the first product that can be bought.
+export async function buyableProduct(request: APIRequestContext): Promise<string | undefined> {
+  for (const path of await sitemapPages(request)) {
+    const html = await (await request.get(path)).text();
+    if (html.includes('id="productDetailPageBuyProductForm"') && html.includes('btn-buy')) {
+      return path;
+    }
+  }
+  return undefined;
+}

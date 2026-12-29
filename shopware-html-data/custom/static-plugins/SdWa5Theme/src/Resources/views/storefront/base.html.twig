@@ -51,7 +51,7 @@
 {% block base_body_script %}
     {{ parent() }}
 
-    {% if activeRoute|default('') == 'frontend.home.page' %}
+    {% if not (activeRoute|default('') starts with 'frontend.checkout.' or activeRoute|default('') starts with 'frontend.account.') %}
         {% sw_include '@SdWa5Theme/storefront/layout/kick/kick.html.twig' %}
     {% endif %}
 {% endblock %}

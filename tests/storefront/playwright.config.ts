@@ -58,7 +58,7 @@ projects.push({
   use: { browserName: 'chromium' as const, ...viewports.desktop },
 });
 
-// The kick drum of the homepage.
+// The kick drum beside the logo.
 projects.push({
   name: 'kick',
   testMatch: 'kick.spec.ts',

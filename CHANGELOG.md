@@ -121,6 +121,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.152.0] - 2026-12-30
+
+### Added
+
+- `tools/shopware/sync/docs-and-search.json`: "Speaker Simulator 5" in the menu below "Hardware"
+- `docs/shopware/TODO.md`: item 23.7, MIDI clock and other music software for the step sequencer
+- `docs/shopware/TODO.md`: item 31, the docs and the 3D builder in the first row of the homepage tiles
+
+### Changed
+
+- `Caddyfile`: search engines may list `3d.sdwa5.org`
+- `tools/shopware/sync/docs-and-search.json`: the tile on the homepage leads to `3d.sdwa5.org` and stands right behind
+  the one of the docs
+
+### Removed
+
+- `TODO.md`: item 69, the listing of `3d.sdwa5.org`
+
 ## [1.151.0] - 2026-12-30
 
 ### Changed

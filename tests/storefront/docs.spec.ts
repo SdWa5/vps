@@ -21,11 +21,11 @@ test('an unknown docs page gets the error page of the shop', async ({ page }) =>
 });
 
 for (const [home, docs] of [['/', '/docs/'], ['/de/', '/de/docs/']] as const) {
-  test(`the first tiles on ${home} lead to the docs, Jami and the XDJ-RR modding`, async ({ page }) => {
+  test(`the first tiles on ${home} lead to the docs, the 3D builder, Jami and the XDJ-RR modding`, async ({ page }) => {
     await page.goto(home);
     const first = await page.locator('.sdwa5-tiles .cms-block')
-      .evaluateAll(tiles => tiles.slice(0, 3).map(tile => tile.querySelector('a')?.getAttribute('href')));
-    expect(first).toEqual([docs, 'https://jami.net/download/', `${docs}software/xdj-rr/mods/`]);
+      .evaluateAll(tiles => tiles.slice(0, 4).map(tile => tile.querySelector('a')?.getAttribute('href')));
+    expect(first).toEqual([docs, 'https://3d.sdwa5.org/', 'https://jami.net/download/', `${docs}software/xdj-rr/mods/`]);
   });
 }
 

@@ -165,6 +165,15 @@
        then shows where a package of its own is still worth it
     5. Asked for by the owner on 2026-12-29 for later: a button that a visitor taps in time sets the tempo. (proposal) A
        key does the same, a pause starts a new count, and the result stays between the 120 and 250 bpm of the fader
+    7. Asked for by the owner on 2026-12-30 for later: MIDI clock, and maybe playing together with Ableton Live, FL
+       Studio or other software and hardware. (proposal) In this order:
+       - The box saves the pattern as a MIDI file and the kick as a WAV file. Every such program opens both, and no
+         browser has to allow anything
+       - The box sends the MIDI clock and follows one, through the
+         [Web MIDI API](https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API). The engines of Chrome and Firefox
+         know it, the one of Safari does not (2026-12-30). A program on the same computer needs a virtual MIDI port
+       - [Ableton Link](https://www.ableton.com/en/link/) keeps the tempo of several devices in one network. A page
+         cannot speak to that network itself, so this waits for the app of 23.4
 24. **Entries of their own for Instagram, maybe Snapchat and Facebook** in the [share links](theme.md#share-links), asked
     for by the owner on 2026-12-28 for later. All of them fit behind "More" without a script of these companies
     - Snapchat documents a plain link for its website, `https://www.snapchat.com/share?link=` and the encoded address
@@ -200,3 +209,7 @@
     `<iframe>`. [Speaker Simulator 5](https://3d.sdwa5.org) has an address of its own, and the `Caddyfile` forbids the
     frame on both sides, with `frame-ancestors` there and `frame-src` here. (proposal) A page of the shop holds it below
     the header, and a link beside it opens the builder alone, which leaves it more room on a phone
+31. (proposal) **The docs and the 3D builder share the first row of the homepage tiles**. The owner asked on 2026-12-30
+    for the builder right behind the docs. The theme gives a tile with a picture a whole row, so "Docs & Build Plans"
+    stands alone above it from 768 px on. Two thirds of a row for that tile let both share the first one, which needs a
+    release of the theme

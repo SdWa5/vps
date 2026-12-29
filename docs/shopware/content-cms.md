@@ -161,6 +161,7 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | Docs               | /docs/                   | none, a link to the [docs](../docs-site.md)               |
 | ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
+| ↳ Speaker Simulator 5 | https://3d.sdwa5.org/ | none, a link to the [3D builder](../docs-site.md#speaker-simulator-5) |
 | Events             | /Events/                 | Events, with a link to the free tekno calendar of Jiří Petrák (bilingual) |
 | ↳ Event Inquiry    | /Events/Event-Inquiry/   | Contact form + what-to-include checklist (bilingual)      |
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |
@@ -172,12 +173,12 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 The order and the place of an entry are data in
 [`tools/shopware/sync/main-menu.json`](../../tools/shopware/sync/main-menu.json), a chain of `afterCategoryId`. The
 file also turns off the core's entry "Home", because the logo leads there. The address of a page follows its place, and
-Shopware redirects the old one. In English the eight entries fill the row at 992 px, its narrowest width, but for 31 px.
+Shopware redirects the old one. In English the eight entries fill the row at 992 px, its narrowest width, but for 13 px.
 
 CMS page names carry no "page" suffix (renamed "Music / Mixes page" → "Music / Mixes", "Booking & Contact page" →
-"Booking & Contact"). Homepage has link tiles: Docs & Build Plans, Jami, XDJ-RR Modding, About, Events, Merch, Music /
-Mixes, Hardware and Speaker Simulator 5. Their order is the position of their blocks in
-[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). The last one is the
+"Booking & Contact"). Homepage has link tiles: Docs & Build Plans, Speaker Simulator 5, Jami, XDJ-RR Modding, About,
+Events, Merch, Music / Mixes and Hardware. Their order is the position of their blocks in
+[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). The second one is the
 core's block `image-text`, a picture beside a text, and [the theme](theme.md#homepage-hero-and-tiles) gives it a row of
 its own. The alternative text of its picture stands in the same file.
 

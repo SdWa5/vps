@@ -170,10 +170,9 @@ docs_rules() {
     grep -qF 'redir /dsp/protocol.md /docs/software/dsp-editor/protocol/ 301' <<<"$block"
 }
 
-@test "3d.sdwa5.org is served from its built pages, asks search engines to stay away and loads nothing from elsewhere" {
+@test "3d.sdwa5.org is served from its built pages and loads nothing from elsewhere" {
     local block
     block="$(site_block 3d.sdwa5.org)"
-    grep -qE '^\s+header X-Robots-Tag noindex$' <<<"$block"
     grep -qE '^\s+header Cache-Control no-cache$' <<<"$block"
     grep -qE '^\s+header X-Content-Type-Options nosniff$' <<<"$block"
     grep -qFx "    header Content-Security-Policy \"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'\"" <<<"$block"

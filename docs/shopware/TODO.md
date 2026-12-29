@@ -170,3 +170,8 @@
     version. So `update.sh live` would remove the previous release from the workstation and keep the test image. Seen on
     2026-12-28 and avoided by removing the test image first. Count only tags that begin with a digit, with a case in
     `tests/shopware-update.bats`
+27. (proposal) **`tools/shopware/sync.sh` names every setting that a write removes**. The dry run compares only the fields that
+    the file names, but Shopware replaces a JSON field such as `config` of a slot as a whole. A setting that somebody
+    added in the administration, such as `minHeight` of a picture, would go without a line in the dry run, and `--undo`
+    would not hold it either. Shown on 2026-12-29 with invented data. No such setting is known in the shop. For a JSON
+    field compare and save the whole object, with a case in the Bats tests

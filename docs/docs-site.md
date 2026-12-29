@@ -56,9 +56,8 @@ page works is in the [README of `SdWa5/3d`](https://github.com/SdWa5/3d#speaker-
 The checkout in `docs-src/3d` follows the current web commit. Check its size
 with `du -sh /opt/docker/docs-src/3d` during maintenance.
 
-Search engines are asked to leave it out for now. To let them list it, delete
-`header X-Robots-Tag noindex` in its block of the `Caddyfile` with the check for
-it in `tests/caddyfile.bats`, and link the page.
+The menu of the shop links the page below Hardware ([content-cms.md](shopware/content-cms.md#navigation--cms-pages)), and
+so does the tile on its home page.
 
 ## Search engines
 

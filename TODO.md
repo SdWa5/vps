@@ -649,9 +649,6 @@ Items marked `(internal)` are tracked outside this repository.
     with the two slowest files cut into three and four groups, the whole suite took ca. 2 minutes on a workstation
     1. `bats --jobs`, which needs GNU `parallel` in the image
     2. a check that every relative link in a tracked Markdown file has a target, as `docs.yml` of `SdWa5/docs` has one
-69. **let search engines list `3d.sdwa5.org`** (owner). Speaker Simulator 5, the 3D builder of
-    [`SdWa5/3d`](https://github.com/SdWa5/3d#speaker-simulator-5), asks them to stay away for now. What to change is
-    in [docs/docs-site.md](docs/docs-site.md#speaker-simulator-5)
 70. (proposal) **leave the raw files of the other running databases out of restic**. `shopware-db-data/`,
     `paperless-home-mariadb-data/` and `paperless-sdwa5-mariadb-data/` hold 1.2 GiB (measured 2026-12-25), which restic
     copies while the servers write. The ERP's raw files are left out already ([docs/backup.md](docs/backup.md))

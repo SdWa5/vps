@@ -166,10 +166,12 @@
     5. Asked for by the owner on 2026-12-29 for later: a button that a visitor taps in time sets the tempo. (proposal) A
        key does the same, a pause starts a new count, and the result stays between the 120 and 250 bpm of the fader
     6. Asked for by the owner on 2026-12-29: the sound plays on while a visitor goes through the site. On a screen from
-       992 px on it does since theme 1.9.0, on a phone the next page ends it. (proposal) On a phone the box folds into a
-       small bar with the speaker as its stop button when a link is followed, and `assets/js/stay.js` exchanges the page
-       there as well. It leaves phones out so far because the open box covers half of the page. To try on real phones:
-       whether the sound survives a locked screen and a change of app
+       992 px on it does since theme 1.9.0, on a phone the next page ends it. On a phone the box closes when a link is
+       followed, the sound goes on, and the speaker in the header stays green and stops it, without a bar of its own
+       (owner, 2026-12-29). The header is sticky, so the speaker stays in reach. (proposal) `assets/js/stay.js` exchanges
+       the page there as well, and `toggle()` in `kick.js` learns the state "sound on, box closed", because today one
+       click opens and plays and the next one closes and stops. The click after the stop opens the box again. To try on
+       real phones: whether the sound survives a locked screen and a change of app
 24. **Entries of their own for Instagram, maybe Snapchat and Facebook** in the [share links](theme.md#share-links), asked
     for by the owner on 2026-12-28 for later. All of them fit behind "More" without a script of these companies
     - Snapchat documents a plain link for its website, `https://www.snapchat.com/share?link=` and the encoded address

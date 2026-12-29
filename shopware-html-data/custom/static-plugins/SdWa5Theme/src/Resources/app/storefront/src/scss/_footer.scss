@@ -1,4 +1,4 @@
-// Footer, donation line and share links.
+// Footer and donation line.
 
 // ----------------------------------------------------------------- Footer
 //
@@ -191,89 +191,4 @@ body .footer-copyright {
 .sdwa5-donate-line__link {
   margin-left: 0.25rem;
   font-weight: 600;
-}
-
-// ------------------------------------------------------------ Share links
-//
-// Bar: vertical at the right edge from 992 px. Not below, where it would sit on
-// the scroll-up button and take space a phone screen needs. z-index 700 is the
-// scroll-up button's level, below the sticky header.
-// Row: a plain row at the end of the main content below 992 px.
-
-.sdwa5-share {
-  font-family: var(--sdwa5-font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.sdwa5-share__label {
-  color: var(--sdwa5-muted-immutable);
-}
-
-.sdwa5-share__link {
-  text-decoration: none;
-}
-
-.sdwa5-share--bar {
-  display: none;
-}
-
-@media (min-width: 992px) {
-  .sdwa5-share--bar {
-    position: fixed;
-    top: 50%;
-    right: 0;
-    z-index: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
-    padding: 1.25rem 0.5rem;
-    transform: translateY(-50%);
-    background: var(--sdwa5-share-bg-immutable);
-    border: 1px solid var(--sdwa5-border-immutable);
-    border-right: 0;
-    border-radius: 2px 0 0 2px;
-
-    // writing-mode instead of rotate, so the box follows the turned text.
-    .sdwa5-share__label,
-    .sdwa5-share__link {
-      writing-mode: vertical-rl;
-    }
-
-    .sdwa5-share__label {
-      padding-bottom: 0.25rem;
-      border-bottom: 1px solid var(--sdwa5-border-immutable);
-    }
-  }
-}
-
-// Between 992 and 1400 px the container runs edge to edge, and the fixed bar
-// covered up to 18 px of the content and the footer, measured at 1024 and
-// 1280 px. From 1400 px the container's own margin is wider than the bar.
-// The hero image is no content the bar can hide, so it keeps running to the
-// edge under the bar as it does from 1400 px, instead of stopping 36 px short.
-@media (min-width: 992px) and (max-width: 1399.98px) {
-  body:has(.sdwa5-share--bar) {
-    .content-main,
-    .footer-main {
-      padding-right: 2.25rem;
-    }
-
-    .cms-section.sdwa5-hero {
-      margin-right: -2.25rem;
-    }
-  }
-}
-
-.sdwa5-share--row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1.25rem;
-  margin: 2rem 0 1rem;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--sdwa5-border-immutable);
 }

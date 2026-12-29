@@ -19,15 +19,20 @@ replaces the Shopware default Storefront theme, whose stored config stays as the
 | `…/_fonts.scss`, `_base-elements.scss` | fonts, body, headings, links, buttons, badges, tables, offcanvas |
 | `…/_header.scss` | sticky glass header, logo, donation button, shop context |
 | `…/_hero.scss` | homepage hero crop, hero text, link tiles |
-| `…/_footer.scss` | footer, donation line, share bar |
+| `…/_footer.scss` | footer, donation line |
+| `…/_share.scss`, `_kick.scss` | [share links](#share-links), [the kicking 5](#the-kicking-5) |
 | `…/_donation.scss` | donation price box on the product page, card line, cart note |
 | `…/_pages.scss`, `_docs.scss` | cards of the listing, thumbnails of a product, error and maintenance page; cards and headings of the docs |
-| `app/storefront/src/assets/` | fonts with their OFL licence, both logos in `logo/`, the drawings in `art/` and `illustration/` |
+| `app/storefront/src/assets/` | fonts with their OFL licence, the logos in `logo/`, the scripts in `js/`, the drawings in `art/` and `illustration/` |
 | `views/storefront/` | Twig overrides, each block calls `parent()` unless it replaces it on purpose |
+| `views/storefront/layout/share/`, `layout/kick/` | the markup of the share links and of the kicking 5 |
 | `views/storefront/component/product/card/` | listing cards without empty boxes, see [Product cards](#product-cards) |
 | `views/storefront/component/sdwa5/` | the donation price and the donation note, see [Merch as a donation](#merch-as-a-donation) |
 | `views/storefront/page/docs/`, `config/` | the frame of the docs, with `src/Controller/DocsController.php`, see [Docs](#docs) |
 | `snippet/{en_GB,de_DE}/` | every text the theme adds, under `sdwa5.*` |
+
+The scripts in `js/` are modules, which the templates load with `asset('assets/js/….js', 'theme')`. The theme adds
+nothing to the bundle of the storefront.
 
 The theme config merges in this order, measured in Shopware's `DatabaseConfigLoader`: the Storefront
 theme's `theme.json` and its stored admin values, then this theme's `theme.json` and its stored values.
@@ -71,6 +76,7 @@ rule on `body` in `_base-elements.scss` gives those two variables the tokens.
 | `red-text` | `#c41c18` | `#ff4f4a` | links, tile and share links, outline buttons, paging, hero slogan |
 | `on-green` / `on-red` | `#0a0a0f` / `#ffffff` | the same | text on a green or red fill |
 | `glass`, `share-bg`, `logo-shadow` | alpha colours | alpha colours | sticky header, share bar, logo halo |
+| `backdrop`, `five-glow` | alpha colours | alpha colours | page behind the opened "More" on a phone, halo of the green 5 |
 | `close-filter` | `none` | `invert(1)` | the cross of the core's close buttons, which is a black picture |
 | `dark-only`, `light-only` | `none`, `block` | `block`, `none` | which of [two pictures](content-cms.md#pictures-in-the-texts) shows |
 | `ink` | `#0a0a0f` | `#cfc8ba` | uneven lines below the header, above the footer |
@@ -177,6 +183,9 @@ own and nothing in it is traced or copied.
   the offcanvas menu there and language and currency are in the offcanvas as well. The navigation row
   is hidden too, because below 992 px it holds only the collapsed navbar's padding and border, and the
   burger opens the offcanvas menu instead.
+- **On a phone the header keeps one row**, from a width of 320 px on. Below 390 px the logo shrinks to 87×36 px, and
+  below 356 px the donation button loses its heart. Beside a cart the button is only its heart below 610 px, and beside
+  account and cart it is gone below 349 px. The offcanvas menu and the footer still have the link.
 - **The navigation flyout** spaces its rows of categories with a row gap. The core uses a bottom margin
   on each column, which left 30 px of empty space below the last row.
 - **The logo** is `assets/logo/sdwa5-logo.webp`, 213×88 px shown at 107×44 px, built from the live
@@ -192,6 +201,14 @@ own and nothing in it is traced or copied.
 
   If the graffiti logo does not convince at this size, a text wordmark is the fallback, filed in
   [TODO.md](TODO.md).
+
+  `sdwa5-logo-five.webp` is the green 5 that lies on the logo [while it kicks](#the-kicking-5). It is cut out of the
+  finished logo, so a new logo needs a new one. The script needs NumPy, Pillow and SciPy:
+
+  ```bash
+  tools/shopware/theme-art/five.py sdwa5-logo.webp five.png
+  magick five.png -strip -quality 90 -define webp:alpha-quality=95 -define webp:method=6 sdwa5-logo-five.webp
+  ```
 
 ### Shop context
 
@@ -264,10 +281,23 @@ see [content-cms.md](content-cms.md#editing-text-slots).
 
 ## Share links
 
-Every page except checkout and account carries plain links to share it on WhatsApp, Telegram and by
-e-mail. There is no JavaScript and no third-party script, so nothing loads before a click. From 992 px
-they form a vertical bar fixed at the right edge of the screen. Below that they form a row at the end
-of the main content. Between 992 and 1400 px the content and the footer get right padding, because the
+Every page except checkout and account carries links to share it. Jami, WhatsApp and e-mail stand open. "More" holds
+Telegram and "Copy link", and on a phone also "Instagram and other apps". WhatsApp, Telegram and e-mail are plain links,
+and no script of another company loads.
+
+No app of Jami opens a link that shares a text, read in their source on 2026-12-28, and Instagram documents none for web
+pages. On a phone both stand in the share sheet (`navigator.share`), so their entries open it. No share sheet of a
+computer lists Jami. There a click copies the address, and a note says where to paste it and where to get Jami. A browser
+that lets no page copy shows the address in a dialog instead. The entries that need `assets/js/share.js` are hidden until
+it has run. "More" and the note are popovers, which open without a script. A browser without them, such as Firefox before
+125, shows only the open entries.
+
+From 992 px the links form a vertical bar fixed at the right edge of the screen. It lies over the homepage picture, so its
+ground lets only 8 % through. Its links reach a contrast of at least 4.87:1 on the whole homepage in both modes, measured
+on 2026-12-29. Below 992 px they form a row at the end of the main content. The row hangs on the block `base_main`,
+because the pages of the CMS, the products and the docs replace `base_main_inner` with their own content.
+
+Between 992 and 1400 px the content and the footer get right padding, because the
 container runs edge to edge there and the bar covered up to 18 px of it. The homepage hero image is
 exempt and runs to the edge under the bar, as it does from 1400 px.
 
@@ -307,6 +337,31 @@ block row keeps the -20 px gutter margins. `_base-elements.scss` zeroes those ma
 gallery's thumbnail arrows inside their column, because otherwise the page scrolls sideways on phones
 and tablets.
 
+## The kicking 5
+
+On the homepage the 5 of the header logo kicks like the bass drum of a free tekno set. A green 5 lies exactly above the
+red one and shows only while it kicks. The headline swells by 6 % with it.
+
+- **It kicks for three bars** when the page opens, and again as long as the mouse rests on the logo. With
+  `prefers-reduced-motion` both stand still.
+- **The speaker beside the logo** turns the sound on and opens a box below the header. In it a visitor changes the
+  pattern of 64 sixteenths, the tempo from 120 to 250 bpm, the pitch from C0 to C4, the sound and the wave, adds
+  distortion or squeezes the kick. The pattern repeats until the speaker is pressed again. It starts with the kick the
+  owner set on 2026-12-28, 175 bpm and a square wave on G#0 (26 Hz).
+- **The parts come with the homepage** in a `<template>`, and `assets/js/kick.js` puts them into the header. The header is
+  one cached answer for all pages and does not know on which one it stands.
+- **The browser makes the sound itself**, so no file loads. While it is on, its clock leads the picture, because a timer is
+  not exact enough for a rhythm.
+- **Flashing.** A roll has more than three kicks a second.
+  [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html) allows that only on a
+  small area, a quarter of 341 × 256 CSS pixels. The whole logo has 107 × 44, and the swelling headline changes at most two
+  thirds of that area, measured at 412, 768 and 1440 px.
+- **Moving.** [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) asks for a way to stop what
+  moves for more than five seconds. Three bars and the kick they land on take 4.5 seconds at 175 bpm, so a tempo below 158
+  as the default needs a shorter opening.
+- **The headline is as wide as its box**, and the core lets a text scroll that gets wider than its box. `_hero.scss` lets
+  the box show what sticks out and cuts it off at the section, so the page does not get wider either.
+
 ## Not ported from Chimo Diazz
 
 These parts of `ChimodiazzTheme` are Chimo Diazz content rather than design, so they stayed behind:
@@ -333,7 +388,9 @@ The theme is a composer path package. `shopware-html-data/composer.json` require
 `custom/static-plugins/SdWa5Theme`, see [plugins.md](plugins.md). Since SEC-31 the theme ships inside
 the shop image. A change needs a version bump in the places the tests compare. Once it is on `main`,
 `tools/shopware/update.sh prepare --rebuild` builds it and shows it on the mirror, and `live` deploys it,
-see [image.md#updates](image.md#updates). The deployment helper runs `plugin:update` for the raised version and compiles the theme synchronously, so
+see [image.md#updates](image.md#updates). While the theme is still being written,
+[`tools/shopware/dev-instance.sh theme`](image.md#mirror) shows it on a running mirror within seconds and without a new
+image. The deployment helper runs `plugin:update` for the raised version and compiles the theme synchronously, so
 no manual `theme:compile` or FPM reload is left. The deploy marker `<meta name="sdwa5:theme" content="…">`
 in every page head shows which version is live. Afterwards `tests/storefront/run.sh` checks the
 rendered header, offcanvas and tile layout against the live shop, see the Tests section of the
@@ -389,6 +446,7 @@ plugin author, for the global decoration, or to Shopware, for the fragile valida
 - every `sdwa5.*` snippet a template uses exists in both languages
 - the plugin version, the root require, the lock and the meta marker agree
 - the views order, the fonts with their licence, and the logo file
+- every script a template loads ships, the green 5 has the canvas of the logo, and the pattern of the kick has four bars
 - every drawing a rule names ships, is the one its script draws and refers to nothing outside itself
 - colour literals only in `_tokens.scss`, equal light and dark token sets, dark blocks with tokens only
 - the donation copy, its label, its default URL and `rel` on every external link
@@ -401,6 +459,15 @@ colour and no override, and the contrast of every text, see [Colours](#colours-a
 
 `tests/storefront/look.spec.ts` checks in the browser that drawings and headline font arrive, that the docs get the
 frames and that the error page shows the figure.
+
+`tests/storefront/share.spec.ts` asks each kind of page for its share links and presses the entries that need a script, as
+a computer, as a phone and without JavaScript.
+
+`tests/storefront/kick.spec.ts` reads the rhythm of the 5 and of the headline on a clock that it moves on itself, and
+works the box with speaker, faders and reset.
+
+`tests/storefront/layout.spec.ts` measures the header at every width of a phone from 320 px on, with an empty and a filled
+cart.
 
 `tests/shopware-homepage-sections.bats` covers the sections script, including that the classes it sets
 are the ones `_hero.scss` styles.

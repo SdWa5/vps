@@ -23,8 +23,11 @@
 {# Mobile share row, at the end of the main content.
 
    It is not in the off-canvas menu, as it is on chimodiazz, because that menu
-   is part of the ESI header and its links would always share the site root. #}
-{% block base_main_inner %}
+   is part of the ESI header and its links would always share the site root.
+
+   It hangs on base_main and not on base_main_inner, because the pages of the
+   CMS, the products and the docs fill the inner block with their own content. #}
+{% block base_main %}
     {{ parent() }}
 
     {% if not (activeRoute|default('') starts with 'frontend.checkout.' or activeRoute|default('') starts with 'frontend.account.') %}
@@ -41,5 +44,14 @@
 
     {% if not (activeRoute|default('') starts with 'frontend.checkout.' or activeRoute|default('') starts with 'frontend.account.') %}
         {% sw_include '@SdWa5Theme/storefront/layout/share/share-links.html.twig' with { sdwa5ShareVariant: 'bar' } %}
+        <script type="module" src="{{ asset('assets/js/share.js', 'theme') }}"></script>
+    {% endif %}
+{% endblock %}
+
+{% block base_body_script %}
+    {{ parent() }}
+
+    {% if activeRoute|default('') == 'frontend.home.page' %}
+        {% sw_include '@SdWa5Theme/storefront/layout/kick/kick.html.twig' %}
     {% endif %}
 {% endblock %}

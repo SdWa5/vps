@@ -12,7 +12,33 @@
     "share": {
       "label": "Teilen",
       "email": "E-Mail",
-      "text": "SdWa5 ist ein Free-Tekno-Soundsystem aus Österreich."
+      "text": "SdWa5 ist ein Free-Tekno-Soundsystem aus Österreich.",
+      "more": "Mehr",
+      "copy": "Link kopieren",
+      "copied": "Link kopiert",
+      "apps": "Instagram und andere Apps",
+      "paste": "Link kopiert. Füg ihn in Jami, Instagram oder einen anderen Chat ein.",
+      "getJami": "Jami holen"
+    },
+    "kick": {
+      "switch": "Kickdrum mit Ton",
+      "step": "Takt %bar%, Schritt %step%",
+      "tempo": "Tempo",
+      "pitch": "Tonhöhe",
+      "distortion": "Verzerrung",
+      "squeeze": "Quetschen",
+      "pump": "Pumpen",
+      "press": "Pressen",
+      "filter": "Filter",
+      "sound": "Klang",
+      "deep": "Tief",
+      "hard": "Hart",
+      "waveform": "Wellenform",
+      "sine": "Sinus",
+      "triangle": "Dreieck",
+      "sawtooth": "Sägezahn",
+      "square": "Rechteck",
+      "reset": "Reset"
     },
     "donation": {
       "title": "Freiwillige Spende",

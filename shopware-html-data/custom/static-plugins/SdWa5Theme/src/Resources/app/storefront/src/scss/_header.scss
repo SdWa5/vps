@@ -77,11 +77,17 @@
 // Burger, logo and actions have to share one line on a phone. Measured at
 // 390 px with the default gutters, the three came to 407 px and the actions
 // wrapped below the logo. The empty columns of hidden actions still take a
-// column gap, so the gap goes too. Below 380 px the logo shrinks as well, which
-// keeps a 320 px screen on one line.
+// column gap, so the gap goes too. The burger moves out until its lines stand as
+// far from the edge as the donation button on the other side. Below 390 px the
+// logo shrinks, and below 356 px the donation button loses its heart, which keeps
+// a 320 px screen on one line. With a cart in the header, see "Shop context".
 @media (max-width: 575.98px) {
   .header-row {
     --bs-gutter-x: 0.5rem;
+  }
+
+  .header-row > .sdwa5-header__burger {
+    margin-left: -15px;
   }
 
   // Prefixed, because the unprefixed rule further down would win otherwise.
@@ -90,7 +96,7 @@
   }
 }
 
-@media (max-width: 379.98px) {
+@media (max-width: 389.98px) {
   .header-row .sdwa5-logo {
     width: 87px;
     height: 36px;
@@ -98,6 +104,17 @@
 
   .header-row .sdwa5-donate-btn {
     max-width: 7.5rem;
+  }
+}
+
+@media (max-width: 355.98px) {
+  body:not(.sdwa5-shop-context, :has(.header-cart-badge)) .header-row .sdwa5-donate-btn {
+    width: min-content;
+    letter-spacing: 0;
+
+    .icon {
+      display: none;
+    }
   }
 }
 
@@ -421,5 +438,25 @@ body:not(.sdwa5-shop-context) {
   .header-actions-col > .row > :has(> .account-menu),
   .header-actions-col > .row > :has(> .header-cart:not(:has(.header-cart-badge))) {
     display: none !important;
+  }
+}
+
+// Beside a cart the whole donation button fits from 610 px on. Below that only its
+// heart shows, and screen readers still get the label. Beside account and cart
+// the heart fits from 349 px on.
+@media (max-width: 609.98px) {
+  body:is(.sdwa5-shop-context, :has(.header-cart-badge)) .header-row .sdwa5-donate-btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 348.98px) {
+  .sdwa5-shop-context .sdwa5-header__donate {
+    display: none;
   }
 }

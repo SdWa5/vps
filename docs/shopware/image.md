@@ -256,6 +256,7 @@ tools/shopware/dev-instance.sh fetch      # read the data and the archive over s
 tools/shopware/dev-instance.sh restore    # rebuild the mirror
 tools/shopware/dev-instance.sh up|down|status
 tools/shopware/dev-instance.sh console ARGS
+tools/shopware/dev-instance.sh theme      # show the theme of this checkout, until the next up or restore
 tools/shopware/dev-instance.sh purge      # remove volumes and fetched copies
 ```
 

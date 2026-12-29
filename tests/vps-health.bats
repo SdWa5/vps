@@ -344,9 +344,9 @@ Container started." health
 # The built-in HEALTH_URLS default is the whole watch list, because an override
 # in .env has to repeat every existing entry and silently stops watching the
 # ones it forgets. These two assertions make a dropped entry fail here instead.
-@test "the built-in endpoint list covers all seven public sites, the docs with both their sources" {
+@test "the built-in endpoint list covers every public site, the docs with both their sources" {
     health --dry-run
-    [[ "$output" == *"All 8 public endpoints return 200"* ]]
+    [[ "$output" == *"All 9 public endpoints return 200"* ]]
 }
 
 @test "a failing chimodiazz subdomain is named in the mail" {

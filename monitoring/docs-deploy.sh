@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Pulls the pages of sdwa5.org/docs/ from public repositories, which need no
-# deploy key. A push deployment would require the VPS SSH key that TODO.md
+# Pulls the pages of sdwa5.org/docs/ and 3d.sdwa5.org from public repositories, which
+# need no deploy key. A push deployment would require the VPS SSH key that TODO.md
 # item 1 is blocked on, so this job pulls over HTTPS.
 #
 # Runs every five minutes from /etc/cron.d/docs-deploy. This script takes the
@@ -20,6 +20,7 @@ export GIT_TERMINAL_PROMPT=0
 SOURCES=(
     "dsp SdWa5/dsp main docs"
     "web SdWa5/docs web public"
+    "3d SdWa5/3d web public"
 )
 SRC_ROOT="${DOCS_SRC_ROOT:-/opt/docker/docs-src}"
 LOCK_FILE="${DOCS_DEPLOY_LOCK:-/run/lock/docs-deploy.lock}"
@@ -27,7 +28,7 @@ FETCH_GRACE="${DOCS_FETCH_GRACE:-900}"
 
 usage() {
     cat <<'USAGE'
-docs-deploy.sh              clone or update the public repositories behind sdwa5.org/docs/
+docs-deploy.sh              clone or update the public repositories behind sdwa5.org/docs/ and 3d.sdwa5.org
 docs-deploy.sh --dry-run    report what would happen without fetching or writing
 docs-deploy.sh --help       show this help
 USAGE

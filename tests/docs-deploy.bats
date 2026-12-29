@@ -11,7 +11,7 @@ setup() {
     export STUB_GIT_REMOTE="$STUB_GIT_LOCAL"
 
     # Extend the shared Git stub with the initial checkout commands. A fault that a test asks for hits only the
-    # checkout of SdWa5/dsp, which comes first, so every test also shows what the second source does meanwhile.
+    # checkout of SdWa5/dsp, which comes first, so every test also shows what the other sources do meanwhile.
     local stub_dir="$BATS_TEST_TMPDIR/bin"
     mkdir -p "$stub_dir"
     cat > "$stub_dir/git" <<'STUB'
@@ -49,7 +49,7 @@ docs_deploy() {
 }
 
 existing_checkouts() {
-    mkdir -p "$DOCS_SRC_ROOT/dsp/.git" "$DOCS_SRC_ROOT/web/.git"
+    mkdir -p "$DOCS_SRC_ROOT/dsp/.git" "$DOCS_SRC_ROOT/web/.git" "$DOCS_SRC_ROOT/3d/.git"
 }
 
 @test "missing checkouts clone one public branch each and select its folder" {
@@ -64,6 +64,7 @@ existing_checkouts() {
     done <<'SOURCES'
 dsp dsp main docs
 web docs web public
+3d 3d web public
 SOURCES
     [ "$(mail_count)" -eq 0 ]
 }
@@ -75,6 +76,7 @@ SOURCES
     [ -z "$output" ]
     grep -q '/dsp fetch --quiet --prune origin main$' "$STUB_GIT_LOG"
     grep -q '/web fetch --quiet --prune origin web$' "$STUB_GIT_LOG"
+    grep -q '/3d fetch --quiet --prune origin web$' "$STUB_GIT_LOG"
     ! grep -q 'reset --hard' "$STUB_GIT_LOG" || false
     [ "$(mail_count)" -eq 0 ]
 }
@@ -137,7 +139,7 @@ SOURCES
 @test "an unreachable remote leaves no partial checkout and clone can retry" {
     FAKE_NOW=1000000 STUB_CLONE_FAIL=1 docs_deploy
     [ "$status" -eq 1 ]
-    [ "$(ls -A "$DOCS_SRC_ROOT")" = web ]
+    [ "$(ls -A "$DOCS_SRC_ROOT")" = $'3d\nweb' ]
     [ "$(mail_count)" -eq 0 ]
     FAKE_NOW=1000900 STUB_CLONE_FAIL=1 docs_deploy
     [ "$status" -eq 1 ]
@@ -152,7 +154,7 @@ SOURCES
 @test "dry run on absent checkouts does not call Git or write" {
     docs_deploy --dry-run
     [ "$status" -eq 0 ]
-    [ "$(grep -c 'Would clone:' <<<"$output")" -eq 2 ]
+    [ "$(grep -c 'Would clone:' <<<"$output")" -eq 3 ]
     [ ! -s "$STUB_GIT_LOG" ]
     [ ! -e "$DOCS_SRC_ROOT" ]
     [ ! -e "$DOCS_DEPLOY_LOCK" ]

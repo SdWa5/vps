@@ -45,6 +45,21 @@ The title and the description of a page weigh most, so they name it in the words
 a visitor types. The docs are English, and the German search finds their main
 pages by the sentences in `german` of `scripts/site/catalog.mjs`.
 
+## Speaker Simulator 5
+
+[`web.yml`](https://github.com/SdWa5/3d/blob/main/.github/workflows/web.yml) of
+`SdWa5/3d` builds the 3D builder at `3d.sdwa5.org` on each change of its code, devices or
+scenes and puts it on that repository's branch `web`, which the job below pulls. The
+project's PHP runs in the visitor's browser, so this host only serves files. How the
+page works is in the [README of `SdWa5/3d`](https://github.com/SdWa5/3d#speaker-simulator-5).
+
+The checkout in `docs-src/3d` follows the current web commit. Check its size
+with `du -sh /opt/docker/docs-src/3d` during maintenance.
+
+Search engines are asked to leave it out for now. To let them list it, delete
+`header X-Robots-Tag noindex` in its block of the `Caddyfile` with the check for
+it in `tests/caddyfile.bats`, and link the page.
+
 ## Search engines
 
 Search engines may list every page that does not ask them not to. The hall and
@@ -94,7 +109,7 @@ would refuse them.
 On the VPS as root, update the checkout, prepare the document root and run
 the first pull of every source. The ignored `docs-src/` directory grants access to the
 `caddy` group while keeping “other” bits clear for the sandbox check. The container
-gets the two folders in it, which everyone may read.
+gets the three folders in it, which everyone may read.
 
 ```bash
 cd /opt/docker
@@ -103,6 +118,7 @@ install -d -m 0750 -o root -g caddy /opt/docker/docs-src
 /opt/docker/monitoring/docs-deploy.sh
 runuser -u caddy -- test -r /opt/docker/docs-src/dsp/docs/overview.html
 runuser -u caddy -- test -r /opt/docker/docs-src/web/public/index.html
+runuser -u caddy -- test -r /opt/docker/docs-src/3d/public/index.html
 ```
 
 Install the [Caddyfile](caddy.md#caddyfile), and the job that pulls every five minutes:

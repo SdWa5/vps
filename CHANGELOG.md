@@ -122,6 +122,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.149.0] - 2026-12-29
+
+### Added
+
+- `Caddyfile`, `tools/dns/dnsconfig.js`: `3d.sdwa5.org` serves Speaker Simulator 5, the 3D builder of
+  `SdWa5/3d`, as static files, for now with `noindex`
+- `monitoring/docs-deploy.sh`: pulls the branch `web` of `SdWa5/3d`
+- `monitoring/vps-health.sh`, `monitoring/security-recheck.sh`: check the new site
+- `docs/docs-site.md`: where the builder comes from
+
+### Changed
+
+- `TODO.md`: item 69 keeps only the listing in search engines
+
 ## [1.148.0] - 2026-12-29
 
 ### Changed

@@ -1,0 +1,110 @@
+{# The kicking 5 of the homepage: a green 5 for the logo, a speaker beside it and
+   the box in which a visitor plays the kick drum, see docs/shopware/theme.md.
+
+   The header is an ESI sub-request that is cached once for all pages and never
+   knows which one asks for it. So its new parts come with the homepage itself,
+   and kick.js puts them into the header. Without a script they stay unseen in
+   the template element.
+
+   The pattern is 64 sixteenths, four bars. An X is a kick. #}
+{% set sdwa5Pattern = 'X...X...X...X...X...X...X...X.X.X...X..XX...X...X...X.......XXXX' %}
+
+{% set sdwa5Faders = [
+    { name: 'tempo', label: 'sdwa5.kick.tempo'|trans, shown: 'bpm', from: 120, to: 250, value: 175 },
+    { name: 'pitch', label: 'sdwa5.kick.pitch'|trans, shown: 'note', from: 0, to: 48, value: 8 },
+    { name: 'distortion', label: 'sdwa5.kick.distortion'|trans, shown: 'distorted', from: 0, to: 100, value: 0 },
+    { name: 'squeeze', label: 'sdwa5.kick.squeeze'|trans, shown: 'squeezed', from: 0, to: 100, value: 0 },
+] %}
+
+{% set sdwa5Choices = [
+    { name: 'way', label: 'sdwa5.kick.squeeze'|trans, value: 'pump', options: {
+        pump: { label: 'sdwa5.kick.pump'|trans },
+        press: { label: 'sdwa5.kick.press'|trans },
+        filter: { label: 'sdwa5.kick.filter'|trans },
+    } },
+    { name: 'kick', label: 'sdwa5.kick.sound'|trans, value: 'deep', options: {
+        deep: { label: 'sdwa5.kick.deep'|trans },
+        hard: { label: 'sdwa5.kick.hard'|trans },
+    } },
+    { name: 'wave', label: 'sdwa5.kick.waveform'|trans, value: 'square', options: {
+        sine: { label: 'sdwa5.kick.sine'|trans, shape: 'M1 6c3-7 6-7 9 0s6 7 9 0' },
+        triangle: { label: 'sdwa5.kick.triangle'|trans, shape: 'M1 6l4.5-5 9 10L19 6' },
+        sawtooth: { label: 'sdwa5.kick.sawtooth'|trans, shape: 'M1 6l9-5v10l9-5' },
+        square: { label: 'sdwa5.kick.square'|trans, shape: 'M1 6V1h9v10h9V6' },
+    } },
+] %}
+
+<template id="sdwa5-kick">
+    <img src="{{ asset('assets/logo/sdwa5-logo-five.webp', 'theme') }}"
+         alt=""
+         class="sdwa5-logo sdwa5-logo-five"
+         width="107"
+         height="44">
+
+    <button type="button"
+            class="sdwa5-kick-switch"
+            aria-pressed="false"
+            aria-label="{{ 'sdwa5.kick.switch'|trans|striptags }}"
+            title="{{ 'sdwa5.kick.switch'|trans|striptags }}">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+            <path d="M2 6h2.5L8 3v10L4.5 10H2z" fill="currentColor"/>
+            <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.5 3.5a6.3 6.3 0 0 1 0 9"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <form class="sdwa5-kick-box" autocomplete="off" hidden>
+        <div class="sdwa5-kick-steps">
+            {% for bar in 0..3 %}
+                <span class="sdwa5-kick-bar">
+                    {% for step in 0..15 %}
+                        <input type="checkbox"
+                               aria-label="{{ 'sdwa5.kick.step'|trans({ '%bar%': bar + 1, '%step%': step + 1 })|striptags }}"
+                               {% if sdwa5Pattern|slice(bar * 16 + step, 1) == 'X' %}checked{% endif %}>
+                    {% endfor %}
+                </span>
+            {% endfor %}
+        </div>
+
+        {% for fader in sdwa5Faders %}
+            {# A label belongs to the first control in it, so the fader comes before its value. #}
+            <label class="sdwa5-kick-fader">
+                {{ fader.label }}
+                <input type="range"
+                       name="{{ fader.name }}"
+                       min="{{ fader.from }}"
+                       max="{{ fader.to }}"
+                       value="{{ fader.value }}">
+                <output name="{{ fader.shown }}"></output>
+            </label>
+        {% endfor %}
+
+        <div class="sdwa5-kick-choices">
+            {% for choice in sdwa5Choices %}
+                <div class="sdwa5-kick-choice" role="radiogroup" aria-label="{{ choice.label }}">
+                    {% for value, option in choice.options %}
+                        <label{% if option.shape is defined %} title="{{ option.label }}"{% endif %}>
+                            <input type="radio"
+                                   name="{{ choice.name }}"
+                                   value="{{ value }}"
+                                   aria-label="{{ option.label }}"
+                                   {% if value == choice.value %}checked{% endif %}>
+                            {% if option.shape is defined %}
+                                <svg viewBox="0 0 20 12" aria-hidden="true"><path d="{{ option.shape }}"/></svg>
+                            {% else %}
+                                {{ option.label }}
+                            {% endif %}
+                        </label>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="reset" class="sdwa5-kick-reset">{{ 'sdwa5.kick.reset'|trans|sw_sanitize }}</button>
+        </div>
+    </form>
+</template>
+
+<script type="module" src="{{ asset('assets/js/kick.js', 'theme') }}"></script>

@@ -186,6 +186,8 @@ tools/shopware/update.sh live
 # Rebuild the local Shopware mirror from the live shop files and the newest archive, without egress
 # (see docs/shopware/image.md#mirror)
 tools/shopware/dev-instance.sh fetch && tools/shopware/dev-instance.sh restore
+# Show the theme of this checkout on the running mirror within seconds
+tools/shopware/dev-instance.sh theme
 # Run bin/console on the mirror, and Composer on the shop's lock
 tools/shopware/dev-instance.sh console plugin:list
 tools/shopware/image.sh composer audit --locked
@@ -300,13 +302,15 @@ SDWA5_STOREFRONT_URL=http://localhost:8090 tests/storefront/run.sh   # against t
 tests/storefront/run.sh --project csp         # only the Content-Security-Policy check
 tests/storefront/run.sh --project theme-colours   # only the colours of the theme
 tests/storefront/run.sh --project look        # only the drawings and the headline font
+tests/storefront/run.sh --project share       # only the share links
+tests/storefront/run.sh --project kick        # only the kicking 5 of the homepage
 tests/storefront/run.sh --project checkout    # only the guest order, on the dev mirror
 tests/storefront/run.sh --update-snapshots    # after an intended design change
 ```
 
 The layout spec asserts that the header settings, the offcanvas settings and the offcanvas donate link
-share one centre line, that the homepage tiles end at their padding and that one with a picture has a
-row of its own. It also compares two element screenshots against the baselines in
+share one centre line, that the header of a phone keeps one row, that the homepage tiles end at their padding and that one
+with a picture has a row of its own. It also compares two element screenshots against the baselines in
 `tests/storefront/layout.spec.ts-snapshots/`, at three widths in light and dark mode. The CSP spec
 enforces the storefront policy of the `Caddyfile` on every page of both sitemaps, the cart, the account pages, a
 search and the SoundCloud player, and fails on any violation, so it checks a policy change before its deploy. The
@@ -314,7 +318,8 @@ theme-colours spec fails when the core CSS
 sets the brand green or red as text colour for a selector that the theme does not override, when a text of ten pages
 or of the search window misses the contrast of WCAG AA in light or dark mode, or when a form field shows a colour of the
 core in dark mode. The look spec fails when a drawing or the headline font does not arrive, and when the error page
-lacks its figure. The https spec fails when the administration or `robots.txt` names the shop with http. The checkout spec places a guest order with invented data and runs only against `localhost`. The
+lacks its figure. The share spec presses the share links as a computer and as a phone, and the kick spec reads the rhythm
+of the 5 in the logo. The https spec fails when the administration or `robots.txt` names the shop with http. The checkout spec places a guest order with invented data and runs only against `localhost`. The
 suite needs a running Shopware, so it is not part of `tests/run.sh` or CI. Run it after a theme or policy deploy, or
 against the mirror before one.
 

@@ -79,6 +79,16 @@
 // inline font-size, the power figures, and the slogan in <strong>.
 
 .cms-section.sdwa5-hero-text {
+  // The headline swells with the kick, see _kick.scss. It is as wide as its box,
+  // and the core lets a text that is wider than its box scroll there. The box shows
+  // what sticks out instead, and the section keeps the page from getting wider.
+  overflow-x: clip;
+
+  .cms-element-text {
+    display: flow-root;
+    overflow: visible;
+  }
+
   // A stamp on the torn edge of the picture above.
   &::before {
     @include sdwa5-emblem;

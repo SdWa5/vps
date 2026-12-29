@@ -34,6 +34,7 @@
 #   tools/shopware/dev-instance.sh status     containers, images, mail, staging and URL
 #   tools/shopware/dev-instance.sh purge      remove containers, volumes and fetched copies
 #   tools/shopware/dev-instance.sh console ARGS    run bin/console inside the mirror
+#   tools/shopware/dev-instance.sh theme      show the theme of this checkout in the running mirror
 #   tools/shopware/dev-instance.sh --help
 # Composer runs through tools/shopware/image.sh composer.
 #
@@ -345,10 +346,30 @@ cmd_purge() {
     printf 'Removed the mirror and %s.\n' "$DEV_DIR"
 }
 
-cmd_console() {
-    local -a tty=()
+require_running() {
     [[ "$(docker inspect --format '{{.State.Running}}' "$APP" 2>/dev/null)" == true ]] \
         || die "the mirror is not running. Run up first."
+}
+
+# Changes the container only, so up and restore bring back the theme of the image.
+cmd_theme() {
+    local theme=custom/static-plugins/SdWa5Theme
+    require_running
+    tar -cf - -C "$REPO_ROOT/shopware-html-data/$theme" src composer.json \
+        | docker exec -i "$APP" sh -c "rm -rf $theme/src && tar -xf - -C $theme"
+    console theme:compile >/dev/null
+    console cache:clear >/dev/null
+    # The workers keep the templates they have read.
+    docker restart "$APP" >/dev/null
+    # Until they are back the proxy answers 502, which curl tries again.
+    curl --silent --fail --output /dev/null --retry 60 --retry-delay 1 "$LOCAL_URL/" \
+        || die "the storefront does not answer. docker logs $APP shows why."
+    printf 'The theme of %s is on %s/\n' "$REPO_ROOT" "$LOCAL_URL"
+}
+
+cmd_console() {
+    local -a tty=()
+    require_running
     [[ -t 0 && -t 1 ]] && tty=(-t)
     docker exec -i "${tty[@]}" "$APP" php bin/console "$@"
 }
@@ -387,6 +408,7 @@ main() {
         status) cmd_status ;;
         purge) cmd_purge ;;
         console) shift; cmd_console "$@" ;;
+        theme) cmd_theme ;;
         -h|--help) usage ;;
         "") usage; exit 2 ;;
         *) die "unknown command: $1. Try --help." ;;

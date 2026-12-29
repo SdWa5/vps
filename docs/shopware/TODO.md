@@ -141,58 +141,30 @@
     2. (proposal) a flatter picture on top, `clamp(12rem, 42vw, 20rem)` in `_hero.scss` of SdWa5Theme. The first row of
        tiles then ends at 957 px instead of 1181 px on a window 1440 px wide, so a full HD screen shows it without
        scrolling. For the next release of the theme
-23. **The 5 of the header logo kicks on the homepage**, like the drum of a free tekno set, an idea of the owner of
-    2026-12-27
-    1. Drafted on 2026-12-28 on a copy of the homepage. A picture of 2.7 KB holds the 5 in green with its dark rim and
-       lies above the logo on the same canvas. It jumps up at each kick and falls off until the next one. The pattern is
-       a list of 64 sixteenths, so it also holds what a free tekno kick does beside the straight beat: a double kick, an
-       early kick, a beat left out and a roll at the end of the fourth bar
-    2. Decided by the owner on 2026-12-28: it kicks for three bars when the page opens and again under the pointer. The
-       headline swells with each kick and keeps its colours. A speaker beside the logo turns on the sound. Then the
-       visitor can change pattern, tempo, pitch, sound and waveform, add distortion or squeeze the kick, and the pattern
-       repeats until the speaker is clicked again
-    3. It opens with 175 bpm, G#0 (26 Hz) and a square wave, as the owner set it on 2026-12-28. The tempo goes from 120
-       to 250 bpm and the pitch from C0 to C4
-    4. A roll has more than 3 pulses a second. [WCAG 2.3.1](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html)
-       allows that only on a small area, a quarter of 341 × 256 CSS pixels. The whole logo has 107 × 44, and the headline
-       that swells by 6 % changes at most two thirds of that area, measured at 412, 768 and 1440 px
-    5. [WCAG 2.2.2](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) asks for a way to stop what moves
-       for more than 5 seconds. Three bars with the kick they land on take 4.5 seconds at 175 bpm, so a tempo below 158
-       needs a shorter opening. The 5 and the headline stand still with `prefers-reduced-motion`
-    6. Later, asked for by the owner on 2026-12-28: "go live" plays a visitor's kick for others, and "listen to others
+23. **[The kicking 5](theme.md#the-kicking-5), later parts**
+    1. Asked for by the owner on 2026-12-28: "go live" plays a visitor's kick for others, and "listen to others
        currently playing" shows who plays and joins in. (proposal) Only the settings travel, and each browser makes the
        sound itself. The list names tempo and note instead of a text a visitor types, so nobody has to moderate it. The
        shop's image holds the [Mercure](https://frankenphp.dev/docs/mercure/) hub of FrankenPHP, which can pass the
        settings on and is not turned on yet
-    7. Later, maybe, an idea of the owner of 2026-12-28: under the pointer the drawing in the middle of the round emblem
-       turns into a play button, and a click opens the step sequencer, as the speaker beside the logo does. (proposal)
-       Only the stamp on the homepage does it, because the footer shows the emblem on pages without a sequencer. The
-       stamp is a background of a `::before` and has to become a button with a name, which also works with the keyboard.
-       A touch screen has no pointer, so the play button has to show there from the start
-24. **Share bar with Jami first**, asked for by the owner on 2026-12-27. Jami takes the place of Telegram, maybe Instagram
-    joins, and the rest goes behind an expandable "More"
-    1. No app of Jami opens a link that shares a text, read in their source on 2026-12-28. `jami:` finds a contact on
-       Android and on a computer, and the iPhone app takes no link. Both phone apps stand in the share sheet of the phone
-       (`navigator.share`). It is also the only way to Instagram, which documents no share link for web pages. On a
-       computer the link has to be copied
-    2. Draft it on the mirror for the bar and the row, then release it with the theme
-    3. (proposal) Its links miss the contrast of WCAG AA over the homepage picture. They reach 4.44 to 4.47:1 in the light
-       mode, measured on 2026-12-27 at 1024 px, and small text needs 4.5:1. The bar is half transparent. A less
-       transparent `share-bg` in `_tokens.scss` settles it
-    4. **Entries of their own for Instagram, maybe Snapchat and Facebook**, asked for by the owner on 2026-12-28 for later.
-       All of them fit behind "More" without a script of these companies
-       - Snapchat documents a plain link for its website, `https://www.snapchat.com/share?link=` and the encoded address
-       - Facebook documents a link only with an app ID. `https://www.facebook.com/sharer/sharer.php?u=` led to its share
-         page without one on 2026-12-28
-       - Instagram has no link. On a phone the share sheet reaches it, and on a computer an entry can only copy the
-         address and open Instagram
-25. **The shop on a phone**
-    1. (proposal) The open menu carries the core's title "Categories" and leads back with "Show all categories", words of
-       a shop. "Menu" would fit a website whose entries are pages
-    2. The header breaks into two rows, 104 px high instead of 64 px. The homepage does so from 320 to 355 px and from 380
-       to 383 px, the same in Chromium, WebKit and Firefox, measured on 2026-12-28 with SdWa5Theme 1.6.0. The shop pages do
-       so at 360 and 390 px as well, because account and cart stand beside search and donation button there, measured on
-       2026-12-27
+    2. Maybe, an idea of the owner of 2026-12-28: under the pointer the drawing in the middle of the round emblem turns
+       into a play button, and a click opens the step sequencer, as the speaker beside the logo does. (proposal) Only the
+       stamp on the homepage does it, because the footer shows the emblem on pages without a sequencer. The stamp is a
+       background of a `::before` and has to become a button with a name, which also works with the keyboard. A touch
+       screen has no pointer, so the play button has to show there from the start
+24. **Entries of their own for Instagram, maybe Snapchat and Facebook** in the [share links](theme.md#share-links), asked
+    for by the owner on 2026-12-28 for later. All of them fit behind "More" without a script of these companies
+    - Snapchat documents a plain link for its website, `https://www.snapchat.com/share?link=` and the encoded address
+    - Facebook documents a link only with an app ID. `https://www.facebook.com/sharer/sharer.php?u=` led to its share page
+      without one on 2026-12-28
+    - Instagram has no link. On a phone the share sheet behind "Instagram and other apps" reaches it, and on a computer an
+      entry can only copy the address and open Instagram
+25. **Header and menu of the shop**
+    1. (proposal) The open menu of a phone carries the core's title "Categories" and leads back with "Show all
+       categories", words of a shop. "Menu" would fit a website whose entries are pages
+    2. (proposal) From 576 px on the cart in the header shows no number. The core shows the total there in place of the
+       count, and the theme hides the total, because every merch price is zero. A `display: inline-block` for
+       `.header-cart-badge` in `_header.scss` brings the count back. Seen on 2026-12-29
 26. (proposal) **A test image never takes the place of the rollback image**. `prune_shop_images` in `tools/shopware/lib.sh`
     keeps the two last tags by `sort -V`, and a tag that begins with a letter, such as `round-logo`, sorts behind every
     version. So `update.sh live` would remove the previous release from the workstation and keep the test image. Seen on

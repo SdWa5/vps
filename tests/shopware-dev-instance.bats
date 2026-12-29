@@ -31,6 +31,7 @@ for arg in "$@"; do printf 'ARG %s\n' "$arg" >> "$DOCKER_LOG"; done
 if [[ " $* " == *' -i '* && " $* " == *' mysql '* && " $* " != *'--execute'* ]]; then
     sed 's/^/STDIN /' >> "$DOCKER_LOG"
 fi
+[[ "$*" != *' tar -xf - '* ]] || tar -tf - | sed 's/^/STDIN /' >> "$DOCKER_LOG"
 case "$*" in
     *"configuration_key = 'core.mailerSettings.disableDelivery'"*) printf '%s\n' "${MAIL:-true}" ;;
     *"configuration_key = 'core.staging'"*) printf 'true\n' ;;
@@ -412,6 +413,27 @@ compose_service_image() {
     run bash "$DEV_SCRIPT" console cache:clear
     [ "$status" -eq 0 ]
     grep -q '^CALL exec -i sdwa5-shopware-dev php bin/console cache:clear$' "$DOCKER_LOG"
+}
+
+@test "theme replaces the mirror's theme, compiles it and restarts the workers" {
+    fake_docker
+    stub curl "printf 200"
+    run bash "$DEV_SCRIPT" theme
+    [ "$status" -eq 0 ]
+    grep -qx 'STDIN src/Resources/theme.json' "$DOCKER_LOG"
+    copy="$(line_of 'rm -rf custom/static-plugins/SdWa5Theme/src && tar -xf - -C custom/static-plugins/SdWa5Theme')"
+    compile="$(line_of 'exec sdwa5-shopware-dev php bin/console --no-interaction theme:compile')"
+    restart="$(line_of 'CALL restart sdwa5-shopware-dev')"
+    [ "$copy" -lt "$compile" ] && [ "$compile" -lt "$restart" ]
+}
+
+@test "theme and console need a running mirror" {
+    stub docker "printf 'false\\n'"
+    for command in theme 'console cache:clear'; do
+        run bash "$DEV_SCRIPT" $command
+        [ "$status" -eq 1 ]
+        [[ "$output" == *'the mirror is not running'* ]]
+    done
 }
 
 @test "status reports both containers, their images, mail and staging" {

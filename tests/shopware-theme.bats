@@ -125,6 +125,36 @@ snippet_keys() {
     [ -s "$RES/app/storefront/src/assets$path" ]
 }
 
+# A script that is missing leaves its buttons hidden, and nothing reports it.
+@test "every script the templates load ships with the theme, and none is left over" {
+    used="$(grep -rohE "asset\('assets/js/[a-z-]+\.js'" "$VIEWS" | sed -E "s/asset\('assets//; s/'//" | sort -u)"
+    [ -n "$used" ]
+    run diff <(echo "$used") <(cd "$RES/app/storefront/src/assets" && find js -type f | sed 's#^#/#' | sort)
+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
+}
+
+# Both pictures lie on each other, so their canvas has to be the same. A WebP file with transparency names it in the
+# bytes 24 to 29.
+@test "the green 5 has the canvas of the logo" {
+    logo="$RES/app/storefront/src/assets/logo"
+    grep -qF "asset('assets/logo/sdwa5-logo-five.webp', 'theme')" "$VIEWS/layout/kick/kick.html.twig"
+    for name in sdwa5-logo sdwa5-logo-five; do
+        [ "$(head -c 16 "$logo/$name.webp" | tail -c 8)" = WEBPVP8X ] || { echo "$name.webp has no canvas"; return 1; }
+        head -c 30 "$logo/$name.webp" | tail -c 6 > "$BATS_TEST_TMPDIR/$name"
+    done
+    cmp "$BATS_TEST_TMPDIR/sdwa5-logo" "$BATS_TEST_TMPDIR/sdwa5-logo-five"
+}
+
+@test "the kick pattern has four bars" {
+    pattern="$(sed -nE "s/^\{% set sdwa5Pattern = '([X.]+)' %\}$/\1/p" "$VIEWS/layout/kick/kick.html.twig")"
+    [ "${#pattern}" -eq 64 ]
+}
+
+# Pages of the shop, products and docs fill this block themselves, so what the theme adds to it there never shows.
+@test "the theme adds nothing to the block that other pages fill" {
+    ! grep -q 'block base_main_inner' "$VIEWS/base.html.twig" || false
+}
+
 # The dark mode plugin inverts every low-saturation colour literal it finds and
 # skips only properties whose names end in -immutable. A literal outside the
 # token file would therefore not match its token in dark mode.

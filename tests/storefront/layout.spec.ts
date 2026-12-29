@@ -94,6 +94,45 @@ for (const path of ['/', '/Gallery/', '/About-SdWa5', '/Hardware/', '/docs/', '/
   });
 }
 
+// Until SdWa5Theme 1.8.0 the header broke into two rows at 320 to 355 px and at 380 to 383 px, a product with its
+// account and cart at 320 to 479 px and at 576 to 609 px, and every page with something in the cart below 417 px.
+for (const [path, cart] of [
+  ['/', 'empty'],
+  ['/', 'filled'],
+  ['/de/', 'empty'],
+  ['/de/', 'filled'],
+  ['/Black-Hoodie-with-1-Colour-Print-white/SDWA5-PU-003', 'empty'],
+]) {
+  test(`the phone header of ${path} takes one row with the cart ${cart}`, async ({ page }, testInfo) => {
+    test.skip(!testInfo.project.name.startsWith('phone'), 'one row is no question with more room');
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    if (cart === 'filled') {
+      // As the core does it. This suite also runs against the live shop, so it puts nothing into the cart there.
+      await page.locator('.header-cart').evaluate((box) =>
+        box.insertAdjacentHTML('beforeend', '<span class="badge bg-primary header-cart-badge">1</span>'));
+      await expect(page.locator('.header-cart-btn')).toBeVisible();
+    }
+    for (let width = 320; width < 768; width += width < 400 ? 1 : 20) {
+      await page.setViewportSize({ width, height: 844 });
+      const seen = await page.locator('.header-row').evaluate((row) => {
+        const box = (part: Element) => part.getBoundingClientRect();
+        // The homepage has the speaker of the kick at the corner of the logo.
+        const left = [...row.querySelectorAll('.header-logo-main :is(img, button)')].map((part) => box(part).right);
+        return {
+          height: box(row).height,
+          logo: box(row.querySelector('.header-logo-main-img')!).height,
+          room: box(row.querySelector('.pf-trigger-btn')!).left - Math.max(...left),
+          sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        };
+      });
+      expect.soft(seen.height, `row of ${width} px`).toBeLessThan(2 * seen.logo);
+      expect.soft(seen.room, `room between logo and search at ${width} px`).toBeGreaterThan(0);
+      expect.soft(seen.sideways, `sideways at ${width} px`).toBe(0);
+    }
+  });
+}
+
 test.describe('desktop header', () => {
   test.beforeEach(({}, testInfo) => {
     test.skip(!testInfo.project.name.startsWith('desktop'), 'the settings column shows from 992 px');

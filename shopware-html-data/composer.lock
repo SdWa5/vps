@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d9e07887062a687d1661cf76486db2c8",
+    "content-hash": "5d094f559e180a62300ff8707cd92026",
     "packages": [
         {
             "name": "async-aws/core",
@@ -6539,11 +6539,11 @@
         },
         {
             "name": "sdwa5/sdwa5-theme",
-            "version": "1.7.0",
+            "version": "1.8.0",
             "dist": {
                 "type": "path",
                 "url": "custom/static-plugins/SdWa5Theme",
-                "reference": "b42af224d765e4d2164813b6684137b3eb66297b"
+                "reference": "2f71b7a3eff486f43d300436da51a10d63199250"
             },
             "require": {
                 "shopware/core": "~6.7.0",

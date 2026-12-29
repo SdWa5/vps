@@ -1,0 +1,260 @@
+// The kicking 5 of the homepage, see layout/kick/kick.html.twig. kick.js puts its
+// parts into the header, so no other page has them.
+
+// -------------------------------------------------------------------- Logo
+//
+// The green 5 lies on the same canvas as the logo, exactly above the red one, and
+// shows only while it kicks. It grows from the middle of the 5.
+
+.header-logo-main,
+.header-logo-main-link {
+  position: relative;
+}
+
+.sdwa5-logo-five {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform-origin: 84.2% 41.1%;
+  filter: drop-shadow(0 0 5px var(--sdwa5-five-glow-immutable));
+  pointer-events: none;
+}
+
+.sdwa5-kick-switch {
+  position: absolute;
+  top: 9px;
+  left: calc(100% + 8px);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--sdwa5-muted-immutable);
+  background: var(--sdwa5-surface-immutable);
+  border: 1px solid var(--sdwa5-border-immutable);
+  border-radius: 50%;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    color: var(--sdwa5-on-green-immutable);
+    background: var(--sdwa5-green-immutable);
+    border-color: var(--sdwa5-green-immutable);
+  }
+}
+
+// --------------------------------------------------------------------- Box
+//
+// A strip between logo and menu. It pushes the page down instead of lying on it.
+
+.sdwa5-kick-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: end;
+  max-height: calc(100vh - 8rem);
+  padding: 12px 2px;
+  overflow-y: auto;
+  color: var(--sdwa5-text-immutable);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--sdwa5-border-immutable);
+}
+
+.sdwa5-kick-steps {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 12px;
+}
+
+.sdwa5-kick-bar {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+
+  input {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    background: var(--sdwa5-fill-immutable);
+    border: 1px solid var(--sdwa5-muted-immutable);
+    border-radius: 2px;
+    appearance: none;
+    cursor: pointer;
+
+    // The four beats of a bar.
+    &:nth-child(4n + 1) {
+      border-color: var(--sdwa5-text-immutable);
+    }
+
+    &:checked {
+      background: var(--sdwa5-green-immutable);
+      border-color: var(--sdwa5-green-immutable);
+    }
+  }
+}
+
+// A slot with a flat cap on it, like the faders of a mixer. Each browser draws a
+// round knob of its own otherwise, and each has a name of its own for it.
+@mixin sdwa5-fader-cap {
+  box-sizing: border-box;
+  width: var(--cap-width);
+  height: 28px;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--sdwa5-green-immutable) 0 calc(50% + 1px), transparent 0)
+    var(--sdwa5-fill-immutable);
+  border: 1px solid var(--sdwa5-text-immutable);
+  border-radius: 2px;
+}
+
+.sdwa5-kick-fader {
+  display: flex;
+  flex: 1 1 130px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 230px;
+  margin: 0;
+  line-height: 1.3;
+
+  input {
+    --cap-width: 14px;
+    order: 1;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    background: linear-gradient(var(--sdwa5-muted-immutable) 0 0) center / 100% 3px no-repeat;
+    appearance: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      @include sdwa5-fader-cap;
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      @include sdwa5-fader-cap;
+    }
+
+    &::-moz-range-track {
+      background: none;
+    }
+  }
+}
+
+// In a narrow window the choices move below the faders together.
+.sdwa5-kick-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.sdwa5-kick-choice {
+  display: flex;
+  gap: 3px;
+
+  label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 27px;
+    height: 28px;
+    margin: 0;
+    padding: 0 4px;
+    background: var(--sdwa5-fill-immutable);
+    border: 1px solid var(--sdwa5-muted-immutable);
+    border-radius: 2px;
+
+    &:has(:checked) {
+      color: var(--sdwa5-on-green-immutable);
+      background: var(--sdwa5-green-immutable);
+      border-color: var(--sdwa5-green-immutable);
+    }
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border-radius: inherit;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  svg {
+    width: 18px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+}
+
+.sdwa5-kick-reset {
+  height: 28px;
+  padding: 0 12px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--sdwa5-border-immutable);
+}
+
+// A finger needs more to hold on to.
+@media (pointer: coarse) {
+  .sdwa5-kick-fader input {
+    --cap-width: 24px;
+    height: 36px;
+  }
+
+  .sdwa5-kick-reset {
+    height: 36px;
+  }
+
+  .sdwa5-kick-choice label {
+    min-width: 40px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .sdwa5-kick-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Between logo and search there is no room for the speaker on a phone, so it sits
+// on the corner of the logo.
+@media (max-width: 575.98px) {
+  .sdwa5-kick-switch {
+    top: auto;
+    bottom: -4px;
+    left: calc(100% - 7px);
+    width: 24px;
+    height: 24px;
+  }
+
+  .sdwa5-kick-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .sdwa5-kick-bar {
+    grid-template-columns: repeat(8, 1fr);
+
+    input {
+      height: 26px;
+    }
+  }
+
+  .sdwa5-kick-fader {
+    flex-basis: calc(50% - 10px);
+    max-width: none;
+  }
+}
+
+// The donation button is wider in German.
+@media (max-width: 355.98px) {
+  .sdwa5-kick-switch {
+    left: calc(100% - 12px);
+  }
+}

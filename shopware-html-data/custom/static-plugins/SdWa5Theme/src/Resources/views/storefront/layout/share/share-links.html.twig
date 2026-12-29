@@ -1,8 +1,9 @@
-{# Share links for WhatsApp, Telegram and e-mail.
+{# Share links. Jami, WhatsApp and e-mail stand open, the others behind "More".
 
-   Plain links, no JavaScript and no third-party script, so nothing loads before
-   a click. The deploy builds no storefront JavaScript, so navigator.share and a
-   copy button are out of reach anyway.
+   WhatsApp, Telegram and e-mail are plain links, and no third-party script
+   loads. Jami and Instagram have no address that shares a page. Their buttons
+   copy the address or open the share sheet of a phone, so they stay hidden until
+   share.js has run. "More" and the note open as popovers, which need no script.
 
    The page URL is the URL as it was requested, built from two attributes the
    RequestTransformer sets: sw-sales-channel-absolute-base-url is scheme and
@@ -29,9 +30,12 @@
     ? sdwa5Host ~ sdwa5Path
     : app.request.uri %}
 {% set sdwa5Text = 'sdwa5.share.text'|trans %}
+{% set sdwa5ListId = 'sdwa5-share-list-' ~ sdwa5ShareVariant %}
 
 <aside class="sdwa5-share sdwa5-share--{{ sdwa5ShareVariant }}" aria-label="{{ 'sdwa5.share.label'|trans|striptags }}">
     <span class="sdwa5-share__label">{{ 'sdwa5.share.label'|trans|sw_sanitize }}</span>
+
+    <button type="button" class="sdwa5-share__link sdwa5-share__jami" hidden>Jami</button>
 
     <a class="sdwa5-share__link"
        href="https://wa.me/?text={{ (sdwa5Text ~ ' ' ~ sdwa5Url)|url_encode }}"
@@ -39,10 +43,32 @@
        rel="noopener noreferrer">WhatsApp</a>
 
     <a class="sdwa5-share__link"
-       href="https://t.me/share/url?url={{ sdwa5Url|url_encode }}&amp;text={{ sdwa5Text|url_encode }}"
-       target="_blank"
-       rel="noopener noreferrer">Telegram</a>
-
-    <a class="sdwa5-share__link"
        href="mailto:?subject={{ sdwa5Text|url_encode }}&amp;body={{ (sdwa5Text ~ ' ' ~ sdwa5Url)|url_encode }}">{{ 'sdwa5.share.email'|trans|sw_sanitize }}</a>
+
+    <button type="button"
+            class="sdwa5-share__link sdwa5-share__more"
+            popovertarget="{{ sdwa5ListId }}">{{ 'sdwa5.share.more'|trans|sw_sanitize }}</button>
+
+    <div class="sdwa5-share__list" id="{{ sdwa5ListId }}" popover>
+        <a class="sdwa5-share__link"
+           href="https://t.me/share/url?url={{ sdwa5Url|url_encode }}&amp;text={{ sdwa5Text|url_encode }}"
+           target="_blank"
+           rel="noopener noreferrer">Telegram</a>
+
+        <button type="button"
+                class="sdwa5-share__link sdwa5-share__copy"
+                data-done="{{ 'sdwa5.share.copied'|trans|striptags }}"
+                hidden>{{ 'sdwa5.share.copy'|trans|sw_sanitize }}</button>
+
+        <button type="button"
+                class="sdwa5-share__link sdwa5-share__apps"
+                hidden>{{ 'sdwa5.share.apps'|trans|sw_sanitize }}</button>
+    </div>
+
+    <div class="sdwa5-share__note" role="status" popover>
+        {{ 'sdwa5.share.paste'|trans|sw_sanitize }}
+        <a href="https://jami.net/download/"
+           target="_blank"
+           rel="noopener noreferrer">{{ 'sdwa5.share.getJami'|trans|sw_sanitize }}</a>
+    </div>
 </aside>

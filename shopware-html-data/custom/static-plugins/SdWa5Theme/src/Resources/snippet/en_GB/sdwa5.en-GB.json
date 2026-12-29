@@ -12,7 +12,33 @@
     "share": {
       "label": "Share",
       "email": "Email",
-      "text": "SdWa5 is a free tekno sound system from Austria."
+      "text": "SdWa5 is a free tekno sound system from Austria.",
+      "more": "More",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "apps": "Instagram and other apps",
+      "paste": "Link copied. Paste it into Jami, Instagram or any other chat.",
+      "getJami": "Get Jami"
+    },
+    "kick": {
+      "switch": "Kick drum with sound",
+      "step": "Bar %bar%, step %step%",
+      "tempo": "Tempo",
+      "pitch": "Pitch",
+      "distortion": "Distortion",
+      "squeeze": "Squeeze",
+      "pump": "Pump",
+      "press": "Press",
+      "filter": "Filter",
+      "sound": "Sound",
+      "deep": "Deep",
+      "hard": "Hard",
+      "waveform": "Waveform",
+      "sine": "Sine",
+      "triangle": "Triangle",
+      "sawtooth": "Sawtooth",
+      "square": "Square",
+      "reset": "Reset"
     },
     "donation": {
       "title": "Voluntary donation",

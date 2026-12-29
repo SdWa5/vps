@@ -51,6 +51,20 @@ projects.push({
   use: { browserName: 'chromium' as const, ...viewports.desktop },
 });
 
+// Share links of a computer and of a phone. The tests set the phone themselves.
+projects.push({
+  name: 'share',
+  testMatch: 'share.spec.ts',
+  use: { browserName: 'chromium' as const, ...viewports.desktop },
+});
+
+// The kick drum of the homepage.
+projects.push({
+  name: 'kick',
+  testMatch: 'kick.spec.ts',
+  use: { browserName: 'chromium' as const, ...viewports.desktop },
+});
+
 // The guest order runs once, and only on the local mirror.
 projects.push({
   name: 'checkout',

@@ -9,11 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `docs/shopware/TODO.md`: item 26, a test image that would push out the one for a rollback
-- `docs/shopware/TODO.md`: item 25, two flaws of the homepage on a phone. Item 23 says how the kicking 5 was drafted,
-  what the owner decided about it, that visitors shall play for each other later, and that the round emblem may become
-  a play button
-- `docs/shopware/TODO.md`: items 23 and 24, a 5 in the header logo that pulses like a free tekno kick, and a share bar
-  with Jami first, what Jami's apps can take, and later entries for Instagram, Snapchat and Facebook
+- `docs/shopware/TODO.md`: item 25, the title of the phone menu and the number at the cart
+- `docs/shopware/TODO.md`: item 24, later entries for Instagram, Snapchat and Facebook in the share links
+- `docs/shopware/TODO.md`: item 23, visitors who play their kick for each other, and the round emblem as a play button
 - `docs/shopware/TODO.md`: item 22, a touch of the comic look of Borderlands for the theme
 - `docs/vaultwarden.md`: runbook for an invitation that ran out, with the call to send it again
 - `docs/ssh-hardening.md`: which one-time code the Contabo panel takes, and what two wrong ones start
@@ -121,6 +119,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.145.0] - 2026-12-29
+
+### Added
+
+- SdWa5Theme 1.8.0: the 5 of the logo kicks like a free tekno kick on the homepage, and the headline swells with it. A
+  speaker beside the logo turns on the sound and opens a box for pattern, tempo, pitch and sound
+- SdWa5Theme 1.8.0: the share links begin with Jami, and "More" holds Telegram, "Copy link" and, on a phone, "Instagram
+  and other apps"
+- `tools/shopware/dev-instance.sh theme`: shows the theme of the checkout in a running mirror
+- `tools/shopware/theme-art/five.py`: cuts the green 5 out of the logo
+- `tests/storefront/kick.spec.ts`, `tests/storefront/share.spec.ts`: the kick and the share links in the browser
+
+### Fixed
+
+- SdWa5Theme 1.8.0: a phone shows the share links at the end of the pages of the CMS, the products and the docs, too
+- SdWa5Theme 1.8.0: the header of a phone keeps one row from 320 px on, also with something in the cart
+- SdWa5Theme 1.8.0: the share bar reaches the contrast of WCAG AA over the homepage picture
 
 ## [1.144.0] - 2026-12-28
 

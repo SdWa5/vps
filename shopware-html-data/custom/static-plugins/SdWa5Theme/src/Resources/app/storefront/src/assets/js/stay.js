@@ -1,8 +1,9 @@
-// A new page ends the sound of the old one. So while the box of the kick is open, a link exchanges the content of the
-// page instead, and the header stays with the box in it. All pages of a language have the same header and footer.
-// Everything else loads as usual: with the box closed, on a phone, in another language, in the checkout and the
-// account, and a browser without the Navigation API.
+// A new page ends the sound of the old one. So while the kick is on, a link exchanges the content of the page instead,
+// and the header stays with the box in it. All pages of a language have the same header and footer. Everything else
+// loads as usual: with the sound off, in another language, in the checkout and the account, and in a browser without
+// the Navigation API.
 
+const speaker = document.querySelector('.sdwa5-kick-switch');
 const box = document.querySelector('.sdwa5-kick-box');
 const wide = matchMedia('(min-width: 992px)');
 const links = page => [...page.querySelectorAll('.sdwa5-share a')];
@@ -10,7 +11,7 @@ const links = page => [...page.querySelectorAll('.sdwa5-share a')];
 const place = entry => entry.getState()?.place;
 
 // Pages that were exchanged count as one document. So on the way back between them the content has to change, too, even
-// if the box is closed by then. Shopware's list of products changes its address by itself and stays the same page.
+// if the sound is off by then. Shopware's list of products changes its address by itself and stays the same page.
 function concerns({ canIntercept, destination, downloadRequest, formData, hashChange, navigationType }) {
   const { pathname } = new URL(destination.url);
   if (!canIntercept || hashChange || navigationType === 'reload') return false;
@@ -20,7 +21,7 @@ function concerns({ canIntercept, destination, downloadRequest, formData, hashCh
   // Checkout and account do not have this script, so nothing there would lead back out of them.
   const isOther = /\/(account|checkout)(\/|$)|\.(?!html$)\w+$/.test(pathname);
 
-  return !box.hidden && wide.matches && !destination.sameDocument && !isOther && downloadRequest === null && !formData;
+  return box.dataset.on === 'true' && !destination.sameDocument && !isOther && downloadRequest === null && !formData;
 }
 
 async function read(address, signal) {
@@ -69,6 +70,7 @@ function show(page) {
     link.classList.remove('active');
     link.removeAttribute('aria-current');
   });
+  menu._clearDebounce(); // the mouse may have come so shortly before that its menu is still to open
   menu._closeAllDropdowns();
   menu._setCurrentPage();
   window.PluginManager.getPluginInstances('FormAddDynamicRedirect').forEach(({ options }) => {
@@ -79,8 +81,11 @@ function show(page) {
   // Bootstrap prepares the tabs of a product when a page loads.
   main.querySelectorAll('[data-bs-toggle="tab"]').forEach(tab => window.bootstrap.Tab.getOrCreateInstance(tab));
 
-  // An open cart belongs to the page that is gone.
+  // An open menu or cart belongs to the page that is gone. It would give the focus back to its button.
   document.querySelectorAll('.offcanvas.show').forEach(panel => window.bootstrap.Offcanvas.getInstance(panel).hide());
+  window.focusHandler.saveFocusState('offcanvas', null);
+  // In a narrow window the box would cover half of the page. A link has closed it already, the way back has not.
+  if (!wide.matches && !box.hidden) speaker.click();
 
   // A screen reader reads out a page that loads, and here the headline with the focus on it.
   const headline = main.querySelector('h1') ?? main;
@@ -88,12 +93,14 @@ function show(page) {
   headline.focus({ preventScroll: true });
 }
 
-// Scrolls to where the page was left, to the heading in its address, or to its top.
+// Scrolls to where the page was left, to the heading in its address, or to its top. The place counts only once, because
+// the way back also closes the menu of a phone, and then the page has to stay where it is.
 function settle(address) {
   const top = place(window.navigation.currentEntry);
   const heading = document.getElementById(decodeURIComponent(new URL(address).hash.slice(1)));
   if (top === undefined && heading) heading.scrollIntoView({ behavior: 'instant' });
   else scrollTo({ top: top ?? 0, behavior: 'instant' });
+  window.navigation.updateCurrentEntry({ state: null });
 }
 
 window.navigation?.addEventListener('navigate', event => {

@@ -344,23 +344,30 @@ shows only while it kicks. On the homepage the headline swells by 6 % with it.
 
 - **It kicks for three bars** when the homepage opens, and on every page as long as the mouse rests on the logo. With
   `prefers-reduced-motion` both stand still.
-- **The speaker beside the logo** turns the sound on and opens a box below the header. In it a visitor changes the
-  pattern of 64 sixteenths, the tempo from 120 to 250 bpm, the pitch from C0 to C4, the sound and the wave, adds
-  distortion or squeezes the kick. The pattern repeats until the speaker is pressed again. It starts with the kick the
-  owner set on 2026-12-29, a deep sine wave on G#0 (26 Hz) at 175 bpm with 15 % distortion and 70 % pump.
-- **The box stays open from page to page** on a screen from 992 px on. A new page would end the sound, and Firefox often
-  keeps the next one silent until a click. So `assets/js/stay.js` exchanges the content of the page instead, through the
+- **The speaker beside the logo** opens and closes a box below the header. In it a visitor changes the pattern of 64
+  sixteenths, the tempo from 120 to 250 bpm, the pitch from C0 to C4, the sound and the wave, adds distortion or squeezes
+  the kick. It starts with the kick the owner set on 2026-12-29, a deep sine wave on G#0 (26 Hz) at 175 bpm with 15 %
+  distortion and 70 % pump.
+- **Opening the box turns the sound on**, and the pattern repeats until the button in the box stops it, also while the box
+  is closed. Speaker and button are green while there is sound. A browser may hold it back on a page that has just
+  loaded, and a phone may take it away for a call. Then both are grey, and the next tap or key brings it back.
+- **In a window below 992 px** the box covers half of the page. A link, a click beside the box and the way back close it
+  there, and scrolling does not.
+- **The sound goes on from page to page.** A new page would end it, and Firefox often keeps the next one silent until a
+  click. So `assets/js/stay.js` exchanges the content of the page instead, through the
   [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) of the browser, and header, box and
-  sound stay. With the box closed every page loads as usual. The browser takes exchanged pages for one document, so the
-  script also changes them on the way back, even once the box is closed.
-- **Some pages still load** while the box is open: the cart, the checkout and the account, which have no speaker, a page
-  in another language, and every page in a browser without the Navigation API. The next page with a speaker opens the box
-  again. On a phone it stays closed there, because it would cover half of the page.
-- **The tab keeps pattern and faders** in `sessionStorage` (`sdwa5-kick`) for these pages, only for a visitor who opened
-  the box and only until the tab closes. A visitor who never opens it has nothing stored.
-- **What `stay.js` needs from Shopware** are the facts about a page that its `<head>` writes into `window`, and two
-  private functions of the menu, `_closeAllDropdowns` and `_setCurrentPage`. When one of them is gone, each page loads
-  as usual. The kick spec shows that before an update goes live, because it compares exchanged pages with loaded ones.
+  sound stay. With the sound off every page loads as usual. The browser takes exchanged pages for one document, so the
+  script also changes them on the way back, even once the sound is off.
+- **Some pages still load** while the sound is on: the cart, the checkout and the account, which have no speaker, a page
+  in another language, and every page in a browser without the Navigation API. The next page with a speaker goes on with
+  the sound, and from 992 px on it opens the box again.
+- **The tab keeps pattern and faders**, and whether box and sound are on, in `sessionStorage` (`sdwa5-kick`) for these
+  pages, only for a visitor who opened the box and only until the tab closes. A visitor who never opens it has nothing
+  stored.
+- **What `stay.js` needs from Shopware** are the facts about a page that its `<head>` writes into `window`,
+  `window.focusHandler`, and three private functions of the menu, `_clearDebounce`, `_closeAllDropdowns` and
+  `_setCurrentPage`. When one of them is gone, each page loads as usual. The kick spec shows that before an update goes
+  live, because it compares exchanged pages with loaded ones.
 - **The parts come with each page** in a `<template>`, and `assets/js/kick.js` puts them into the header. The header is
   one cached answer for all pages and does not know on which one it stands.
 - **The browser makes the sound itself**, so no file loads. While it is on, its clock leads the picture, because a timer is
@@ -477,8 +484,8 @@ frames and that the error page shows the figure.
 a computer, as a phone and without JavaScript.
 
 `tests/storefront/kick.spec.ts` reads the rhythm of the 5 and of the headline on a clock that it moves on itself, works
-the box with speaker, faders and reset, and follows links while it is open. An exchanged page has to equal the loaded
-one.
+the box with speaker, faders and buttons, and follows links while the sound is on, as a computer and as a phone. An
+exchanged page has to equal the loaded one.
 
 `tests/storefront/layout.spec.ts` measures the header at every width of a phone from 320 px on, with an empty and a filled
 cart.

@@ -1,13 +1,14 @@
 // The 5 in the logo kicks like a bass drum: three bars when the homepage opens, and on every page while the mouse
-// rests on the logo. The headline of the homepage swells with it. The speaker beside the logo turns the sound on and
-// opens the box in which a visitor changes pattern, tempo, pitch and sound. With the sound on the pattern repeats until
-// the speaker is pressed again. The parts come from layout/kick/kick.html.twig, and stay.js keeps the box from page to
-// page.
+// rests on the logo. The headline of the homepage swells with it. The speaker beside the logo opens and closes the box
+// in which a visitor changes pattern, tempo, pitch and sound. Opening it turns the sound on, and the pattern repeats
+// until the button in the box stops it, also while the box is closed. The parts come from layout/kick/kick.html.twig,
+// and stay.js keeps the sound on from page to page.
 
 const parts = document.importNode(document.querySelector('#sdwa5-kick').content, true);
 const five = parts.querySelector('.sdwa5-logo-five');
 const speaker = parts.querySelector('.sdwa5-kick-switch');
 const box = parts.querySelector('.sdwa5-kick-box');
+const play = parts.querySelector('.sdwa5-kick-play');
 const link = document.querySelector('.header-logo-main-link');
 const steps = [...box.querySelectorAll('[type="checkbox"]')];
 const { tempo, pitch, distortion, squeeze, way, kick, wave } = box.elements;
@@ -19,8 +20,8 @@ link.append(five);
 link.after(speaker);
 document.querySelector('.header-row').after(box);
 // What has to stay clear of the sticky header reads there how much the box adds to it.
-new ResizeObserver(() => document.documentElement.style.setProperty('--sdwa5-kick-h', `${box.offsetHeight}px`))
-  .observe(box);
+const measure = () => document.documentElement.style.setProperty('--sdwa5-kick-h', `${box.offsetHeight}px`);
+new ResizeObserver(measure).observe(box);
 
 let next = 0; // the sixteenth to come, counted from the start of the pattern
 let last = 0; // the sixteenth after which the 5 rests
@@ -50,7 +51,7 @@ const fall = heights.map(height => ({ opacity: Math.min(1, height * 1.3), transf
 
 function openSound() {
   sound = new AudioContext();
-  sound.resume().catch(() => {}); // refuses when the sound is off again before the card is awake
+  sound.onstatechange = mark;
   ringing = null;
   press = new DynamicsCompressorNode(sound, { knee: 0, ratio: 20, attack: 0.003, release: 0.08 });
   lift = new GainNode(sound);
@@ -156,23 +157,51 @@ function run(from, until = Infinity, wait = 100) {
 function keep() {
   const pattern = steps.map(step => step.checked);
   const chosen = Object.fromEntries(new FormData(box));
-  sessionStorage.setItem('sdwa5-kick', JSON.stringify({ open: !box.hidden, pattern, chosen }));
+  sessionStorage.setItem('sdwa5-kick', JSON.stringify({ open: !box.hidden, on: !!sound, pattern, chosen }));
 }
 
-function toggle() {
-  box.hidden = !box.hidden;
-  speaker.setAttribute('aria-pressed', !box.hidden);
-  if (box.hidden) {
+// Refuses when the sound is off again before the card is awake.
+const wake = () => sound?.resume().catch(() => {});
+
+// The button shows whether there is sound, because a browser may hold it back and a phone may take it away. Whether the
+// visitor wants it stands at the box, for stay.js.
+function mark() {
+  play.setAttribute('aria-pressed', sound?.state === 'running');
+  box.dataset.on = !!sound;
+}
+
+function turn(isOn) {
+  if (!isOn) {
     halt();
     sound.close();
     sound = null;
-  } else {
+  } else if (!sound) {
     openSound();
     run(0);
-    addEventListener('pagehide', keep);
   }
+  wake();
+  mark();
 }
-speaker.addEventListener('click', toggle);
+play.addEventListener('click', () => turn(sound?.state !== 'running'));
+
+function unfold(isOpen) {
+  box.hidden = !isOpen;
+  speaker.setAttribute('aria-expanded', isOpen);
+  measure(); // the click that closes the box may lead to a heading at once
+  // An iPhone sends a click on plain text only to what listens below the body. The content is another one on each page.
+  if (isOpen) [...document.body.children].forEach(part => part.addEventListener('click', leave));
+}
+
+// In a narrow window the box covers half of the page, so a click beside it closes it.
+function leave({ target }) {
+  if (!wide.matches && !box.hidden && !target.closest('.sdwa5-kick-switch, .sdwa5-kick-box')) unfold(false);
+}
+
+speaker.addEventListener('click', () => {
+  unfold(box.hidden);
+  if (!box.hidden) turn(true);
+  document.addEventListener('visibilitychange', keep);
+});
 
 function show() {
   box.elements.bpm.value = `${tempo.value} bpm`;
@@ -203,15 +232,17 @@ if (document.body.classList.contains('is-active-route-frontend-home-page')) {
   });
 }
 
-// Firefox and Safari let a page sound only after a click or a key on it.
-['pointerup', 'keydown'].forEach(name => addEventListener(name, () => sound?.resume().catch(() => {})));
+// Firefox and Safari let a page sound only after a click or a key on it. On the button that is left to its own click,
+// which would find the sound on by then and stop it.
+['pointerup', 'keydown'].forEach(name => addEventListener(name, ({ target }) => !play.contains(target) && wake()));
 
-// On a wide screen the box is open again on the next page. On a phone it would cover half of the page that was asked for.
+// A page that loads goes on with what the one before had. Only in a narrow window the box stays closed.
 const kept = JSON.parse(sessionStorage.getItem('sdwa5-kick'));
 if (kept) {
-  addEventListener('pagehide', keep);
+  document.addEventListener('visibilitychange', keep);
   steps.forEach((step, at) => { step.checked = kept.pattern[at]; });
   Object.entries(kept.chosen).forEach(([name, value]) => { box.elements[name].value = value; });
   show();
-  if (kept.open && wide.matches) toggle();
+  unfold(kept.open && wide.matches);
+  if (kept.on) turn(true);
 }

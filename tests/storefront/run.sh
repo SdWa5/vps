@@ -15,7 +15,7 @@
 # look.spec.ts fails when a drawing or the headline font of the theme does not arrive, and when the error page lacks
 # the figure. https.spec.ts fails when the administration or robots.txt names the shop with
 # http. share.spec.ts asks each kind of page for its share links and presses those that need a script. kick.spec.ts
-# reads the rhythm of the 5 in the logo and follows links while the box beside it is open. checkout.spec.ts places one
+# reads the rhythm of the 5 in the logo and follows links while its sound is on. checkout.spec.ts places one
 # guest order with invented data, on the local mirror only.
 #
 # It needs a running Shopware, so it is not part of tests/run.sh and CI. A push

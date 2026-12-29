@@ -2,7 +2,7 @@
    a visitor plays the kick drum, see docs/shopware/theme.md.
 
    kick.js puts the parts into the header. Without a script they stay unseen in
-   the template element. stay.js keeps the box open from page to page.
+   the template element. stay.js keeps the sound on from page to page.
 
    The pattern is 64 sixteenths, four bars. An X is a kick. #}
 {% set sdwa5Pattern = 'X...X...X...X...X...X...X...X.X.X...X..XX...X...X...X.......XXXX' %}
@@ -41,7 +41,7 @@
 
     <button type="button"
             class="sdwa5-kick-switch"
-            aria-pressed="false"
+            aria-expanded="false"
             aria-label="{{ 'sdwa5.kick.switch'|trans|striptags }}"
             title="{{ 'sdwa5.kick.switch'|trans|striptags }}">
         <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
@@ -100,6 +100,15 @@
                 </div>
             {% endfor %}
 
+            <button type="button"
+                    class="sdwa5-kick-play"
+                    aria-pressed="false"
+                    aria-label="{{ 'sdwa5.kick.play'|trans|striptags }}">
+                <svg viewBox="0 0 12 12" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path class="sdwa5-kick-start" d="M2 0l10 6-10 6z"/>
+                    <path class="sdwa5-kick-stop" d="M1 1h10v10H1z"/>
+                </svg>
+            </button>
             <button type="reset" class="sdwa5-kick-reset">{{ 'sdwa5.kick.reset'|trans|sw_sanitize }}</button>
         </div>
     </form>

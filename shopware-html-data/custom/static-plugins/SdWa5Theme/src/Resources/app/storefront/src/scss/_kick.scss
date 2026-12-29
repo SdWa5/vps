@@ -35,20 +35,20 @@
   border: 1px solid var(--sdwa5-border-immutable);
   border-radius: 50%;
 
-  // Only "on" fills it. The mouse still rests on it after the click that turns it off, and a touch screen keeps the
-  // hover of the last tap.
+  // Only the sound fills it. The mouse still rests on it after a click, and a touch screen keeps the hover of the last
+  // tap.
   @media (hover: hover) {
     &:hover {
       color: var(--sdwa5-green-text-immutable);
       border-color: currentColor;
     }
   }
+}
 
-  &[aria-pressed='true'] {
-    color: var(--sdwa5-on-green-immutable);
-    background: var(--sdwa5-green-immutable);
-    border-color: var(--sdwa5-green-immutable);
-  }
+.header-main:has(.sdwa5-kick-play[aria-pressed='true']) .sdwa5-kick-switch {
+  color: var(--sdwa5-on-green-immutable);
+  background: var(--sdwa5-green-immutable);
+  border-color: var(--sdwa5-green-immutable);
 }
 
 // --------------------------------------------------------------------- Box
@@ -200,6 +200,29 @@
   }
 }
 
+.sdwa5-kick-play {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: inherit;
+  background: var(--sdwa5-fill-immutable);
+  border: 1px solid var(--sdwa5-muted-immutable);
+  border-radius: 2px;
+
+  &[aria-pressed='true'] {
+    color: var(--sdwa5-on-green-immutable);
+    background: var(--sdwa5-green-immutable);
+    border-color: var(--sdwa5-green-immutable);
+  }
+
+  &[aria-pressed='true'] .sdwa5-kick-start,
+  &[aria-pressed='false'] .sdwa5-kick-stop {
+    display: none;
+  }
+}
+
 .sdwa5-kick-reset {
   height: 28px;
   padding: 0 12px;
@@ -216,6 +239,11 @@
   }
 
   .sdwa5-kick-reset {
+    height: 36px;
+  }
+
+  .sdwa5-kick-play {
+    width: 40px;
     height: 36px;
   }
 

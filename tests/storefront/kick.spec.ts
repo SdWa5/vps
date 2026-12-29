@@ -8,6 +8,7 @@ const SIXTEENTH = 15000 / 175;
 const LINK = '.header-logo-main-link';
 const SPEAKER = '.sdwa5-kick-switch';
 const BOX = '.sdwa5-kick-box';
+const PLAY = '.sdwa5-kick-play';
 const DOCS = '/docs/build-plans/flexy-folded-horn-hybrid/';
 
 declare global {
@@ -95,29 +96,42 @@ test.describe('on a clock of its own', () => {
   });
 });
 
-test('the speaker plays the pattern again and again until the next click', async ({ page }) => {
+test('the speaker opens and closes the box, and only the button in it stops the sound', async ({ page }) => {
   await open(page);
   const speaker = page.locator(SPEAKER);
   const box = page.locator(BOX);
+  const play = page.locator(PLAY);
   await expect(box).toBeHidden();
+  await expect(speaker).toHaveAttribute('aria-expanded', 'false');
   const off = await speaker.evaluate((button) => getComputedStyle(button).backgroundColor);
 
   await speaker.click();
-  await expect(speaker).toHaveAttribute('aria-pressed', 'true');
-  await expect(speaker).not.toHaveCSS('background-color', off);
   await expect(box).toBeVisible();
+  await expect(speaker).toHaveAttribute('aria-expanded', 'true');
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
+  await expect(speaker).not.toHaveCSS('background-color', off);
   await page.getByLabel('Tempo').fill('250');
   await expect(page.locator('output[name="bpm"]')).toHaveText('250 bpm');
+
+  await speaker.click();
+  await expect(box).toBeHidden();
+  await expect(speaker).not.toHaveCSS('background-color', off);
   await forget(page);
   await expect.poll(async () => (await kicks(page)).length, { timeout: 15_000 }).toBeGreaterThan(marks(PATTERN).length);
 
   await speaker.click();
-  await expect(speaker).toHaveAttribute('aria-pressed', 'false');
-  await expect(speaker).toHaveCSS('background-color', off); // although the mouse still rests on it
-  await expect(box).toBeHidden();
+  await play.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'false');
+  await expect(speaker).toHaveCSS('background-color', off);
   await forget(page);
   await page.waitForTimeout(1000);
   expect(await kicks(page)).toEqual([]);
+
+  await speaker.click();
+  await expect(box).toBeHidden();
+  await expect(speaker).toHaveCSS('background-color', off); // although the mouse still rests on it
+  await speaker.click();
+  await expect(play).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('the page stays where it is when the box opens and closes', async ({ page }) => {
@@ -174,7 +188,7 @@ test('the box shows our kick and brings it back', async ({ page }) => {
   await expect.poll(shown).toEqual(ours);
 });
 
-test.describe('while the box is open', () => {
+test.describe('while the sound is on', () => {
   // The first page notes that it is the first. What a link leads to has the note only while that page still stands.
   const start = async (page: Page, path = '/') => {
     await open(page, path);
@@ -184,6 +198,8 @@ test.describe('while the box is open', () => {
   const isFirst = (page: Page) => page.evaluate(() => window.isFirst === true);
   const headline = (page: Page) => page.locator('main h1');
   const entry = (page: Page, name: string) => page.locator('.main-navigation-link', { hasText: name });
+  const isOn = (page: Page, on = true) => expect(page.locator(PLAY)).toHaveAttribute('aria-pressed', String(on));
+  const goTo = (page: Page, path: string) => page.evaluate((address) => { location.href = address; }, path);
 
   test('it plays on from page to page', async ({ page }) => {
     await start(page);
@@ -192,6 +208,7 @@ test.describe('while the box is open', () => {
     for (const [name, title] of [['Hardware', /hardware/i], ['Docs', /build plans/i], ['Gallery', /gallery/i]] as const) {
       await entry(page, name).click();
       await expect(headline(page)).toHaveText(title);
+      await page.waitForTimeout(250); // 200 ms after the mouse came Shopware would open the menu and take the focus
       await expect(headline(page)).toBeFocused();
       await expect(page).toHaveTitle(title);
       await expect(entry(page, name)).toHaveClass(/active/);
@@ -201,9 +218,15 @@ test.describe('while the box is open', () => {
     await expect(page).toHaveURL(/\/docs\/$/);
     await expect(headline(page)).toHaveText(/docs/i);
 
-    expect(await isFirst(page)).toBe(true);
+    await headline(page).click();
     await expect(page.locator(BOX)).toBeVisible();
-    await expect(page.getByLabel('Bar 1, step 3', { exact: true })).toBeChecked();
+    await page.locator(SPEAKER).click();
+    await entry(page, 'Gallery').click();
+    await expect(headline(page)).toHaveText(/gallery/i);
+    await expect(page.locator(BOX)).toBeHidden();
+    await expect(page.getByLabel('Bar 1, step 3', { exact: true, includeHidden: true })).toBeChecked();
+    expect(await isFirst(page)).toBe(true);
+    await isOn(page);
     await forget(page);
     await expect.poll(async () => (await kicks(page)).length).toBeGreaterThan(4);
   });
@@ -226,7 +249,7 @@ test.describe('while the box is open', () => {
         ).size]),
       }));
       await start(page, '/Gallery/');
-      await page.evaluate((address) => { location.href = address; }, path);
+      await goTo(page, path);
       const loaded = await context.newPage();
       await loaded.goto(path);
       const wanted = await state(loaded);
@@ -240,7 +263,7 @@ test.describe('while the box is open', () => {
     const product = await buyableProduct(request);
     test.skip(!product, 'no product can be bought');
     await start(page, '/Gallery/');
-    await page.evaluate((address) => { location.href = address; }, product!);
+    await goTo(page, product!);
     await expect(headline(page)).toBeFocused();
     expect(await isFirst(page)).toBe(true);
     for (const tab of await page.locator('main [role="tab"]').all()) {
@@ -249,6 +272,9 @@ test.describe('while the box is open', () => {
       await expect(page.locator('main .tab-pane.active')).toHaveCount(1);
     }
 
+    // Before Shopware's script is there, the form would lead to a page of its own.
+    await expect.poll(() => page.evaluate(() => window.PluginManager.getPluginInstances('AddToCart')
+      .filter(({ el }: any) => el.isConnected).length)).toBe(1);
     // The browser answers itself, so nothing reaches the cart of the shop.
     await page.route('**/checkout/line-item/add', (route) =>
       route.fulfill({ contentType: 'text/html', body: '<p class="answer">In the cart</p>' }));
@@ -283,7 +309,7 @@ test.describe('while the box is open', () => {
 
   test('nothing hides behind the header', async ({ page }) => {
     await start(page);
-    await page.evaluate((address) => { location.href = address; }, DOCS);
+    await goTo(page, DOCS);
     await expect(headline(page)).toHaveText(/flexy/i);
     await page.locator('main a[href$="#files"]').first().evaluate((link: HTMLElement) => link.click());
     const tops = () => page.evaluate(() => {
@@ -299,24 +325,50 @@ test.describe('while the box is open', () => {
 
   test('the cart loads as usual, and the page after it has the box open again', async ({ page }) => {
     await start(page);
-    await page.evaluate(() => { location.href = '/checkout/cart'; });
+    await goTo(page, '/checkout/cart');
     await expect(page.locator('body')).toHaveClass(/is-ctl-checkout/);
     expect(await isFirst(page)).toBe(false);
     await expect(page.locator(SPEAKER)).toHaveCount(0);
     await page.goto('/Hardware/');
     await expect(page.locator(BOX)).toBeVisible();
+    await headline(page).click();
+    await isOn(page);
+  });
+
+  test('once it is off, pages load as usual and stay silent', async ({ page }) => {
+    await start(page);
+    await page.locator(PLAY).click();
+    await goTo(page, '/Hardware/');
+    await expect(headline(page)).toHaveText(/hardware/i);
+    expect(await isFirst(page)).toBe(false);
+    await expect(page.locator(BOX)).toBeVisible();
+    await headline(page).click();
+    await isOn(page, false);
+  });
+
+  // A browser lets a page sound only after a click or a key on it.
+  test('the button starts what the browser held back', async ({ page }) => {
+    await start(page);
+    await page.goto('/Hardware/');
+    await expect(page.locator(BOX)).toBeVisible();
+    await isOn(page, false);
+    await page.locator(PLAY).press('Space', { delay: 500 });
+    await isOn(page);
   });
 
   // The browser takes exchanged pages for one document and changes only the address between them.
-  test('the way back leads out of the cart, and on with the box closed', async ({ page }) => {
+  test('the way back leads out of the cart, and on with the sound off', async ({ page }) => {
     await start(page, '/Hardware/');
-    await page.evaluate(() => { location.href = '/Gallery/'; });
+    await goTo(page, '/Gallery/');
     await expect(headline(page)).toHaveText(/gallery/i);
-    await page.evaluate(() => { location.href = '/checkout/cart'; });
+    await goTo(page, '/checkout/cart');
     await expect(page.locator('body')).toHaveClass(/is-ctl-checkout/);
     await page.goBack();
     await expect(headline(page)).toHaveText(/gallery/i);
-    await page.locator(SPEAKER).click();
+    await headline(page).click();
+    await isOn(page);
+    await page.locator(PLAY).click();
+    await isOn(page, false);
     await page.goBack();
     await expect(page).toHaveURL(/\/Hardware\/$/);
     await expect(headline(page)).toHaveText(/hardware/i);
@@ -326,7 +378,7 @@ test.describe('while the box is open', () => {
     await start(page, '/Hardware/');
     await page.locator('.header-cart-btn').first().evaluate((button: HTMLElement) => button.click());
     await expect(page.locator('.offcanvas.show')).toBeVisible();
-    await page.evaluate(() => { location.href = '/Gallery/'; });
+    await goTo(page, '/Gallery/');
     await expect(headline(page)).toHaveText(/gallery/i);
     await expect(page.locator('.offcanvas, .offcanvas-backdrop')).toHaveCount(0);
   });
@@ -334,7 +386,7 @@ test.describe('while the box is open', () => {
   // Shopware's list of products asks for them again on the way back and puts them into the list it finds then.
   test('the products of one page do not follow to the page before', async ({ page }) => {
     await start(page, '/search?search=hoodie');
-    await page.evaluate(() => { location.href = '/Clothing-Merch/'; });
+    await goTo(page, '/Clothing-Merch/');
     await expect(headline(page)).toHaveText(/merch/i);
     const asked: string[] = [];
     page.on('request', (request) => asked.push(new URL(request.url()).pathname));
@@ -345,15 +397,97 @@ test.describe('while the box is open', () => {
   });
 
   test.describe('on a phone', () => {
-    test.use({ viewport: { width: 390, height: 844 } });
+    test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-    test('the next page has it closed', async ({ page }) => {
-      await start(page);
-      await page.evaluate(() => { location.href = '/Hardware/'; });
+    // The cookie bar lies over the lower part of the page until it is answered, which Shopware notes in two cookies.
+    test.beforeEach(async ({ page, context }) => {
+      await page.goto('/');
+      await page.locator('.js-cookie-permission-button button').first().tap();
+      await expect.poll(async () => (await context.cookies()).map(({ name }) => name)).toContain('cookie-config-hash');
+    });
+
+    test('a link, a tap beside the box and the way back close it, scrolling does not', async ({ page }) => {
+      await start(page, '/Hardware/');
+      const speaker = page.locator(SPEAKER);
+      const box = page.locator(BOX);
+      await page.locator('main a[href*="/docs/build-plans/"]:visible').first().tap();
+      await expect(headline(page)).toBeFocused();
+      await expect(page).toHaveURL(/build-plans/);
+      await expect(box).toBeHidden();
+
+      await speaker.tap();
+      await expect(box).toBeVisible();
+      const client = await page.context().newCDPSession(page);
+      const finger = (type: 'touchStart' | 'touchMove' | 'touchEnd', ...heights: number[]) =>
+        client.send('Input.dispatchTouchEvent', { type, touchPoints: heights.map((y) => ({ x: 195, y })) });
+      await finger('touchStart', 780);
+      for (let y = 760; y >= 600; y -= 20) await finger('touchMove', y);
+      await finger('touchEnd');
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+      await expect(box).toBeVisible();
+      await page.waitForTimeout(1000); // A tap on a page that still glides only stops it.
+      await page.touchscreen.tap(3, 800); // the margin beside the text
+      await expect(box).toBeHidden();
+
+      await speaker.tap();
+      await expect(box).toBeVisible();
+      await page.goBack();
       await expect(headline(page)).toHaveText(/hardware/i);
-      expect(await isFirst(page)).toBe(false);
+      await expect(box).toBeHidden();
+      await isOn(page);
+      expect(await isFirst(page)).toBe(true);
+    });
+
+    // Shopware gives the focus back to the button of the menu, and the way back closes the menu.
+    test('the menu leads on, and closes on the page it is on', async ({ page }) => {
+      const menu = page.locator('.offcanvas.show');
+      const openMenu = async () => {
+        await page.locator('[data-off-canvas-menu]:visible').first().tap();
+        await expect(menu).toHaveCSS('transform', 'none');
+      };
+      await start(page, '/Hardware/');
+      await openMenu();
+      await expect(page.locator(BOX)).toBeHidden();
+      await menu.locator('.is-home-link').tap();
+      await menu.getByRole('link', { name: 'Gallery' }).tap();
+      await expect(headline(page)).toHaveText(/gallery/i);
+      await expect(page.locator('.offcanvas, .offcanvas-backdrop')).toHaveCount(0);
+      await page.waitForTimeout(500);
+      await expect(headline(page)).toBeFocused();
+
+      await page.goBack();
+      await expect(headline(page)).toHaveText(/hardware/i);
+      await page.evaluate(() => scrollTo({ top: 900, behavior: 'instant' }));
+      await openMenu();
+      await page.goBack();
+      await expect(menu).toHaveCount(0);
+      await page.waitForTimeout(500);
+      expect(await page.evaluate(() => scrollY)).toBe(900);
+      expect(await isFirst(page)).toBe(true);
+    });
+
+    test('a heading stands right below the header when its link closes the box', async ({ page }) => {
+      await start(page, '/docs/build-plans/enclosure-types/');
+      await page.locator('main .text a[href^="#"]:visible').first().tap();
+      await expect(page.locator(BOX)).toBeHidden();
+      const gap = () => page.evaluate(() => {
+        const [header, heading] = ['.header-main', location.hash]
+          .map((part) => document.querySelector(part)!.getBoundingClientRect());
+        return Math.round(heading.top - header.bottom);
+      });
+      await expect.poll(gap).toBeLessThan(60);
+      expect(await gap()).toBeGreaterThanOrEqual(0);
+    });
+
+    test('the page after the cart has the box closed and goes on', async ({ page }) => {
+      await start(page);
+      await goTo(page, '/checkout/cart');
+      await expect(page.locator('body')).toHaveClass(/is-ctl-checkout/);
+      await page.goto('/Hardware/');
       await expect(page.locator(SPEAKER)).toBeVisible();
       await expect(page.locator(BOX)).toBeHidden();
+      await headline(page).tap();
+      await isOn(page);
     });
   });
 });

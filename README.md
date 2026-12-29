@@ -319,7 +319,7 @@ fails when the core CSS sets the brand green or red as text colour for a selecto
 a text of ten pages or of the search window misses the contrast of WCAG AA in light or dark mode, or when a form field
 shows a colour of the core in dark mode. The look spec fails when a drawing or the headline font does not arrive, and
 when the error page lacks its figure. The share spec presses the share links as a computer and as a phone, and the kick
-spec reads the rhythm of the 5 in the logo and follows links while its box is open. The https spec fails when the
+spec reads the rhythm of the 5 in the logo and follows links while its sound is on. The https spec fails when the
 administration or `robots.txt` names the shop with http. The checkout spec places a guest order with invented data and
 runs only against `localhost`. The suite needs a running Shopware, so it is not part of `tests/run.sh` or CI. Run it
 after a theme or policy deploy, or against the mirror before one.

@@ -8,7 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- `docs/shopware/TODO.md`: item 23.6, the kick plays on from page to page on a phone, too
 - `docs/shopware/TODO.md`: item 27, a dry run of `sync.sh` that names settings the write would remove
 - `docs/shopware/TODO.md`: item 26, a test image that would push out the one for a rollback
 - `docs/shopware/TODO.md`: item 25, the title of the phone menu and the number at the cart
@@ -121,6 +120,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.150.0] - 2026-12-30
+
+### Added
+
+- SdWa5Theme 1.10.0: a button in the box of the kick that stops and starts the sound
+- `docs/shopware/TODO.md`: item 29, a 3D viewer of our own on the speaker pages, and item 30, the 3D builder inside the
+  website
+
+### Changed
+
+- SdWa5Theme 1.10.0: the speaker beside the logo opens and closes the box and no longer stops the sound. It is green
+  while there is sound, also with the box closed
+- SdWa5Theme 1.10.0: the kick plays on from page to page on every screen, also with the box closed
+- SdWa5Theme 1.10.0: below 992 px a followed link, a tap beside the box and the way back close it
+
+### Fixed
+
+- SdWa5Theme 1.10.0: a menu no longer opens over the next page when the mouse has just reached its entry
 
 ## [1.149.0] - 2026-12-29
 

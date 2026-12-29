@@ -3984,16 +3984,16 @@
         },
         {
             "name": "masterminds/html5",
-            "version": "2.14.0",
+            "version": "2.15.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Masterminds/html5-php.git",
-                "reference": "c5f3b76a93ceee2344b916078e0eda8e2f1118ff"
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/c5f3b76a93ceee2344b916078e0eda8e2f1118ff",
-                "reference": "c5f3b76a93ceee2344b916078e0eda8e2f1118ff",
+                "url": "https://api.github.com/repos/Masterminds/html5-php/zipball/22508b6c6e2c2755476053289eb98a7241717519",
+                "reference": "22508b6c6e2c2755476053289eb98a7241717519",
                 "shasum": ""
             },
             "require": {
@@ -4046,10 +4046,10 @@
             ],
             "support": {
                 "issues": "https://github.com/Masterminds/html5-php/issues",
-                "source": "https://github.com/Masterminds/html5-php/tree/2.14.0"
+                "source": "https://github.com/Masterminds/html5-php/tree/2.15.1"
             },
-            "time": "2026-12-28T16:04:39+00:00",
-            "published-time": "2026-12-28T16:06:13+00:00"
+            "time": "2026-12-28T19:30:37+00:00",
+            "published-time": "2026-12-28T19:32:46+00:00"
         },
         {
             "name": "mcp/sdk",
@@ -4965,16 +4965,16 @@
         },
         {
             "name": "php-di/php-di",
-            "version": "7.1.2",
+            "version": "7.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PHP-DI/PHP-DI.git",
-                "reference": "56c4000eed389b9290fb2590f6c82d9ed626c976"
+                "reference": "355f110f31b825364888ece5f46d7b089d4a8622"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PHP-DI/PHP-DI/zipball/56c4000eed389b9290fb2590f6c82d9ed626c976",
-                "reference": "56c4000eed389b9290fb2590f6c82d9ed626c976",
+                "url": "https://api.github.com/repos/PHP-DI/PHP-DI/zipball/355f110f31b825364888ece5f46d7b089d4a8622",
+                "reference": "355f110f31b825364888ece5f46d7b089d4a8622",
                 "shasum": ""
             },
             "require": {
@@ -5022,7 +5022,7 @@
             ],
             "support": {
                 "issues": "https://github.com/PHP-DI/PHP-DI/issues",
-                "source": "https://github.com/PHP-DI/PHP-DI/tree/7.1.2"
+                "source": "https://github.com/PHP-DI/PHP-DI/tree/7.1.3"
             },
             "funding": [
                 {
@@ -5030,8 +5030,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-20T18:25:54+00:00",
-            "published-time": "2026-12-20T18:26:31+00:00"
+            "time": "2026-12-29T10:01:35+00:00",
+            "published-time": "2026-12-29T10:02:14+00:00"
         },
         {
             "name": "php-http/discovery",
@@ -14506,16 +14506,16 @@
         },
         {
             "name": "zircote/swagger-php",
-            "version": "6.20.4",
+            "version": "6.20.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/zircote/swagger-php.git",
-                "reference": "52063c0fbcc4067c037c05c85378f0b954d099aa"
+                "reference": "cbd9d7b5d3d6cd83239ecddde103052842a2ccfb"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/zircote/swagger-php/zipball/52063c0fbcc4067c037c05c85378f0b954d099aa",
-                "reference": "52063c0fbcc4067c037c05c85378f0b954d099aa",
+                "url": "https://api.github.com/repos/zircote/swagger-php/zipball/cbd9d7b5d3d6cd83239ecddde103052842a2ccfb",
+                "reference": "cbd9d7b5d3d6cd83239ecddde103052842a2ccfb",
                 "shasum": ""
             },
             "require": {
@@ -14587,7 +14587,7 @@
             ],
             "support": {
                 "issues": "https://github.com/zircote/swagger-php/issues",
-                "source": "https://github.com/zircote/swagger-php/tree/6.20.4"
+                "source": "https://github.com/zircote/swagger-php/tree/6.20.5"
             },
             "funding": [
                 {
@@ -14595,8 +14595,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-11T21:52:50+00:00",
-            "published-time": "2026-11-11T21:56:14+00:00"
+            "time": "2026-12-29T00:52:50+00:00",
+            "published-time": "2026-12-29T00:55:09+00:00"
         }
     ],
     "packages-dev": [
@@ -15081,16 +15081,16 @@
         },
         {
             "name": "phpunit/php-code-coverage",
-            "version": "14.7.2",
+            "version": "14.7.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/php-code-coverage.git",
-                "reference": "022e3b1a89074124fb67c4f5fb64bfe93ba6b3b1"
+                "reference": "f67d86d0fb16dc2cb23b32fd2aa80f2f279a4b2c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/022e3b1a89074124fb67c4f5fb64bfe93ba6b3b1",
-                "reference": "022e3b1a89074124fb67c4f5fb64bfe93ba6b3b1",
+                "url": "https://api.github.com/repos/sebastianbergmann/php-code-coverage/zipball/f67d86d0fb16dc2cb23b32fd2aa80f2f279a4b2c",
+                "reference": "f67d86d0fb16dc2cb23b32fd2aa80f2f279a4b2c",
                 "shasum": ""
             },
             "require": {
@@ -15108,7 +15108,7 @@
                 "sebastian/version": "^7.1.0"
             },
             "require-dev": {
-                "phpunit/phpunit": "^13.5.5"
+                "phpunit/phpunit": "^13.5.6"
             },
             "suggest": {
                 "ext-pcov": "PHP extension that provides line coverage",
@@ -15146,7 +15146,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/php-code-coverage/issues",
                 "security": "https://github.com/sebastianbergmann/php-code-coverage/security/policy",
-                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.7.2"
+                "source": "https://github.com/sebastianbergmann/php-code-coverage/tree/14.7.3"
             },
             "funding": [
                 {
@@ -15162,8 +15162,8 @@
                     "type": "thanks_dev"
                 }
             ],
-            "time": "2026-12-25T11:13:58+00:00",
-            "published-time": "2026-12-25T11:15:41+00:00"
+            "time": "2026-12-29T05:16:29+00:00",
+            "published-time": "2026-12-29T05:20:35+00:00"
         },
         {
             "name": "phpunit/php-file-iterator",
@@ -15464,16 +15464,16 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "13.5.6",
+            "version": "13.5.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "cec4af361fc0d39ea676e0320d8a74806c2730f7"
+                "reference": "ccc1b6a882b5cc684ea992cd5b82e2e3c07b8c32"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/cec4af361fc0d39ea676e0320d8a74806c2730f7",
-                "reference": "cec4af361fc0d39ea676e0320d8a74806c2730f7",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/ccc1b6a882b5cc684ea992cd5b82e2e3c07b8c32",
+                "reference": "ccc1b6a882b5cc684ea992cd5b82e2e3c07b8c32",
                 "shasum": ""
             },
             "require": {
@@ -15486,7 +15486,7 @@
                 "phar-io/manifest": "^2.0.4",
                 "phar-io/version": "^3.2.1",
                 "php": ">=8.4.1",
-                "phpunit/php-code-coverage": "^14.7.2",
+                "phpunit/php-code-coverage": "^14.7.3",
                 "phpunit/php-file-iterator": "^7.0.2",
                 "phpunit/php-invoker": "^7.0.0",
                 "phpunit/php-text-template": "^6.0.1",
@@ -15504,7 +15504,7 @@
                 "sebastian/type": "^7.0.2",
                 "sebastian/version": "^7.1.0",
                 "sebastian/version-requirement": "^1.0.0",
-                "staabm/side-effects-detector": "^1.0.5"
+                "staabm/side-effects-detector": "^1.0.6"
             },
             "bin": [
                 "phpunit"
@@ -15544,7 +15544,7 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
                 "security": "https://github.com/sebastianbergmann/phpunit/security/policy",
-                "source": "https://github.com/sebastianbergmann/phpunit/tree/13.5.6"
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/13.5.7"
             },
             "funding": [
                 {
@@ -15552,8 +15552,8 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-25T13:20:21+00:00",
-            "published-time": "2026-12-25T13:22:23+00:00"
+            "time": "2026-12-29T06:18:20+00:00",
+            "published-time": "2026-12-29T06:20:32+00:00"
         },
         {
             "name": "sebastian/cli-parser",

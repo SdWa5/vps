@@ -31,8 +31,8 @@ site_block() {
     ! grep -qE 'import docs|file_server' <<<"$block" || false
 }
 
-@test "only sdwa5.org carries a CSP, so the other sites keep their upstream behaviour" {
-    [ "$(grep -cE '^[[:space:]]*header .*Content-Security-Policy' "$REPO_ROOT/Caddyfile")" -eq 1 ]
+@test "only sdwa5.org and 3d.sdwa5.org carry a CSP, so the other sites keep their upstream behaviour" {
+    [ "$(grep -cE '^[[:space:]]*header .*Content-Security-Policy' "$REPO_ROOT/Caddyfile")" -eq 2 ]
     # The search of the docs is WebAssembly.
     site_block https://sdwa5.org | grep -q "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';"
 }
@@ -63,7 +63,7 @@ site_block() {
         vault.sdwa5.org:vault.sdwa5.org erp.sdwa5.org:erp.sdwa5.org \
         paper.sdwa5.org:paper.sdwa5.org paper.ripper.sdwa5.org:paper.ripper.sdwa5.org \
         chimodiazz.sdwa5.org:chimodiazz.sdwa5.org docs.sdwa5.org:docs.sdwa5.org \
-        www.sdwa5.org:www.sdwa5.org; do
+        www.sdwa5.org:www.sdwa5.org 3d.sdwa5.org:3d.sdwa5.org; do
         block="$(site_block "${pair%:*}")"
         grep -q "import access_log ${pair##*:}\$" <<<"$block" || { echo "no access log in ${pair%:*}"; return 1; }
     done
@@ -168,4 +168,15 @@ docs_rules() {
     grep -qF 'redir @docs_text https://github.com/SdWa5/dsp/blob/main/docs/{re.1} 302' <<<"$block"
     grep -qF 'redir /dsp/automation.md /docs/software/dsp-editor/auto-eq/ 301' <<<"$block"
     grep -qF 'redir /dsp/protocol.md /docs/software/dsp-editor/protocol/ 301' <<<"$block"
+}
+
+@test "3d.sdwa5.org is served from its built pages, asks search engines to stay away and loads nothing from elsewhere" {
+    local block
+    block="$(site_block 3d.sdwa5.org)"
+    grep -qE '^\s+header X-Robots-Tag noindex$' <<<"$block"
+    grep -qE '^\s+header Cache-Control no-cache$' <<<"$block"
+    grep -qE '^\s+header X-Content-Type-Options nosniff$' <<<"$block"
+    grep -qFx "    header Content-Security-Policy \"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'\"" <<<"$block"
+    ! grep -q 'https\?:' <<<"$block" || false
+    grep -qE '^\s+root \* /opt/docker/docs-src/3d/public$' <<<"$block"
 }

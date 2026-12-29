@@ -324,3 +324,20 @@ www.sdwa5.org {
     header Strict-Transport-Security "max-age=31536000"
     redir https://sdwa5.org{uri} 301
 }
+
+3d.sdwa5.org {
+    import hide_server_headers
+    import access_log 3d.sdwa5.org
+    header Strict-Transport-Security "max-age=31536000"
+    # Unlisted for now. Without this line search engines may list the page, see docs/docs-site.md.
+    header X-Robots-Tag noindex
+    # A new build keeps its file names, so a browser asks each time whether its copy is still the current one.
+    header Cache-Control no-cache
+    header X-Content-Type-Options nosniff
+    # The page loads its assets from this origin and runs PHP as WebAssembly in a worker. blob: is for the pictures
+    # inside a model, which the browser reads from its own memory.
+    header Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    encode zstd gzip
+    root * /opt/docker/docs-src/3d/public
+    file_server
+}

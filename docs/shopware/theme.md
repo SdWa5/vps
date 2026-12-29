@@ -185,7 +185,7 @@ own and nothing in it is traced or copied.
   burger opens the offcanvas menu instead.
 - **On a phone the header keeps one row**, from a width of 320 px on. Below 390 px the logo shrinks to 87×36 px, and
   below 356 px the donation button loses its heart. Beside a cart the button is only its heart below 610 px, and beside
-  account and cart it is gone below 349 px. The offcanvas menu and the footer still have the link.
+  account and cart it is gone below 358 px. The offcanvas menu and the footer still have the link.
 - **The navigation flyout** spaces its rows of categories with a row gap. The core uses a bottom margin
   on each column, which left 30 px of empty space below the last row.
 - **The logo** is `assets/logo/sdwa5-logo.webp`, 213×88 px shown at 107×44 px, built from the live
@@ -339,16 +339,29 @@ and tablets.
 
 ## The kicking 5
 
-On the homepage the 5 of the header logo kicks like the bass drum of a free tekno set. A green 5 lies exactly above the
-red one and shows only while it kicks. The headline swells by 6 % with it.
+The 5 of the header logo kicks like the bass drum of a free tekno set. A green 5 lies exactly above the red one and
+shows only while it kicks. On the homepage the headline swells by 6 % with it.
 
-- **It kicks for three bars** when the page opens, and again as long as the mouse rests on the logo. With
+- **It kicks for three bars** when the homepage opens, and on every page as long as the mouse rests on the logo. With
   `prefers-reduced-motion` both stand still.
 - **The speaker beside the logo** turns the sound on and opens a box below the header. In it a visitor changes the
   pattern of 64 sixteenths, the tempo from 120 to 250 bpm, the pitch from C0 to C4, the sound and the wave, adds
   distortion or squeezes the kick. The pattern repeats until the speaker is pressed again. It starts with the kick the
-  owner set on 2026-12-28, 175 bpm and a square wave on G#0 (26 Hz).
-- **The parts come with the homepage** in a `<template>`, and `assets/js/kick.js` puts them into the header. The header is
+  owner set on 2026-12-29, a deep sine wave on G#0 (26 Hz) at 175 bpm with 15 % distortion and 70 % pump.
+- **The box stays open from page to page** on a screen from 992 px on. A new page would end the sound, and Firefox often
+  keeps the next one silent until a click. So `assets/js/stay.js` exchanges the content of the page instead, through the
+  [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) of the browser, and header, box and
+  sound stay. With the box closed every page loads as usual. The browser takes exchanged pages for one document, so the
+  script also changes them on the way back, even once the box is closed.
+- **Some pages still load** while the box is open: the cart, the checkout and the account, which have no speaker, a page
+  in another language, and every page in a browser without the Navigation API. The next page with a speaker opens the box
+  again. On a phone it stays closed there, because it would cover half of the page.
+- **The tab keeps pattern and faders** in `sessionStorage` (`sdwa5-kick`) for these pages, only for a visitor who opened
+  the box and only until the tab closes. A visitor who never opens it has nothing stored.
+- **What `stay.js` needs from Shopware** are the facts about a page that its `<head>` writes into `window`, and two
+  private functions of the menu, `_closeAllDropdowns` and `_setCurrentPage`. When one of them is gone, each page loads
+  as usual. The kick spec shows that before an update goes live, because it compares exchanged pages with loaded ones.
+- **The parts come with each page** in a `<template>`, and `assets/js/kick.js` puts them into the header. The header is
   one cached answer for all pages and does not know on which one it stands.
 - **The browser makes the sound itself**, so no file loads. While it is on, its clock leads the picture, because a timer is
   not exact enough for a rhythm.
@@ -463,8 +476,9 @@ frames and that the error page shows the figure.
 `tests/storefront/share.spec.ts` asks each kind of page for its share links and presses the entries that need a script, as
 a computer, as a phone and without JavaScript.
 
-`tests/storefront/kick.spec.ts` reads the rhythm of the 5 and of the headline on a clock that it moves on itself, and
-works the box with speaker, faders and reset.
+`tests/storefront/kick.spec.ts` reads the rhythm of the 5 and of the headline on a clock that it moves on itself, works
+the box with speaker, faders and reset, and follows links while it is open. An exchanged page has to equal the loaded
+one.
 
 `tests/storefront/layout.spec.ts` measures the header at every width of a phone from 320 px on, with an empty and a filled
 cart.

@@ -1,16 +1,5 @@
-import { test, expect, type APIRequestContext } from '@playwright/test';
-import { sitemapPages } from './sitemap';
-
-// The path of the first product that can be bought.
-async function buyableProduct(request: APIRequestContext): Promise<string | undefined> {
-  for (const path of await sitemapPages(request)) {
-    const html = await (await request.get(path)).text();
-    if (html.includes('id="productDetailPageBuyProductForm"') && html.includes('btn-buy')) {
-      return path;
-    }
-  }
-  return undefined;
-}
+import { test, expect } from '@playwright/test';
+import { buyableProduct } from './sitemap';
 
 // One guest order with invented data, from the product page to the order
 // number. An order on the live shop would be a real one, so this runs only on

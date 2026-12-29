@@ -15,8 +15,8 @@
 # look.spec.ts fails when a drawing or the headline font of the theme does not arrive, and when the error page lacks
 # the figure. https.spec.ts fails when the administration or robots.txt names the shop with
 # http. share.spec.ts asks each kind of page for its share links and presses those that need a script. kick.spec.ts
-# reads the rhythm of the 5 in the logo and opens the box beside it. checkout.spec.ts places one guest order with
-# invented data, on the local mirror only.
+# reads the rhythm of the 5 in the logo and follows links while the box beside it is open. checkout.spec.ts places one
+# guest order with invented data, on the local mirror only.
 #
 # It needs a running Shopware, so it is not part of tests/run.sh and CI. A push
 # would otherwise be judged by what is deployed rather than by what was pushed.
@@ -30,7 +30,7 @@
 #   tests/storefront/run.sh --project theme-colours   only the colours of the theme
 #   tests/storefront/run.sh --project look        only the drawings and the headline font
 #   tests/storefront/run.sh --project share       only the share links
-#   tests/storefront/run.sh --project kick        only the kick drum of the homepage
+#   tests/storefront/run.sh --project kick        only the kick drum and its box
 #   tests/storefront/run.sh --project checkout    only the test order, on the mirror
 #   tests/storefront/run.sh --project phone-dark  any other playwright test argument
 #

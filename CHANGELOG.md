@@ -124,6 +124,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.156.0] - 2026-12-30
+
+### Added
+
+- `tools/shopware/sync/docs-and-search.json`: the homepage tile of the docs with a picture, a bass cabinet cut open
+
+### Changed
+
+- SdWa5Theme 1.12.0: a homepage tile with a picture takes half a row, so the docs and Speaker Simulator 5 stand side by
+  side. On a tablet the picture stands above the text
+- `tests/storefront/layout.spec.ts`: two tiles with a picture fill a row
+
 ## [1.155.0] - 2026-12-30
 
 ### Added

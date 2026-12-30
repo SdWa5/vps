@@ -105,11 +105,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - TODO items 52 to 58 renumbered to 51 to 57
 - `docs/backup.md`: the My Drive copy of the repository is gone, no longer a fallback
 - `TODO.md`, `docs/`: internal items are kept outside this repository, descriptions shortened
-- `TODO.md`: item 46 counts the old Dolibarr tasks again, 15 are open
 - `chimodiazz-placeholder/index.html`: the contact is info@sdwa5.org
 
 ### Removed
 
+- `TODO.md`: item 46, done, the old Dolibarr tasks are at 100 %
 - `TODO.md`: item 56, done
 - `TODO.md`, `docs/shopware/TODO.md` and this file: inline effort estimates (public repo)
 - `TODO.md` item 51, done

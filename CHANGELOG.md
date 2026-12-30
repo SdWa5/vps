@@ -124,6 +124,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.157.0] - 2026-12-30
+
+### Changed
+
+- shop image 6.7.17.1-10: rebuilt from the merged files
+
 ## [1.156.0] - 2026-12-30
 
 ### Added

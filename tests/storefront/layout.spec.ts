@@ -183,17 +183,32 @@ test.describe('desktop header', () => {
     expect(Math.abs(Math.min(...gaps)), `px between text and padding per tile: ${gaps}`).toBeLessThanOrEqual(TOLERANCE);
   });
 
-  // The class goes onto the last tile, so the rule is measured on a shop without such a tile too.
-  test('a homepage tile with a picture has a row of its own', async ({ page }) => {
+  // Only the first two tiles stay, and the class goes onto the second, so the rule is measured on every shop.
+  test('a homepage tile with a picture fills the row beside another tile', async ({ page }, testInfo) => {
     await openHome(page);
-    const missing = await page.locator('.cms-section.sdwa5-tiles .cms-block').last().evaluate(tile => {
-      tile.classList.add('cms-block-image-text');
-      const row = getComputedStyle(tile.parentElement!);
-      return tile.parentElement!.clientWidth - parseFloat(row.paddingLeft) - parseFloat(row.paddingRight)
-        - tile.getBoundingClientRect().width;
+    const row = await page.locator('.cms-section.sdwa5-tiles > .cms-section-default').evaluate(element => {
+      const [first, second, ...others] = element.querySelectorAll('.cms-block');
+      others.forEach(tile => tile.remove());
+      first.classList.remove('cms-block-image-text');
+      second.classList.add('cms-block-image-text');
+      const style = getComputedStyle(element);
+      const outer = element.getBoundingClientRect();
+      const [one, two] = [first.getBoundingClientRect(), second.getBoundingClientRect()];
+      return {
+        left: one.left - outer.left - parseFloat(style.paddingLeft),
+        right: outer.right - parseFloat(style.paddingRight) - two.right,
+        top: two.top - one.top,
+        below: two.top - one.bottom,
+      };
     });
 
-    expect(Math.abs(missing), `${missing} px missing to the whole row`).toBeLessThanOrEqual(TOLERANCE);
+    expect(Math.abs(row.left), `${row.left} px free on the left`).toBeLessThanOrEqual(TOLERANCE);
+    expect(Math.abs(row.right), `${row.right} px free on the right`).toBeLessThanOrEqual(TOLERANCE);
+    if (testInfo.project.name.startsWith('phone')) {
+      expect(row.below, 'stacked on a phone').toBeGreaterThan(0);
+    } else {
+      expect(Math.abs(row.top), `${row.top} px between their tops`).toBeLessThanOrEqual(TOLERANCE);
+    }
   });
 });
 

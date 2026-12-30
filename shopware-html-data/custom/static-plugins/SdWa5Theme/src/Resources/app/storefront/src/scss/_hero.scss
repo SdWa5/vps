@@ -144,7 +144,7 @@
 // wrapping flex row and every block a card in the chimodiazz style. At most
 // three cards share a row and a shorter last row is centred, so five tiles
 // read 3 + 2 instead of leaving one alone. Below 768 px they stack. A tile with
-// a picture beside its text, the core's image-text block, has a row of its own.
+// a picture beside its text, the core's image-text block, takes the room of two.
 
 .cms-section.sdwa5-tiles {
   > .cms-section-default {
@@ -217,7 +217,18 @@
 }
 
 @media (min-width: 768px) {
-  .cms-section.sdwa5-tiles .cms-block:not(.cms-block-image-text) {
-    flex-basis: calc((100% - 3rem) / 3);
+  .cms-section.sdwa5-tiles {
+    .cms-block {
+      flex-basis: calc((100% - 3rem) / 3);
+    }
+
+    .cms-block-image-text {
+      flex-basis: calc((100% - 3rem) / 3 * 2 + 1.5rem);
+    }
+
+    // The picture makes its row higher than the text of the tile before it.
+    .cms-block:has(+ .cms-block-image-text) {
+      align-items: center;
+    }
   }
 }

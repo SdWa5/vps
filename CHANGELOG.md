@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `docs/shopware/TODO.md`: item 31 proposes a darker surface in dark mode
 - `tools/shopware/slot-edits/artists-and-friends.json`: RabbiTek on the page Artists & Friends
 - `docs/shopware/TODO.md`: item 23.8, the kick on a real iPhone, and item 32, a warning of the style compiler
 - `TODO.md`: item 71, own test programs left out of the page counts

@@ -1,0 +1,64 @@
+{
+  "languages": {
+    "en": "2fbb5fe2e29a4d70aa5854ce7ce3e20b",
+    "de": "019c36d736207216a1f1d943de40f765"
+  },
+  "edits": [
+    {
+      "label": "Homepage, line below the name (en)",
+      "slot": "5f97f638b34444a68d211f5367aabcb6",
+      "lang": "en",
+      "old": "30 kW RMS speaker power · 50 kW RMS amplifier power",
+      "new": "37 kW RMS speaker power · 66 kW RMS amplifier power"
+    },
+    {
+      "label": "Homepage, line below the name (de)",
+      "slot": "5f97f638b34444a68d211f5367aabcb6",
+      "lang": "de",
+      "old": "30 kW RMS Lautsprecherleistung &middot; 50 kW RMS Verstärkerleistung",
+      "new": "37 kW RMS Lautsprecherleistung &middot; 66 kW RMS Verstärkerleistung"
+    },
+    {
+      "label": "Homepage, tile Hardware (en)",
+      "slot": "019f145440ab710cb36f4a9674a265fd",
+      "lang": "en",
+      "old": "active sound system — 30 kW RMS.",
+      "new": "active sound system — 37 kW RMS."
+    },
+    {
+      "label": "Homepage, tile Hardware (de)",
+      "slot": "019f145440ab710cb36f4a9674a265fd",
+      "lang": "de",
+      "old": "Aktivsystem — 30 kW RMS.",
+      "new": "Aktivsystem — 37 kW RMS."
+    },
+    {
+      "label": "About SdWa5 (en)",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "en",
+      "old": "30 kW RMS speaker power. 50 kW RMS amplifier power.",
+      "new": "37 kW RMS speaker power. 66 kW RMS amplifier power."
+    },
+    {
+      "label": "About SdWa5 (de)",
+      "slot": "a5bbd092edfe48ad89159db152c606d0",
+      "lang": "de",
+      "old": "30 kW RMS Lautsprecherleistung. 50 kW RMS Verstärkerleistung.",
+      "new": "37 kW RMS Lautsprecherleistung. 66 kW RMS Verstärkerleistung."
+    },
+    {
+      "label": "Hardware, first paragraph (en)",
+      "slot": "019f14287889719aaa533225b8a2d1f9",
+      "lang": "en",
+      "old": "active sound system with 30 kW RMS.",
+      "new": "active sound system with 37 kW RMS."
+    },
+    {
+      "label": "Hardware, first paragraph (de)",
+      "slot": "019f14287889719aaa533225b8a2d1f9",
+      "lang": "de",
+      "old": "Sound System mit 30 kW RMS.",
+      "new": "Sound System mit 37 kW RMS."
+    }
+  ]
+}

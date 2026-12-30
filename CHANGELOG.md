@@ -124,6 +124,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.157.1] - 2026-12-30
+
+### Added
+
+- `tools/shopware/slot-edits/power-figures.json`: 37 kW RMS of speakers and 66 kW RMS of amplifiers on the homepage,
+  About SdWa5 and the Hardware page
+
+### Changed
+
+- `tools/shopware/sync/docs-and-search.json`, `tools/shopware/sync/hardware.json`: 37 kW RMS instead of 30
+- `docs/shopware/content-cms.md`: what the power figures add up from and where they stand
+
 ## [1.157.0] - 2026-12-30
 
 ### Changed

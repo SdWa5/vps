@@ -196,6 +196,14 @@ of each there are. Settings, delays, gains, routing and what drives what change 
 the [docs](https://sdwa5.org/docs/dsp/stack.html), which the page links. Its texts are in
 [`tools/shopware/sync/hardware.json`](../../tools/shopware/sync/hardware.json).
 
+**The power of the system is a sum of that page.** The speakers add up to 37 kW RMS from the number and the power of
+each enclosure. The amplifiers add up to 66 kW from the RMS power that sellers state at 2 Ω, where the TIP10000q takes
+the figure of the FP10000Q. The M60D and the spare EP4000 are not in that sum. The figures stand on the homepage, on
+About SdWa5, on the Hardware page and in two descriptions for search engines, in both languages. A new speaker or
+amplifier changes them in
+[`tools/shopware/slot-edits/power-figures.json`](../../tools/shopware/slot-edits/power-figures.json) and the two files
+in `tools/shopware/sync/`.
+
 **The homepage sections carry the classes the theme styles, and they have to stay.** The hero image section
 (position 0) is `full_width` with the class `sdwa5-hero`, the hero text section (position 1) has
 `sdwa5-hero-text`, and the tiles section (position 2) has `sdwa5-tiles`. Without them the hero is no longer

@@ -10,7 +10,7 @@
             "config": {
               "content": {
                 "source": "static",
-                "value": "<h1>Sound System Hardware</h1>\n<p>SdWa5 runs a self-built, fully active sound system with 30 kW RMS. All enclosures are self-built except two original Tecnare tops. Signal chain: mixer → DSP 8×8 → amplifiers → speakers.</p>\n<p>How it is set changes with every event. The <a href=\"/docs/dsp/stack.html\">settings</a>, the <a href=\"/docs/dsp/wiring.html\">wiring</a> and the <a href=\"/docs/dsp/measurements.html\">measurements</a> are in our docs. Our <a href=\"/docs/sound-reinforcement/\">handbook</a> explains how live sound works.</p>"
+                "value": "<h1>Sound System Hardware</h1>\n<p>SdWa5 runs a self-built, fully active sound system with 37 kW RMS. All enclosures are self-built except two original Tecnare tops. Signal chain: mixer → DSP 8×8 → amplifiers → speakers.</p>\n<p>How it is set changes with every event. The <a href=\"/docs/dsp/stack.html\">settings</a>, the <a href=\"/docs/dsp/wiring.html\">wiring</a> and the <a href=\"/docs/dsp/measurements.html\">measurements</a> are in our docs. Our <a href=\"/docs/sound-reinforcement/\">handbook</a> explains how live sound works.</p>"
               }
             }
           },
@@ -18,7 +18,7 @@
             "config": {
               "content": {
                 "source": "static",
-                "value": "<h1>Sound-System-Hardware</h1>\n<p>SdWa5 betreibt ein selbst gebautes, vollaktives Sound System mit 30 kW RMS. Bis auf zwei originale Tecnare-Tops sind alle Gehäuse Eigenbau. Signalkette: Mixer → DSP 8×8 → Verstärker → Lautsprecher.</p>\n<p>Wie es eingestellt ist, ändert sich mit jedem Event. Die <a href=\"/de/docs/dsp/stack.html\">Einstellungen</a>, die <a href=\"/de/docs/dsp/wiring.html\">Verkabelung</a> und die <a href=\"/de/docs/dsp/measurements.html\">Messungen</a> stehen in unserer englischen Doku. Unser <a href=\"/de/docs/sound-reinforcement/\">Handbuch</a> erklärt auf Englisch, wie Live-Sound funktioniert.</p>"
+                "value": "<h1>Sound-System-Hardware</h1>\n<p>SdWa5 betreibt ein selbst gebautes, vollaktives Sound System mit 37 kW RMS. Bis auf zwei originale Tecnare-Tops sind alle Gehäuse Eigenbau. Signalkette: Mixer → DSP 8×8 → Verstärker → Lautsprecher.</p>\n<p>Wie es eingestellt ist, ändert sich mit jedem Event. Die <a href=\"/de/docs/dsp/stack.html\">Einstellungen</a>, die <a href=\"/de/docs/dsp/wiring.html\">Verkabelung</a> und die <a href=\"/de/docs/dsp/measurements.html\">Messungen</a> stehen in unserer englischen Doku. Unser <a href=\"/de/docs/sound-reinforcement/\">Handbuch</a> erklärt auf Englisch, wie Live-Sound funktioniert.</p>"
               }
             }
           }

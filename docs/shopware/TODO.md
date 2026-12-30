@@ -174,6 +174,8 @@
          know it, the one of Safari does not (2026-12-30). A program on the same computer needs a virtual MIDI port
        - [Ableton Link](https://www.ableton.com/en/link/) keeps the tempo of several devices in one network. A page
          cannot speak to that network itself, so this waits for the app of 23.4
+    8. Try the kick on a real iPhone: follow a link while it plays, lock the screen, change to another app and come back.
+       Only Safari's engine on a computer and a real Android phone are tested (2026-12-30)
 24. **Entries of their own for Instagram, maybe Snapchat and Facebook** in the [share links](theme.md#share-links), asked
     for by the owner on 2026-12-28 for later. All of them fit behind "More" without a script of these companies
     - Snapchat documents a plain link for its website, `https://www.snapchat.com/share?link=` and the encoded address
@@ -213,3 +215,8 @@
     for the builder right behind the docs. The theme gives a tile with a picture a whole row, so "Docs & Build Plans"
     stands alone above it from 768 px on. Two thirds of a row for that tile let both share the first one, which needs a
     release of the theme
+32. (proposal) **No warning when the theme is compiled**. Since SdWa5Theme 1.10.0 every compilation logs
+    "Array to string conversion" from `Compiler.php:927` of scssphp 1.12.0. An attribute value inside `:has()` causes it,
+    here `:has(.sdwa5-kick-play[aria-pressed='true'])` in `_kick.scss`, tried on 2026-12-30 with and without quotes. The
+    built CSS is right. The script could mark the speaker itself while there is sound, and the rule then needs no
+    `:has()`. For the next release of the theme, together with item 31

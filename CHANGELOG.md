@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `tools/shopware/slot-edits/artists-and-friends.json`: RabbiTek on the page Artists & Friends
+- `docs/shopware/TODO.md`: item 23.8, the kick on a real iPhone, and item 32, a warning of the style compiler
 - `TODO.md`: item 71, own test programs left out of the page counts
 - `docs/shopware/TODO.md`: item 27, a dry run of `sync.sh` that names settings the write would remove
 - `docs/shopware/TODO.md`: item 26, a test image that would push out the one for a rollback

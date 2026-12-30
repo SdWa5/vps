@@ -357,7 +357,8 @@ shows only while it kicks. On the homepage the headline swells by 6 % with it.
   click. So `assets/js/stay.js` exchanges the content of the page instead, through the
   [Navigation API](https://developer.mozilla.org/en-US/docs/Web/API/Navigation_API) of the browser, and header, box and
   sound stay. With the sound off every page loads as usual. The browser takes exchanged pages for one document, so the
-  script also changes them on the way back, even once the sound is off.
+  script also changes them on the way back, even once the sound is off. It works on a real Android phone (2026-12-30) and
+  is not tried on a real iPhone yet.
 - **Some pages still load** while the sound is on: the cart, the checkout and the account, which have no speaker, a page
   in another language, and every page in a browser without the Navigation API. The next page with a speaker goes on with
   the sound, and from 992 px on it opens the box again.

@@ -654,3 +654,7 @@ Items marked `(internal)` are tracked outside this repository.
     copies while the servers write. The ERP's raw files are left out already ([docs/backup.md](docs/backup.md))
     1. a restore check of each archive from restic with `monitoring/database-restore-check.sh`
     2. the three paths as `--exclude` in `RESTIC_JOB_ARGS`
+71. (proposal) **Our own test programs stay out of the page counts.** `monitoring/page-counts.py` leaves out a browser
+    that calls itself `HeadlessChrome`, and every other program that drives a browser still counts under "in browser".
+    On 2026-12-29 most of the 3747 came from one address of ours. Such a program would name itself, for example with
+    `SdWa5-test` in its user agent, and the script would leave out that word as well.

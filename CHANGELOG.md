@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `TODO.md`: item 71, own test programs left out of the page counts
 - `docs/shopware/TODO.md`: item 27, a dry run of `sync.sh` that names settings the write would remove
 - `docs/shopware/TODO.md`: item 26, a test image that would push out the one for a rollback
 - `docs/shopware/TODO.md`: item 25, the title of the phone menu and the number at the cart

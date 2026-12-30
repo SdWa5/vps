@@ -487,13 +487,6 @@ Items marked `(internal)` are tracked outside this repository.
     `dev-instance.sh` assertion, and rehearse it on the mirror. A separate release keeps the rollback simple
 44. (proposal) **Paperless-ngx 3.3.2 to 3.4.1** ([docs/paperless.md](docs/paperless.md)), Dependabot PR #5.
     Read the release notes, merge, deploy and run the restore drill's checks
-46. (proposal) **close the Dolibarr tasks that tickets replaced on 2026-10-15**
-    ([docs/dolibarr.md](docs/dolibarr.md#projects-tasks-and-tickets)). On 2026-12-23, 11 of the 15 open tasks
-    from 2026-09 stand next to an open ticket for the same work, such as TK2609-0009 next to TS2610-0042, so
-    `todo-sync` lists each of them twice. Set those 11 to 100 % through a small `sync-pm.sh` spec, with a note that
-    names the replacing ticket. TK2609-0006 waits, because a first test found no damage after a probable overload in
-    summer 2026, so measuring each Achenbach driver on its own goes into TS2509-0015. TK2609-0021 to TK2609-0023
-    have no ticket and become tickets or close
 47. (proposal) **public `jami.sdwa5.org` once someone besides the owner keeps an account on the Jami peer**
     ([docs/jami.md](docs/jami.md#access)). Until then the UI stays on an SSH tunnel. The steps:
     - an A record `jami` in `tools/dns/dnsconfig.js` ([steps](docs/dns.md#change-a-record))

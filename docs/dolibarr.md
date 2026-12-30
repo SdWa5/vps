@@ -387,8 +387,8 @@ How it matches and what it writes:
 - Only the fields an entry names are written. A value set by hand in the UI survives unless the spec
   names that field, so an entry can carry nothing but a title and a task list.
 - **Nothing is ever deleted**, and a project the spec does not name is never read or written.
-  Dropping an item from the spec leaves the ERP alone, and closing a task stays a UI job.
-  Closing a ticket is the `status` field above.
+  Dropping an item from the spec leaves the ERP alone, and a task is closed by a spec that
+  sets its `progress` to 100. Closing a ticket is the `status` field above.
 - **Every run ends with a read back** of what changed in the ERP outside the spec, since 1.82.0. It
   lists the tickets closed or canceled in the UI whose entry sets no `status`, which a run would
   otherwise only show as `skip`, and the open tickets in the spec's projects that the spec does not

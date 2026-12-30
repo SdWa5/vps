@@ -496,7 +496,7 @@ side. For each member of the group `sandbox` it runs, as that account (`as_sandb
 
 | Probe | Default | Status if it connects or passes |
 |---|---|---|
-| `SANDBOX_CLOSED_TCP` | every host loopback listener (25, 2019, 2201, 2202, 2211, 8000-8008) on IPv4 and `::1`, and `sdwa5.org:22` | CRIT |
+| `SANDBOX_CLOSED_TCP` | every host loopback listener (25, 2019, 2201, 2202, 2211, 8000-8009) on IPv4 and `::1`, and `sdwa5.org:22` | CRIT |
 | `SANDBOX_CONTAINER_PROBES` | `shopware_db:3306 vaultwarden:80`, IP read from the root daemon | CRIT |
 | `SANDBOX_PRIVATE_PATHS` | `.env`, `secrets`, `vaultwarden-data`, `paperless-home-media`, `database-backup`, `/root`, `/var/lib/docker`, `docker.sock`, each with `test -r`, `-x`, `-w` | CRIT |
 | `SANDBOX_OPEN_TCP` | `sdwa5.org:443 1.1.1.1:443` | WARN if it does **not** connect |

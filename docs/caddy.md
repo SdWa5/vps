@@ -61,7 +61,7 @@ apt-get install --allow-downgrades -o Dpkg::Options::=--force-confold ./caddy_2.
 | chimodiazz.sdwa5.org      | https://127.0.0.1:8444 | TLS skip verify, same shape as sdwa5.org |
 | sdwa5.org/docs/           | http://127.0.0.1:8001, files from disk | plain pages from disk while the shop is away, see [docs-site.md](docs-site.md) |
 | docs.sdwa5.org            | none                  | 301 to sdwa5.org/docs/, HSTS |
-| 3d.sdwa5.org              | static files          | HSTS, CSP, see [docs-site.md](docs-site.md#speaker-simulator-5) |
+| 3d.sdwa5.org              | static files, `/live` at http://127.0.0.1:8009 | HSTS, CSP, see [docs-site.md](docs-site.md#speaker-simulator-5) |
 | www.sdwa5.org             | none                  | 301 to sdwa5.org, HSTS |
 
 ## Caddyfile

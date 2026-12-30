@@ -27,6 +27,7 @@ flowchart LR
             PH["Paperless household<br/>127.0.0.1:8007"]
             PHDB[("MariaDB + valkey<br/>paperless_home_*")]
             JW["Jami Web · always-on Jami peer<br/>127.0.0.1:8008 · SSH tunnel only"]
+            LB["Lobby of Speaker Simulator 5<br/>127.0.0.1:8009"]
             DN["OpenDHT node<br/>0.0.0.0:4222/udp · public, IPv4"]
             OL["Ollama<br/>127.0.0.1 via DOCKER-USER · inactive"]
             MC["Minecraft<br/>0.0.0.0:25565 · profile, inactive"]
@@ -61,6 +62,7 @@ flowchart LR
     C --> P2 & P3
     C --> CDW
     C --> PL & PH
+    C -- " 3d.sdwa5.org/live " --> LB
     SW --> SWDB
     PL --> PLDB
     PH --> PHDB
@@ -94,6 +96,7 @@ Domain → port mapping lives in the [Caddyfile](../Caddyfile); backup detail in
 | Paperless household | paperless-ngx:3.3.2 + mariadb:12.3 + valkey:9.0 | 8007 | https://paper.ripper.sdwa5.org | docker-compose.yml   |
 | Jami Web            | localhost/sdwa5-jami-web:<jami-web version>-N (npm package, Node 26) | 8008 | (no domain, SSH tunnel) | docker-compose.yml, see [jami.md](jami.md) |
 | OpenDHT node        | ghcr.io/savoirfairelinux/opendht/dhtnode:v4.4.2.1 | 4222/udp | public, IPv4 only | docker-compose.yml, see [jami.md](jami.md#opendht-node) |
+| Lobby of Speaker Simulator 5 | localhost/sdwa5-sim5-lobby:<SdWa5/3d version>-N (PHP 8.4) | 8009 | wss://3d.sdwa5.org/live | docker-compose.yml, see [docs-site.md](docs-site.md#speaker-simulator-5) |
 | Ollama              | ollama/ollama:latest         | 11434           | (no domain, firewalled)    | docker-compose.yml                      |
 | Restic backup       | creativeprojects/resticprofile | —               | —                          | docker-compose.yml                      |
 | Minecraft           | itzg/minecraft-server:latest | 25565           | —                          | docker-compose.yml (profile: minecraft) |
@@ -141,6 +144,7 @@ database as dockware's `root`/`root`.
 | `paper_home`, `paper_home_db` | the household instance | Same shape as the Verein instance |
 | `backup` | restic | Egress to Google Drive |
 | `jami` | jami_web, dhtnode | Egress to the Jami network and the public OpenDHT node, see [jami.md](jami.md) |
+| `sim5_lobby` | sim5_lobby | Needs nothing outside |
 | `minecraft`, `ollama` | profile-gated services | |
 
 Docker keeps user-defined bridges apart, so a container reaches only its own application. Caddy is

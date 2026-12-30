@@ -40,6 +40,10 @@ setup() {
     done
 }
 
+@test "Dependabot skips the local image of the lobby" {
+    grep -qx '      - dependency-name: localhost/sdwa5-sim5-lobby' "$REPO_ROOT/.github/dependabot.yml"
+}
+
 @test "Dependabot skips upstream's OpenDHT development builds" {
     local config="$REPO_ROOT/.github/dependabot.yml"
     grep -A1 -x '      - dependency-name: ghcr.io/savoirfairelinux/opendht/dhtnode' "$config" \

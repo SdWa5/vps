@@ -62,7 +62,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
-- `tests/storefront/layout.spec.ts`: the test of two tiles in a row holds only what a desktop shows
 - `docs/vaultwarden.md`: the testing image is one short section, because 1.37.3 and 1.37.4 brought the fixes it was
   used for, and the client versions 1.38.0 needs
 - `docs/vaultwarden.md`: root on the host sets a new admin token at any time
@@ -124,6 +123,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - restic password rotated
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
+
+## [1.156.0] - 2026-12-30
+
+### Added
+
+- `tools/shopware/sync/docs-and-search.json`: the homepage tile of the docs with a picture, a bass cabinet cut open
+
+### Changed
+
+- SdWa5Theme 1.12.0: a homepage tile with a picture takes half a row, so the docs and Speaker Simulator 5 stand side by
+  side. On a tablet the picture stands above the text
+- `tests/storefront/layout.spec.ts`: two tiles with a picture fill a row
 
 ## [1.155.0] - 2026-12-30
 

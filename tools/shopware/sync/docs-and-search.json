@@ -550,6 +550,17 @@
             "alt": "Eine Boxenwand in 3D, daneben eine Person als Maßstab"
           }
         }
+      },
+      {
+        "id": "5f75c3d441e14c0eab95f159505d4e1c",
+        "translations": {
+          "en-GB": {
+            "alt": "A bass cabinet cut open, with the driver and the way of the sound through the horn"
+          },
+          "de-DE": {
+            "alt": "Ein aufgeschnittenes Bassgehäuse mit Chassis und dem Weg des Schalls durch das Horn"
+          }
+        }
       }
     ]
   },
@@ -560,7 +571,7 @@
       {
         "id": "3c9f01eb1e0d48958bf315afa7eba33a",
         "sectionId": "fe11e555fd554ac69a914c34b0b2093f",
-        "type": "text",
+        "type": "image-text",
         "position": 0,
         "sectionPosition": "main",
         "marginTop": "20px",
@@ -652,16 +663,84 @@
     "action": "upsert",
     "payload": [
       {
+        "id": "5a1f0c7de3b24d0f9b6e2f8c47d1a9e3",
+        "blockId": "3c9f01eb1e0d48958bf315afa7eba33a",
+        "type": "image",
+        "slot": "left",
+        "translations": {
+          "en-GB": {
+            "config": {
+              "media": {
+                "source": "static",
+                "value": "5f75c3d441e14c0eab95f159505d4e1c"
+              },
+              "displayMode": {
+                "source": "static",
+                "value": "standard"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
+              },
+              "url": {
+                "source": "static",
+                "value": "/docs/"
+              },
+              "newTab": {
+                "source": "static",
+                "value": false
+              },
+              "ariaLabel": {
+                "source": "static",
+                "value": "Docs & Build Plans"
+              }
+            }
+          },
+          "de-DE": {
+            "config": {
+              "media": {
+                "source": "static",
+                "value": "5f75c3d441e14c0eab95f159505d4e1c"
+              },
+              "displayMode": {
+                "source": "static",
+                "value": "standard"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
+              },
+              "url": {
+                "source": "static",
+                "value": "/de/docs/"
+              },
+              "newTab": {
+                "source": "static",
+                "value": false
+              },
+              "ariaLabel": {
+                "source": "static",
+                "value": "Doku & Baupläne"
+              }
+            }
+          }
+        }
+      },
+      {
         "id": "c20cb4466d04492abf0c92b24facdee2",
         "blockId": "3c9f01eb1e0d48958bf315afa7eba33a",
         "type": "text",
-        "slot": "content",
+        "slot": "right",
         "translations": {
           "en-GB": {
             "config": {
               "content": {
                 "source": "static",
                 "value": "<h3 align=\"center\"><a href=\"/docs/\">Docs &amp; Build Plans</a></h3><p align=\"center\">Speaker build plans, a handbook on live sound and our software. Free for everyone.</p><p align=\"center\"><a href=\"/docs/\">Read →</a></p>"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
               }
             }
           },
@@ -670,6 +749,10 @@
               "content": {
                 "source": "static",
                 "value": "<h3 align=\"center\"><a href=\"/de/docs/\">Doku &amp; Baupläne</a></h3><p align=\"center\">Lautsprecher-Baupläne, ein Handbuch für Live-Sound und unsere Software. Auf Englisch und gratis.</p><p align=\"center\"><a href=\"/de/docs/\">Lesen →</a></p>"
+              },
+              "verticalAlign": {
+                "source": "static",
+                "value": "center"
               }
             }
           }

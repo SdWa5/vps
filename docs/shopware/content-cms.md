@@ -179,9 +179,9 @@ Shopware redirects the old one. In English the eight entries fill the row at 992
 CMS page names carry no "page" suffix (renamed "Music / Mixes page" → "Music / Mixes", "Booking & Contact page" →
 "Booking & Contact"). Homepage has link tiles: Docs & Build Plans, Speaker Simulator 5, Jami, XDJ-RR Modding, About,
 Events, Merch, Music / Mixes and Hardware. Their order is the position of their blocks in
-[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). The second one is the
-core's block `image-text`, a picture beside a text, and [the theme](theme.md#homepage-hero-and-tiles) gives it a row of
-its own. The alternative text of its picture stands in the same file.
+[`tools/shopware/sync/docs-and-search.json`](../../tools/shopware/sync/docs-and-search.json). The first two are the
+core's block `image-text`, a picture beside a text, and [the theme](theme.md#homepage-hero-and-tiles) gives each of them
+half a row. The alternative texts of their pictures stand in the same file.
 
 "Docs" is a category of the type link, which cannot open by itself on a desktop, because the pointer opens its flyout
 and a flyout names its own category only for pages. So "All docs" leads to the index. The other entries cover the

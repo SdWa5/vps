@@ -325,7 +325,7 @@ The theme styles two homepage sections by CSS class, and the classes live in the
 |---|---|---|---|
 | Hero image | 0 | `sizingMode: full_width`, class `sdwa5-hero` | the image spans the screen, cropped top and bottom to `clamp(14rem, 42vw, 34rem)` |
 | Hero text | 1 | class `sdwa5-hero-text` | caps headline, the paragraph after it as the green subtitle, monospaced stats line, slogan in red |
-| Link tiles | 2 | class `sdwa5-tiles` | the tiles become cards, at most three per row with a centred last row, stacked below 768 px, and the last paragraph has no bottom margin so a card ends at its 1.75rem padding. A block `image-text`, a picture beside a text, takes the room of two tiles |
+| Link tiles | 2 | class `sdwa5-tiles` | the tiles become cards, at most three per row with a centred last row, stacked below 768 px, and the last paragraph has no bottom margin so a card ends at its 1.75rem padding. A block `image-text`, a picture beside a text, takes half a row, with the picture above the text below 992 px |
 
 [`tools/shopware/set-homepage-sections.sh`](../../tools/shopware/set-homepage-sections.sh) sets
 positions 0 and 2, dry run by default. The crop keeps the point `--sdwa5-hero-focus` (default

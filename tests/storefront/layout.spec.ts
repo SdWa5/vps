@@ -184,7 +184,7 @@ test.describe('desktop header', () => {
   });
 
   // Only the first two tiles stay, and the class goes onto the second, so the rule is measured on every shop.
-  test('a homepage tile with a picture fills the row beside another tile', async ({ page }, testInfo) => {
+  test('a homepage tile with a picture fills the row beside another tile', async ({ page }) => {
     await openHome(page);
     const row = await page.locator('.cms-section.sdwa5-tiles > .cms-section-default').evaluate(element => {
       const [first, second, ...others] = element.querySelectorAll('.cms-block');
@@ -198,17 +198,12 @@ test.describe('desktop header', () => {
         left: one.left - outer.left - parseFloat(style.paddingLeft),
         right: outer.right - parseFloat(style.paddingRight) - two.right,
         top: two.top - one.top,
-        below: two.top - one.bottom,
       };
     });
 
     expect(Math.abs(row.left), `${row.left} px free on the left`).toBeLessThanOrEqual(TOLERANCE);
     expect(Math.abs(row.right), `${row.right} px free on the right`).toBeLessThanOrEqual(TOLERANCE);
-    if (testInfo.project.name.startsWith('phone')) {
-      expect(row.below, 'stacked on a phone').toBeGreaterThan(0);
-    } else {
-      expect(Math.abs(row.top), `${row.top} px between their tops`).toBeLessThanOrEqual(TOLERANCE);
-    }
+    expect(Math.abs(row.top), `${row.top} px between their tops`).toBeLessThanOrEqual(TOLERANCE);
   });
 });
 

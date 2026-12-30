@@ -62,6 +62,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `tests/storefront/layout.spec.ts`: the test of two tiles in a row holds only what a desktop shows
 - `docs/vaultwarden.md`: the testing image is one short section, because 1.37.3 and 1.37.4 brought the fixes it was
   used for, and the client versions 1.38.0 needs
 - `docs/vaultwarden.md`: root on the host sets a new admin token at any time

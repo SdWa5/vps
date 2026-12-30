@@ -1,0 +1,5 @@
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=""
+
+25 0 * * * root nice /opt/docker/monitoring/page-counts.py 2>&1 | logger -t page-counts

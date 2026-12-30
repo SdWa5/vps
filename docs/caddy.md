@@ -168,6 +168,9 @@ grep -c '"status":5' /var/log/caddy/access-sdwa5.org.log
 python3 -c 'import json,sys; [print(j["ts"], j["request"]["client_ip"], j["status"], j["request"]["uri"]) for j in map(json.loads, sys.stdin)]' < /var/log/caddy/access-sdwa5.org.log
 ```
 
+[`page-counts.py`](monitoring.md#page-counts) keeps sums per day of `sdwa5.org` and `3d.sdwa5.org` for good, without any
+personal data.
+
 A new site or a renamed log file is validated as the caddy user before the reload, see
 [Caddyfile](#caddyfile).
 

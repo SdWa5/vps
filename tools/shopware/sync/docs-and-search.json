@@ -289,6 +289,50 @@
         }
       },
       {
+        "id": "dd94d2b988086a4a9b7803524efd8c3c",
+        "parentId": "4edaf90711a040c5ba72bfa8ad3346b8",
+        "afterCategoryId": "04333385ccfe4af5847ac16f90c20021",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Speaker plans",
+            "linkType": "external",
+            "externalLink": "/docs/build-plans/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Baupläne",
+            "linkType": "external",
+            "externalLink": "/de/docs/build-plans/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "ea38cc67786b985f116f28ac9a2fe939",
+        "parentId": "4edaf90711a040c5ba72bfa8ad3346b8",
+        "afterCategoryId": "dd94d2b988086a4a9b7803524efd8c3c",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Enclosure types",
+            "linkType": "external",
+            "externalLink": "/docs/build-plans/enclosure-types/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Gehäusetypen",
+            "linkType": "external",
+            "externalLink": "/de/docs/build-plans/enclosure-types/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
         "id": "f723418955f255f9ee43ce7f9ef1bdb0",
         "parentId": "bbff9a6ffc5a493c840cfee55040fb1a",
         "afterCategoryId": "35cae268c1b243c4934328334909afac",

@@ -121,6 +121,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.153.0] - 2026-12-30
+
+### Added
+
+- `monitoring/page-counts.py`: how often the pages of `sdwa5.org` and `3d.sdwa5.org` are opened, as sums per day without
+  personal data
+- `tools/shopware/sync/docs-and-search.json`: "Speaker plans" and "Enclosure types" in the menu below "Hardware"
+
 ## [1.152.0] - 2026-12-30
 
 ### Added

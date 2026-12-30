@@ -51,12 +51,14 @@ pages by the sentences in `german` of `scripts/site/catalog.mjs`.
 `SdWa5/3d` builds the 3D builder at `3d.sdwa5.org` on each change of its code, devices or
 scenes and puts it on that repository's branch `web`, which the job below pulls. The
 project's PHP runs in the visitor's browser, so this host only serves files and runs the
-open lobby. How the page works is in the
+lobbies. How the page works is in the
 [README of `SdWa5/3d`](https://github.com/SdWa5/3d#speaker-simulator-5).
 
-The lobby is the container `sim5_lobby`, built from `lobby/` of `SdWa5/3d`. Caddy passes
-`/live` on to it. It keeps the walls and the addresses of the connected visitors in memory
-only, writes no log about them, and starts empty after a restart. Without it the page still
+The open and the private lobbies are the container `sim5_lobby`, built from `lobby/` of
+`SdWa5/3d`. Caddy passes `/live` on to it. It keeps the walls and the addresses of the
+connected visitors in memory only, writes no log about them, and starts empty after a
+restart. A private lobby is back as soon as its owner is. Its key comes in a message and
+never in an address, so no log of Caddy holds one. Without the container the page still
 works for one person and says that the lobby does not answer.
 
 `docker-compose.yml` names the commit it is built from. A change of `lobby/`, or a new base

@@ -75,12 +75,12 @@ services:
       start_period: 120s
 
   sim5_lobby:
-    # The open lobby of Speaker Simulator 5: passes the wall that several people build on 3d.sdwa5.org from one
-    # browser to the others. It keeps everything in memory, so a restart empties the lobby. Built here from lobby/ of
+    # The lobbies of Speaker Simulator 5: pass the wall that several people build on 3d.sdwa5.org from one browser
+    # to the others. They are kept in memory only, so a restart empties them. Built here from lobby/ of
     # SdWa5/3d at the commit below and in no registry, so nothing may pull it. The tag is the version of SdWa5/3d and a
     # build number. See docs/docs-site.md#speaker-simulator-5.
-    image: localhost/sdwa5-sim5-lobby:0.184.0-1
-    build: https://github.com/SdWa5/3d.git#045d08af8f7f21fb7a2b3f455255ab25c3c628ab:lobby
+    image: localhost/sdwa5-sim5-lobby:0.187.0-1
+    build: https://github.com/SdWa5/3d.git#c9c2fdb0ac8d31109bd1db5ba495c96f6cb776aa:lobby
     pull_policy: never
     container_name: sim5_lobby
     restart: unless-stopped

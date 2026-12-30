@@ -211,3 +211,6 @@
     `<iframe>`. [Speaker Simulator 5](https://3d.sdwa5.org) has an address of its own, and the `Caddyfile` forbids the
     frame on both sides, with `frame-ancestors` there and `frame-src` here. (proposal) A page of the shop holds it below
     the header, and a link beside it opens the builder alone, which leaves it more room on a phone
+31. (proposal) **A darker surface in dark mode**. The owner likes #0b0b12 for the menu beside the docs better than #0e0e16
+    (2026-12-30), and the docs use it there since 0.58.1. The header, the cards and the other surfaces take `surface` of
+    `$sdwa5-dark`, one value of the theme

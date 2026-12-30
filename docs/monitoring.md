@@ -538,6 +538,29 @@ state of `fe80::1` and an IPv4 control. The gateway is not pinged, because neith
 next hop answers echo requests even while IPv6 works. Each probe sends two requests; the initial
 single-request startup failure is kept separate from the later two-request evidence.
 
+## Page counts
+
+[`page-counts.py`](../monitoring/page-counts.py) runs every night and keeps one line per day and site in
+`/opt/docker/page-counts/pages.tsv`, for good and in the restic backup:
+
+```bash
+column -t /opt/docker/page-counts/pages.tsv
+```
+
+| Column | Counts |
+|---|---|
+| `opened` | HTML pages served, those for search engines, the health check and other programs included |
+| `in_browser` | pages that a browser really ran, seen by a file that only the script of the page asks for |
+
+`in_browser` is the number to look at. In the shop and the docs that file is `/widgets/checkout/info`, which the header asks
+for on every page, and in Speaker Simulator 5 `/php/php.wasm`, once per visit. Both are pages, not people, because telling
+people apart would need personal data. The script reads the [access logs](caddy.md#access-logs), which the privacy page
+names, and keeps sums only, so there is nothing to add there.
+
+Playwright calls itself `HeadlessChrome` and is left out. Other test programs of ours count. On 2026-12-29 one address
+made 4,837 of 4,954 such requests, while the days before 2026-12-24 have 2 to 25, so the days from 2026-12-24 to 2026-12-30
+mostly show our own tests.
+
 ## Shopmon
 
 [Shopmon](https://shopmon.fos.gg) is an external service of FriendsOfShopware. It scrapes the shop's Admin
@@ -560,6 +583,7 @@ install -m 644 -o root -g root monitoring/cron.d/vaultwarden-db-backup   /etc/cr
 install -m 644 -o root -g root monitoring/cron.d/database-backup         /etc/cron.d/database-backup
 install -m 644 -o root -g root monitoring/cron.d/vaultwarden-autoupdate  /etc/cron.d/vaultwarden-autoupdate
 install -m 644 -o root -g root monitoring/cron.d/shopware-worker         /etc/cron.d/shopware-worker
+install -m 644 -o root -g root monitoring/cron.d/page-counts             /etc/cron.d/page-counts
 # Not installed while Chimo Diazz is switched off (since 2026-10-24). They still assume the root
 # daemon and come back with the TODO proposal for its return through its sandbox, docs/chimodiazz.md.
 # install -m 644 -o root -g root monitoring/cron.d/chimodiazz-worker     /etc/cron.d/chimodiazz-worker

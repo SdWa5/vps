@@ -64,6 +64,7 @@ vaultwarden-data/
 vaultwarden-data.bak-*/
 vaultwarden-db-backup/
 database-backup/
+page-counts/
 ollama-data/
 paperless-sdwa5-data/
 paperless-sdwa5-media/

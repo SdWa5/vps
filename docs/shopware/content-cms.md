@@ -162,6 +162,7 @@ Top-level order (Clothing & Merch deliberately **last** — non-commercial inten
 | ↳ All docs, the sections of their index | /docs/… | none, links into the docs                             |
 | Hardware           | /Hardware/               | Speakers, amps, DSP, DJ gear, lighting (bilingual)        |
 | ↳ Speaker Simulator 5 | https://3d.sdwa5.org/ | none, a link to the [3D builder](../docs-site.md#speaker-simulator-5) |
+| ↳ Speaker plans, Enclosure types | /docs/build-plans/… | none, links into the docs             |
 | Events             | /Events/                 | Events, with a link to the free tekno calendar of Jiří Petrák (bilingual) |
 | ↳ Event Inquiry    | /Events/Event-Inquiry/   | Contact form + what-to-include checklist (bilingual)      |
 | Music / Mixes      | /Music-Mixes/            | SoundCloud embed (click-to-load facade, consent-gated) + Genre Overview + yt-dlp link (biling.) |

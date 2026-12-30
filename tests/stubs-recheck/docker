@@ -39,6 +39,7 @@ fixture() {
         paperless_home_broker)  echo "172.27.0.3| |6379" ;;
         jami_web)               echo "172.28.0.2|172.28.0.1|8080" ;;
         dhtnode)                echo "172.28.0.3|172.28.0.1|" ;;
+        sim5_lobby)             echo "172.29.0.2|172.29.0.1|8080" ;;
         *) return 1 ;;
     esac
 }

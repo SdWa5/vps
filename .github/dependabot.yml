@@ -23,6 +23,8 @@ updates:
       - dependency-name: localhost/sdwa5-shopware
       # The Jami Web image is built here from jami-web/ and in no registry (docs/jami.md).
       - dependency-name: localhost/sdwa5-jami-web
+      # The image of the lobby is built here from SdWa5/3d and in no registry (docs/docs-site.md).
+      - dependency-name: localhost/sdwa5-sim5-lobby
       # Upstream's v4.4.99 to v4.4.10x tags of the OpenDHT node are development builds toward 4.5.0
       # (docs/jami.md#opendht-node).
       - dependency-name: ghcr.io/savoirfairelinux/opendht/dhtnode

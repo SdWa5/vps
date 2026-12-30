@@ -74,6 +74,35 @@ services:
       retries: 3
       start_period: 120s
 
+  sim5_lobby:
+    # The open lobby of Speaker Simulator 5: passes the wall that several people build on 3d.sdwa5.org from one
+    # browser to the others. It keeps everything in memory, so a restart empties the lobby. Built here from lobby/ of
+    # SdWa5/3d at the commit below and in no registry, so nothing may pull it. The tag is the version of SdWa5/3d and a
+    # build number. See docs/docs-site.md#speaker-simulator-5.
+    image: localhost/sdwa5-sim5-lobby:0.184.0-1
+    build: https://github.com/SdWa5/3d.git#045d08af8f7f21fb7a2b3f455255ab25c3c628ab:lobby
+    pull_policy: never
+    container_name: sim5_lobby
+    restart: unless-stopped
+    logging: *default-logging
+    # Workerman stops at once on SIGTERM, but not as process 1.
+    init: true
+    ports:
+      - "127.0.0.1:8009:8080"
+    networks: [sim5_lobby]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Measured 9.4 MiB on 2026-12-30. The limit keeps a flood from reaching the shop.
+    mem_limit: 256m
+    healthcheck:
+      # The image has no curl.
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 8080, timeout: 5) ? 0 : 1);"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+
   dhtnode:
     # The public OpenDHT node: a node of the DHT that every Jami client uses, run as a contribution to
     # the network and as jami_web's first bootstrap. Upstream's image, pinned by tag and digest. It
@@ -669,6 +698,7 @@ secrets:
 networks:
   vault:
   jami:
+  sim5_lobby:
   shop:
   shop_db:
     internal: true

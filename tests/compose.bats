@@ -62,7 +62,7 @@ setup() {
     extra="$(awk '/^  [a-z0-9_]+:$/ { svc = $1 } /^    security_opt:.*no-new-privileges/ && svc == "chimodiazz_shopware:" { print svc }' \
         "$REPO_ROOT/docker-compose.yml" "$REPO_ROOT/projects/chimodiazz/docker-compose.yml")"
     [ -z "$extra" ] || { echo "dockware needs setuid sudo: $extra"; return 1; }
-    [ "$(grep -c 'no-new-privileges:true' "$REPO_ROOT/docker-compose.yml")" -eq 15 ]
+    [ "$(grep -c 'no-new-privileges:true' "$REPO_ROOT/docker-compose.yml")" -eq 16 ]
 }
 
 @test "every PHP web service mounts the PHP security mitigation ini read-only" {
@@ -119,6 +119,20 @@ service_block() {
     [ "$(grep -cE '^      - "[0-9.:]+"$' <<<"$block")" = 1 ]
     grep -qx '      - "127.0.0.1:8008:8080"' <<<"$block"
     grep -qx '    cap_drop: \[NET_RAW\]' <<<"$block"
+}
+
+@test "the lobby is built from one commit, on loopback only, and can write nothing" {
+    local block
+    block="$(service_block sim5_lobby)"
+    grep -qE '^    image: localhost/sdwa5-sim5-lobby:[0-9]+\.[0-9]+\.[0-9]+-[1-9][0-9]*$' <<<"$block"
+    grep -qE '^    build: https://github\.com/SdWa5/3d\.git#[0-9a-f]{40}:lobby$' <<<"$block"
+    grep -qx '    pull_policy: never' <<<"$block"
+    [ "$(grep -cE '^      - "[0-9.:]+"$' <<<"$block")" = 1 ]
+    grep -qx '      - "127.0.0.1:8009:8080"' <<<"$block"
+    grep -qx '    networks: \[sim5_lobby\]' <<<"$block"
+    grep -qx '    read_only: true' <<<"$block"
+    grep -qx '    cap_drop: \[ALL\]' <<<"$block"
+    ! grep -q 'volumes:' <<<"$block" || false
 }
 
 @test "the OpenDHT node publishes only udp 4222 over IPv4 and runs unprivileged" {

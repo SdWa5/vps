@@ -41,7 +41,7 @@ load_env
 
 DISK_WARN="${DISK_WARN:-85}"
 DISK_CRIT="${DISK_CRIT:-92}"
-EXPECTED_CONTAINERS="${EXPECTED_CONTAINERS:-vaultwarden shopware shopware_db dolibarr dolibarr_db dolibarr_cron restic paperless_sdwa5 paperless_sdwa5_db paperless_sdwa5_broker paperless_home paperless_home_db paperless_home_broker jami_web dhtnode}"
+EXPECTED_CONTAINERS="${EXPECTED_CONTAINERS:-vaultwarden shopware shopware_db dolibarr dolibarr_db dolibarr_cron restic paperless_sdwa5 paperless_sdwa5_db paperless_sdwa5_broker paperless_home paperless_home_db paperless_home_broker jami_web dhtnode sim5_lobby}"
 HEALTH_URLS="${HEALTH_URLS:-vaultwarden=https://vault.sdwa5.org/alive shopware=https://sdwa5.org/ dolibarr=https://erp.sdwa5.org/ chimodiazz=https://chimodiazz.sdwa5.org/ docs=https://sdwa5.org/docs/ docs-dsp=https://sdwa5.org/docs/dsp/overview.html paperless=https://paper.sdwa5.org/accounts/login/ paperless-home=https://paper.ripper.sdwa5.org/accounts/login/ builder=https://3d.sdwa5.org/}"
 # One name is enough, because all of them are in one zone and share its keys.
 DNSSEC_NAME="${DNSSEC_NAME:-sdwa5.org}"

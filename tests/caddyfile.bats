@@ -178,4 +178,5 @@ docs_rules() {
     grep -qFx "    header Content-Security-Policy \"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'\"" <<<"$block"
     ! grep -q 'https\?:' <<<"$block" || false
     grep -qE '^\s+root \* /opt/docker/docs-src/3d/public$' <<<"$block"
+    [ "$(grep -A1 'handle /live {' <<<"$block" | tail -n 1 | tr -s ' ')" = ' reverse_proxy 127.0.0.1:8009' ]
 }

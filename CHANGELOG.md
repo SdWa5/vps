@@ -124,6 +124,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.154.0] - 2026-12-30
+
+### Added
+
+- `docker-compose.yml`, `Caddyfile`: the open lobby of Speaker Simulator 5 at `3d.sdwa5.org/live`
+- `monitoring/`: the health check expects its container, and the security recheck probes it
+
+### Changed
+
+- `tools/sandbox/sandbox.sh`: a sandbox cannot take the port of the lobby
+
 ## [1.153.0] - 2026-12-30
 
 ### Added

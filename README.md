@@ -40,7 +40,7 @@ docker compose up -d
 | Restic backup      | —                             | docker-compose.yml             |
 | Chimo Diazz (switched off) | https://chimodiazz.sdwa5.org (placeholder) | projects/chimodiazz/docker-compose.yml (profile: chimodiazz, own [sandbox](docs/sandbox.md)) |
 | SdWa5 docs         | https://sdwa5.org/docs/       | — (in the frame of Shopware, [docs/docs-site.md](docs/docs-site.md)) |
-| Speaker Simulator 5 | `https://3d.sdwa5.org`       | — (Caddy static, [docs/docs-site.md](docs/docs-site.md#speaker-simulator-5)) |
+| Speaker Simulator 5 | `https://3d.sdwa5.org`       | docker-compose.yml for its lobby (the page is Caddy static, [docs/docs-site.md](docs/docs-site.md#speaker-simulator-5)) |
 | Minecraft (inactive) | :25565                      | docker-compose.yml (profile: minecraft) |
 
 ## Credentials

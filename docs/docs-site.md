@@ -50,8 +50,22 @@ pages by the sentences in `german` of `scripts/site/catalog.mjs`.
 [`web.yml`](https://github.com/SdWa5/3d/blob/main/.github/workflows/web.yml) of
 `SdWa5/3d` builds the 3D builder at `3d.sdwa5.org` on each change of its code, devices or
 scenes and puts it on that repository's branch `web`, which the job below pulls. The
-project's PHP runs in the visitor's browser, so this host only serves files. How the
-page works is in the [README of `SdWa5/3d`](https://github.com/SdWa5/3d#speaker-simulator-5).
+project's PHP runs in the visitor's browser, so this host only serves files and runs the
+open lobby. How the page works is in the
+[README of `SdWa5/3d`](https://github.com/SdWa5/3d#speaker-simulator-5).
+
+The lobby is the container `sim5_lobby`, built from `lobby/` of `SdWa5/3d`. Caddy passes
+`/live` on to it. It keeps the walls and the addresses of the connected visitors in memory
+only, writes no log about them, and starts empty after a restart. Without it the page still
+works for one person and says that the lobby does not answer.
+
+`docker-compose.yml` names the commit it is built from. A change of `lobby/`, or a new base
+image, needs that commit and the tag raised here, and then on the host:
+
+```bash
+cd /opt/docker && git pull --ff-only && docker compose build sim5_lobby && docker compose up -d sim5_lobby
+docker inspect --format '{{.State.Health.Status}}' sim5_lobby    # healthy after a minute
+```
 
 The checkout in `docs-src/3d` follows the current web commit. Check its size
 with `du -sh /opt/docker/docs-src/3d` during maintenance.

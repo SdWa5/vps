@@ -332,6 +332,10 @@ www.sdwa5.org {
     # A new build keeps its file names, so a browser asks each time whether its copy is still the current one.
     header Cache-Control no-cache
     header X-Content-Type-Options nosniff
+    # The WebSocket of the open lobby. The page says so itself while the lobby does not answer.
+    handle /live {
+        reverse_proxy 127.0.0.1:8009
+    }
     # The page loads its assets from this origin and runs PHP as WebAssembly in a worker. blob: is for the pictures
     # inside a model, which the browser reads from its own memory.
     header Content-Security-Policy "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; connect-src 'self' blob:; worker-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"

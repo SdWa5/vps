@@ -181,6 +181,7 @@ After=sdwa5-firewall.service
 [Service]
 SocketBindDeny=tcp:8000-8002
 SocketBindDeny=tcp:8006-8007
+SocketBindDeny=tcp:8009
 "
     run_step systemctl daemon-reload
     # The firewall reads the group on start, so the new uid and range get filtered.

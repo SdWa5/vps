@@ -45,7 +45,7 @@
   }
 }
 
-.header-main:has(.sdwa5-kick-play[aria-pressed='true']) .sdwa5-kick-switch {
+.sdwa5-kick-switch[data-on='true'] {
   color: var(--sdwa5-on-green-immutable);
   background: var(--sdwa5-green-immutable);
   border-color: var(--sdwa5-green-immutable);

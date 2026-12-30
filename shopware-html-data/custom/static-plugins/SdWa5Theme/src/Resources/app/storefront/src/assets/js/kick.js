@@ -163,10 +163,12 @@ function keep() {
 // Refuses when the sound is off again before the card is awake.
 const wake = () => sound?.resume().catch(() => {});
 
-// The button shows whether there is sound, because a browser may hold it back and a phone may take it away. Whether the
-// visitor wants it stands at the box, for stay.js.
+// Button and speaker show whether there is sound, because a browser may hold it back and a phone may take it away.
+// Whether the visitor wants it stands at the box, for stay.js.
 function mark() {
-  play.setAttribute('aria-pressed', sound?.state === 'running');
+  const isOn = sound?.state === 'running';
+  play.setAttribute('aria-pressed', isOn);
+  speaker.dataset.on = isOn;
   box.dataset.on = !!sound;
 }
 

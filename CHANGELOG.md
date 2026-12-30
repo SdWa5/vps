@@ -124,6 +124,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.155.0] - 2026-12-30
+
+### Added
+
+- `tools/shopware/slot-edits/artists-and-friends.json`: link and flag of RabbiTek on the page Artists & Friends
+
+### Changed
+
+- SdWa5Theme 1.11.0: on the homepage the docs and Speaker Simulator 5 share the first row, because a tile with a picture
+  takes the room of two and no longer a whole row
+- `tests/storefront/layout.spec.ts`: a tile with a picture beside another one
+
+### Removed
+
+- `docs/shopware/TODO.md`: items 31 and 32, done
+
+### Fixed
+
+- SdWa5Theme 1.11.0: compiling the styles logs no "Array to string conversion"
+
 ## [1.154.0] - 2026-12-30
 
 ### Added

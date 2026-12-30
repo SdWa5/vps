@@ -211,12 +211,3 @@
     `<iframe>`. [Speaker Simulator 5](https://3d.sdwa5.org) has an address of its own, and the `Caddyfile` forbids the
     frame on both sides, with `frame-ancestors` there and `frame-src` here. (proposal) A page of the shop holds it below
     the header, and a link beside it opens the builder alone, which leaves it more room on a phone
-31. (proposal) **The docs and the 3D builder share the first row of the homepage tiles**. The owner asked on 2026-12-30
-    for the builder right behind the docs. The theme gives a tile with a picture a whole row, so "Docs & Build Plans"
-    stands alone above it from 768 px on. Two thirds of a row for that tile let both share the first one, which needs a
-    release of the theme
-32. (proposal) **No warning when the theme is compiled**. Since SdWa5Theme 1.10.0 every compilation logs
-    "Array to string conversion" from `Compiler.php:927` of scssphp 1.12.0. An attribute value inside `:has()` causes it,
-    here `:has(.sdwa5-kick-play[aria-pressed='true'])` in `_kick.scss`, tried on 2026-12-30 with and without quotes. The
-    built CSS is right. The script could mark the speaker itself while there is sound, and the rule then needs no
-    `:has()`. For the next release of the theme, together with item 31

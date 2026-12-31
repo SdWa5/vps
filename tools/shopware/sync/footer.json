@@ -1,0 +1,118 @@
+[
+  {
+    "entity": "category",
+    "action": "upsert",
+    "payload": [
+      {
+        "id": "73e55ae77caa4ae3aeaa031306ba3ad5",
+        "afterCategoryId": null,
+        "translations": {
+          "en-GB": {
+            "name": "Explore"
+          },
+          "de-DE": {
+            "name": "Entdecken"
+          }
+        }
+      },
+      {
+        "id": "f43f931db73e400db932d779df2a00fe",
+        "afterCategoryId": "73e55ae77caa4ae3aeaa031306ba3ad5"
+      },
+      {
+        "id": "2f6b90d3c1e84a7fb5d86e0a94c3178e",
+        "parentId": "73e55ae77caa4ae3aeaa031306ba3ad5",
+        "afterCategoryId": null,
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Speaker Simulator 5",
+            "linkType": "external",
+            "externalLink": "https://3d.sdwa5.org/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Speaker Simulator 5",
+            "linkType": "external",
+            "externalLink": "https://3d.sdwa5.org/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "01a2a56a5b7a73b9a452c8e707e7abe5",
+        "parentId": "73e55ae77caa4ae3aeaa031306ba3ad5",
+        "afterCategoryId": "2f6b90d3c1e84a7fb5d86e0a94c3178e",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Docs",
+            "linkType": "external",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Doku",
+            "linkType": "external",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "a84e17c0d92b4f35867cb1e3f05d6a29",
+        "parentId": "73e55ae77caa4ae3aeaa031306ba3ad5",
+        "afterCategoryId": "01a2a56a5b7a73b9a452c8e707e7abe5",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Build plans",
+            "linkType": "external",
+            "externalLink": "/docs/build-plans/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Baupläne",
+            "linkType": "external",
+            "externalLink": "/de/docs/build-plans/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "c3905be1f7a64d08b21e7d4c86fa5b13",
+        "parentId": "73e55ae77caa4ae3aeaa031306ba3ad5",
+        "afterCategoryId": "a84e17c0d92b4f35867cb1e3f05d6a29",
+        "type": "link",
+        "active": true,
+        "visible": true,
+        "translations": {
+          "en-GB": {
+            "name": "Handbook",
+            "linkType": "external",
+            "externalLink": "/docs/sound-reinforcement/",
+            "linkNewTab": false
+          },
+          "de-DE": {
+            "name": "Handbuch",
+            "linkType": "external",
+            "externalLink": "/de/docs/sound-reinforcement/",
+            "linkNewTab": false
+          }
+        }
+      },
+      {
+        "id": "0eb577c22e95450da71dd022aa4e1481",
+        "afterCategoryId": "c3905be1f7a64d08b21e7d4c86fa5b13"
+      },
+      {
+        "id": "8fe578c6bb5d432185e442705d4c9537",
+        "afterCategoryId": "0eb577c22e95450da71dd022aa4e1481"
+      }
+    ]
+  }
+]

@@ -214,3 +214,6 @@
 31. (proposal) **A darker surface in dark mode**. The owner likes #0b0b12 for the menu beside the docs better than #0e0e16
     (2026-12-30), and the docs use it there since 0.58.1. The header, the cards and the other surfaces take `surface` of
     `$sdwa5-dark`, one value of the theme
+32. (proposal) **The whole line of a footer column opens it on a phone**. Below 768 px only the plus reacts, which is
+    22 × 22 px, and a tap on the name beside it does nothing (measured on the live shop, 2026-12-31, on "Explore" and on
+    "Follow Us"). The button could cover the whole line, with one rule in `_footer.scss`

@@ -125,6 +125,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.159.0] - 2026-12-31
+
+### Added
+
+- `docker-compose.yml`: Speaker Simulator 5 shows how many people are in the open lobby, `sim5_lobby` from 0.195.0 of
+  `SdWa5/3d`
+
 ## [1.158.0] - 2026-12-30
 
 ### Added

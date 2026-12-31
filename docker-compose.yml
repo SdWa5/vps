@@ -79,8 +79,8 @@ services:
     # to the others. They are kept in memory only, so a restart empties them. Built here from lobby/ of
     # SdWa5/3d at the commit below and in no registry, so nothing may pull it. The tag is the version of SdWa5/3d and a
     # build number. See docs/docs-site.md#speaker-simulator-5.
-    image: localhost/sdwa5-sim5-lobby:0.187.0-1
-    build: https://github.com/SdWa5/3d.git#c9c2fdb0ac8d31109bd1db5ba495c96f6cb776aa:lobby
+    image: localhost/sdwa5-sim5-lobby:0.195.0-1
+    build: https://github.com/SdWa5/3d.git#85c0e5ac1964437394c577b18badbb5c8d4b8183:lobby
     pull_policy: never
     container_name: sim5_lobby
     restart: unless-stopped

@@ -58,7 +58,8 @@ The open and the private lobbies are the container `sim5_lobby`, built from `lob
 `SdWa5/3d`. Caddy passes `/live` on to it. It keeps the walls and the addresses of the
 connected visitors in memory only, writes no log about them, and starts empty after a
 restart. A private lobby is back as soon as its owner is. Its key comes in a message and
-never in an address, so no log of Caddy holds one. Without the container the page still
+never in an address, so no log of Caddy holds one. A page that somebody looks at asks it
+twice a minute how many people are in the open lobby. Without the container the page still
 works for one person and says that the lobby does not answer.
 
 `docker-compose.yml` names the commit it is built from. A change of `lobby/`, or a new base

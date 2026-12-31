@@ -249,8 +249,11 @@ The payment and shipping page has no address of its own and no entry in the navi
 
 ## Footer
 
-- **Footer navigation** (`footerCategoryId`, rendered as columns): **Follow Us** (Facebook,
-  Instagram, YouTube), **Admin** (Vault vault.sdwa5.org, Docs /docs/, ERP erp.sdwa5.org)
+- **Footer navigation** (`footerCategoryId`, rendered as columns): **Explore** (Speaker Simulator 5, Docs, Build plans,
+  Handbook, Vault vault.sdwa5.org, ERP erp.sdwa5.org), **Follow Us** (YouTube, Instagram, Facebook). The names, the
+  addresses and the order of the first one are in
+  [`tools/shopware/sync/footer.json`](../../tools/shopware/sync/footer.json). Each column takes a third of the width
+  beside the contact column, so one more would start a second row
 - **Footer service navigation** (`serviceCategoryId`, rendered as a flat bottom-bar link row):
   Rechtliches — Impressum, Datenschutz, AGB, Widerrufsrecht
 - **Contact column**: info@sdwa5.org + link to /Requests-Contact/, in German to /de/Booking-Kontakt/ (via
@@ -260,6 +263,6 @@ The payment and shipping page has no address of its own and no entry in the navi
 `--apply`:
 
 ```bash
-tools/shopware/footer-link.sh Admin Docs https://sdwa5.org/docs/            # what would change
-tools/shopware/footer-link.sh Admin Docs https://sdwa5.org/docs/ --apply    # write it
+tools/shopware/footer-link.sh Explore ERP https://erp.sdwa5.org            # what would change
+tools/shopware/footer-link.sh Explore ERP https://erp.sdwa5.org --apply    # write it
 ```

@@ -125,6 +125,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An unused OAuth client deleted
 - The 16 unused `PROJECT2_*` and `PROJECT3_*` keys dropped from the host `.env`
 
+## [1.160.0] - 2026-12-31
+
+### Added
+
+- `tools/shopware/sync/footer.json`: the footer column "Explore" with Speaker Simulator 5, the docs, the build plans
+  and the handbook, in both languages. It takes the place of "Admin" and keeps its links
+
 ## [1.159.0] - 2026-12-31
 
 ### Added
